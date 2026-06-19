@@ -37,6 +37,16 @@ API is a **tech-first company supported by top-notch services** (sourcing, plann
 │       ├── mycrewcare-{color,white,navy}.svg    · MyCrewCare
 │       └── einvoicing-{color,white,navy}.svg    · eInvoicing
 ├── preview/                     ← Design System tab cards (one concept per file)
+├── templates/                   ← copyable starting points (Design Components, .dc.html)
+│   ├── web-app/                 · authenticated dashboard shell (Ops Hub pattern)
+│   ├── marketing-site/          · one-page landing site
+│   ├── sales-deck/              · 16:9 slide presentation
+│   ├── sales-sheet/             · A4 one-pager / leave-behind
+│   ├── case-study/              · 2-page customer story
+│   ├── proposal/                · multi-page commercial proposal
+│   ├── pricing/                 · A4 pricing document (never a web page)
+│   ├── fact-sheet/              · A4 company fact sheet
+│   └── sales-room/              · co-branded digital sales room
 ├── ui_kits/
 │   └── ops-hub/                 ← Operations dashboard UI kit (Overview, IROPS, Billing)
 │       ├── index.html
@@ -77,7 +87,7 @@ API is a **tech-first company supported by top-notch services** (sourcing, plann
 
 **Colors.** Navy is the brand's serious, executive voice; green is operational, active, "go". Most surfaces are white or very pale ink; navy shows up on primary buttons, sidebars, nav chrome, and data hero surfaces. Green is used sparingly — active nav markers, primary CTA inside navy surfaces, live-activity pulses, positive deltas.
 
-**Type.** Mulish (Sailec substitute) is the default; Questrial (Century Gothic substitute) is reserved for documents/PPT; JetBrains Mono for PNRs, IDs, money, and chart ticks. Strong size contrast — KPI numerals at 30–48px, body at 13–15px.
+**Type.** Mulish (display/UI) is the default; Questrial is reserved for documents/PPT; JetBrains Mono for PNRs, IDs, money, and chart ticks. Strong size contrast — KPI numerals at 30–48px, body at 13–15px. (See Approved typography below.)
 
 **Backgrounds.** Flat. `#FFFFFF` on cards, `#F7F8FB` on page chrome, `#0B1428` on sidebars and data heroes. Hero surfaces can use a dot-grid at 22px spacing or a giant light-opacity "+" as decoration. No photographic backgrounds in UI. No gradients except the single navy→deeper-navy used on IROPS hero surfaces.
 
@@ -105,7 +115,7 @@ API is a **tech-first company supported by top-notch services** (sourcing, plann
 
 ## Product logos
 
-API's product and feature brands each have their own wordmark, carrying the "+" underline motif and built from the API palette (navy + green). Files live in `assets/products/` with `-color` (for light surfaces) and `-white` (reversed, for navy/dark) variants.
+API's product and feature brands each have their own wordmark, carrying the "+" underline motif and built from the API palette (navy + green). Files live in `assets/products/` in three variants each — `-color`, `-white`, `-navy` (see Variants below).
 
 | Product | What it is | Files |
 |---|---|---|
@@ -122,6 +132,8 @@ API's product and feature brands each have their own wordmark, carrying the "+" 
 **Rules:** use `-color` on white/light, `-white` on navy or dark imagery, `-navy` where only one ink is available. Don't recolor, stretch, or add effects. Give each the same clear-zone treatment as the API mark. Confirm the product descriptions above — they're my best inference from the names; correct any that are off.
 
 ---
+
+## Iconography
 
 - **System:** [Lucide](https://lucide.dev) (packaged as `lucide-react ^0.577` in the foundation repo).
 - **Style:** 2px stroke, round line-caps and joins, no fills, square 24×24 viewBox, rendered at 16–20px in UI.
@@ -153,7 +165,28 @@ All three are free, open-licensed (OFL), and available via the same `@import` al
 - **Surfaces to cover.** This system applies broadly: **web apps, websites, marketing sites, HTML slide decks, and all sales material.** The Ops Hub UI kit is the first build; the same tokens, type, iconography, and "+" motif extend to every surface above. (Decks, marketing pages, and one-pagers are natural next additions.)
 - **"+" motif.** ✅ Approved as a decorative background element **at scale** — large washes, dot-grids, oversized watermarks (see the IROPS hero in the Ops Hub kit) — in addition to its original clear-zone role. Keep it tonal/low-contrast behind content; don't let it compete with foreground type.
 
-## Next steps
+## Templates
 
-- Extend the kit beyond Ops Hub: a marketing-site UI kit, a sales **slide-deck template**, and a one-pager/sales-sheet template — all reusing `colors_and_type.css`.
-- Add the Sailec / Century Gothic `.woff2` files only if you ever want to move off the approved Google-Fonts stack (Mulish / Questrial) — not required.
+Nine copyable starting points live under `templates/<slug>/`, each a Design Component (`.dc.html`) that loads the system via its sibling `ds-base.js` (→ `colors_and_type.css` + `_ds_bundle.js`). They appear in the template picker for any project the design system is bound to. Every slide/page/section is directly click-editable; copy placeholders are bracketed (`[Client Name]`, `[Date]`, figures).
+
+| Template | Surface | Format |
+|---|---|---|
+| **Web App** | Authenticated dashboard shell (Ops Hub pattern) | Full-viewport app |
+| **Marketing Site** | One-page landing site | Scrolling web page |
+| **Sales Deck** | Sales / marketing presentation | 16:9 slides |
+| **Sales Sheet** | One-pager / leave-behind | A4 print |
+| **Case Study** | Customer story | 2-page A4 print |
+| **Commercial Proposal** | Deal proposal w/ pricing + signature | Multi-page A4 print |
+| **Pricing & Packages** | Plan tiers + comparison | A4 print **document** |
+| **Company Fact Sheet** | Corporate overview | A4 print |
+| **Digital Sales Room** | Co-branded buyer portal | Scrolling web page |
+
+**Standing rules**
+- **Pricing is always a document, never a website.** The Pricing template is A4 print, by deliberate decision.
+- Templates are **not** self-contained — they render inside the design system (or a project bound to it). For a portable, offline file, ask for a **self-contained export** and any template is bundled into one inlined `.html` (CSS, fonts, logos, runtime).
+- The **Ops Hub** UI kit in `ui_kits/` stays as the richer multi-screen React reference (Overview / IROPS / Billing); the Web App template is its single-screen, directly-editable counterpart.
+
+## Next steps (optional)
+
+- Highest-leverage gaps from the shortlist not yet built: **crew mobile screens** (end-user product surface) and **branded email templates**.
+- Add the Sailec / Century Gothic `.woff2` files only if you ever want to move off the approved Google-Fonts stack — not required.
