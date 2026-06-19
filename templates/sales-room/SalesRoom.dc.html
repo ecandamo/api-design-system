@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Digital Sales Room" description="Co-branded buyer portal — welcome hero, shared resources, mutual action plan, your team, next-step CTA" -->
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+  body { margin:0; background:#F7F8FB; font-family:'Mulish',sans-serif; color:#18264B; }
+  * { box-sizing:border-box; }
+  a { text-decoration:none; color:inherit; }
+</style>
+<script src="./ds-base.js"></script>
+</helmet>
+
+<div style="width:100%;overflow-x:hidden;">
+
+  <!-- ───────── TOP BAR ───────── -->
+  <header style="background:#fff;border-bottom:1px solid #EEF0F5;">
+    <div style="max-width:1080px;margin:0 auto;height:64px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="../../assets/api-logo-navy.svg" alt="API" style="height:26px;" />
+        <span style="color:#78BC43;font-size:22px;font-weight:300;line-height:1;">+</span>
+        <span style="font-size:17px;font-weight:800;letter-spacing:-.01em;color:#18264B;">[Client Name]</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:12.5px;color:#8C95A6;">Private space ·</span>
+        <span style="font-size:12.5px;font-weight:600;color:#5B6472;">Shared by D. Mensah</span>
+        <div style="width:30px;height:30px;border-radius:9999px;background:#273B6E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">DM</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ───────── WELCOME HERO ───────── -->
+  <section style="position:relative;overflow:hidden;background:#0B1428;color:#fff;">
+    <div style="position:absolute;top:-140px;right:-90px;font-size:600px;line-height:1;font-weight:300;color:#78BC43;opacity:.10;user-select:none;">+</div>
+    <div style="max-width:1080px;margin:0 auto;padding:64px 28px 72px;position:relative;">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#78BC43;margin-bottom:18px;">Your API evaluation space</div>
+      <h1 style="margin:0;font-size:46px;line-height:1.08;letter-spacing:-.02em;font-weight:800;max-width:640px;">Welcome, [Client] team.</h1>
+      <p style="margin:18px 0 0;font-size:18px;line-height:1.55;color:rgba(255,255,255,.72);max-width:560px;">Everything for your crew-accommodation evaluation in one place — proposal, demo recordings, ROI model, and our shared plan to go live.</p>
+      <div style="margin-top:32px;display:flex;gap:14px;align-items:center;">
+        <a href="#" style="display:inline-flex;align-items:center;height:48px;padding:0 26px;border-radius:9999px;background:#78BC43;color:#0B1428;font-size:15px;font-weight:700;">Book next call</a>
+        <span style="font-size:13.5px;color:rgba(255,255,255,.6);">Next step: technical deep-dive · proposed [Date]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── BODY GRID ───────── -->
+  <div style="max-width:1080px;margin:0 auto;padding:56px 28px 72px;display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start;">
+
+    <!-- MAIN COLUMN -->
+    <div style="display:flex;flex-direction:column;gap:44px;">
+
+      <!-- SHARED RESOURCES -->
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;margin-bottom:6px;">Shared resources</div>
+        <h2 style="margin:0 0 22px;font-size:26px;font-weight:800;letter-spacing:-.015em;color:#18264B;">Everything we've sent you</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <a href="#" style="border:1px solid #EEF0F5;border-radius:14px;padding:22px;background:#fff;box-shadow:0 1px 2px rgba(39,59,110,.05);display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;flex-shrink:0;border-radius:11px;background:#EEF1F8;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#273B6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z M14 2v6h6"/></svg></div>
+            <div><div style="font-size:15px;font-weight:800;color:#18264B;">Commercial proposal</div><div style="font-size:12.5px;color:#8C95A6;margin-top:2px;">PDF · 5 pages · updated [Date]</div></div>
+          </a>
+          <a href="#" style="border:1px solid #EEF0F5;border-radius:14px;padding:22px;background:#fff;box-shadow:0 1px 2px rgba(39,59,110,.05);display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;flex-shrink:0;border-radius:11px;background:#EEF1F8;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#273B6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <div><div style="font-size:15px;font-weight:800;color:#18264B;">Platform overview deck</div><div style="font-size:12.5px;color:#8C95A6;margin-top:2px;">Slides · 6 · from kickoff call</div></div>
+          </a>
+          <a href="#" style="border:1px solid #EEF0F5;border-radius:14px;padding:22px;background:#fff;box-shadow:0 1px 2px rgba(39,59,110,.05);display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;flex-shrink:0;border-radius:11px;background:#EEF1F8;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#273B6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <div><div style="font-size:15px;font-weight:800;color:#18264B;">Demo recording</div><div style="font-size:12.5px;color:#8C95A6;margin-top:2px;">Video · 28 min · Ops Hub walkthrough</div></div>
+          </a>
+          <a href="#" style="border:1px solid #EEF0F5;border-radius:14px;padding:22px;background:#fff;box-shadow:0 1px 2px rgba(39,59,110,.05);display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;flex-shrink:0;border-radius:11px;background:#EEF1F8;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#273B6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l4-4 4 4 6-6"/></svg></div>
+            <div><div style="font-size:15px;font-weight:800;color:#18264B;">ROI model</div><div style="font-size:12.5px;color:#8C95A6;margin-top:2px;">Spreadsheet · your routes &amp; volumes</div></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- MUTUAL ACTION PLAN -->
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;margin-bottom:6px;">Mutual action plan</div>
+        <h2 style="margin:0 0 22px;font-size:26px;font-weight:800;letter-spacing:-.015em;color:#18264B;">Our path to go-live</h2>
+        <div style="background:#fff;border:1px solid #EEF0F5;border-radius:14px;overflow:hidden;">
+          <div style="display:flex;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid #F2F4F8;">
+            <span style="width:24px;height:24px;flex-shrink:0;border-radius:9999px;background:#78BC43;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B1428" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div style="flex:1;"><div style="font-size:14.5px;font-weight:700;color:#18264B;">Discovery &amp; requirements</div><div style="font-size:12px;color:#8C95A6;">API + [Client] Ops · completed</div></div>
+            <span style="font-size:11.5px;font-weight:600;color:#2E8F3E;background:#E9F6EC;border-radius:9999px;padding:3px 12px;">Done</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid #F2F4F8;">
+            <span style="width:24px;height:24px;flex-shrink:0;border-radius:9999px;background:#78BC43;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B1428" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div style="flex:1;"><div style="font-size:14.5px;font-weight:700;color:#18264B;">Tailored demo &amp; proposal</div><div style="font-size:12px;color:#8C95A6;">API · completed</div></div>
+            <span style="font-size:11.5px;font-weight:600;color:#2E8F3E;background:#E9F6EC;border-radius:9999px;padding:3px 12px;">Done</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid #F2F4F8;background:#FAFBFD;">
+            <span style="width:24px;height:24px;flex-shrink:0;border-radius:9999px;border:2px solid #273B6E;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#273B6E;">3</span>
+            <div style="flex:1;"><div style="font-size:14.5px;font-weight:700;color:#18264B;">Technical &amp; security review</div><div style="font-size:12px;color:#8C95A6;">[Client] IT + API · proposed [Date]</div></div>
+            <span style="font-size:11.5px;font-weight:600;color:#273B6E;background:#EEF1F8;border-radius:9999px;padding:3px 12px;">In progress</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid #F2F4F8;">
+            <span style="width:24px;height:24px;flex-shrink:0;border-radius:9999px;border:2px solid #D4D9E1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#8C95A6;">4</span>
+            <div style="flex:1;"><div style="font-size:14.5px;font-weight:700;color:#5B6472;">Commercial sign-off</div><div style="font-size:12px;color:#8C95A6;">[Client] Procurement · upcoming</div></div>
+            <span style="font-size:11.5px;font-weight:600;color:#8C95A6;background:#F7F8FB;border:1px solid #EEF0F5;border-radius:9999px;padding:3px 12px;">Upcoming</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;padding:18px 22px;">
+            <span style="width:24px;height:24px;flex-shrink:0;border-radius:9999px;border:2px solid #D4D9E1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#8C95A6;">5</span>
+            <div style="flex:1;"><div style="font-size:14.5px;font-weight:700;color:#5B6472;">Onboarding kickoff</div><div style="font-size:12px;color:#8C95A6;">90-day rollout · upcoming</div></div>
+            <span style="font-size:11.5px;font-weight:600;color:#8C95A6;background:#F7F8FB;border:1px solid #EEF0F5;border-radius:9999px;padding:3px 12px;">Upcoming</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR COLUMN -->
+    <div style="display:flex;flex-direction:column;gap:20px;">
+
+      <!-- YOUR TEAM -->
+      <div style="background:#fff;border:1px solid #EEF0F5;border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(39,59,110,.05);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8C95A6;margin-bottom:16px;">Your API team</div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:38px;height:38px;border-radius:9999px;background:#273B6E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;">DM</div><div><div style="font-size:14px;font-weight:700;color:#18264B;">D. Mensah</div><div style="font-size:12px;color:#8C95A6;">Account Director</div></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:38px;height:38px;border-radius:9999px;background:#4A8524;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;">SK</div><div><div style="font-size:14px;font-weight:700;color:#18264B;">S. Kahn</div><div style="font-size:12px;color:#8C95A6;">Solutions Engineer</div></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:38px;height:38px;border-radius:9999px;background:#5B6472;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;">AО</div><div><div style="font-size:14px;font-weight:700;color:#18264B;">A. Ortiz</div><div style="font-size:12px;color:#8C95A6;">Onboarding Lead</div></div></div>
+        </div>
+      </div>
+
+      <!-- NEXT MEETING -->
+      <div style="background:#273B6E;color:#fff;border-radius:14px;padding:22px;position:relative;overflow:hidden;">
+        <div style="position:absolute;bottom:-60px;right:-30px;font-size:200px;line-height:1;font-weight:300;color:#fff;opacity:.08;user-select:none;">+</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#78BC43;margin-bottom:10px;position:relative;">Next meeting</div>
+        <div style="font-size:18px;font-weight:800;position:relative;">Technical deep-dive</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.7);margin-top:4px;position:relative;">[Date] · 45 min · with S. Kahn</div>
+        <a href="#" style="margin-top:16px;display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:9999px;background:#78BC43;color:#0B1428;font-size:13.5px;font-weight:700;position:relative;">Confirm time</a>
+      </div>
+
+      <!-- PROPOSAL SUMMARY -->
+      <div style="background:#fff;border:1px solid #EEF0F5;border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(39,59,110,.05);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8C95A6;margin-bottom:14px;">Proposal at a glance</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px dashed #EEF0F5;"><span style="font-size:13px;color:#5B6472;">Year-1 total</span><span style="font-size:14px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#18264B;">$561,000</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px dashed #EEF0F5;"><span style="font-size:13px;color:#5B6472;">Projected savings</span><span style="font-size:14px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#2E8F3E;">32%</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;"><span style="font-size:13px;color:#5B6472;">Time to go-live</span><span style="font-size:14px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#18264B;">90 days</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ───────── FOOTER CTA ───────── -->
+  <section style="position:relative;overflow:hidden;background:#0B1428;color:#fff;">
+    <div style="position:absolute;bottom:-180px;left:-80px;font-size:520px;line-height:1;font-weight:300;color:#78BC43;opacity:.08;user-select:none;">+</div>
+    <div style="max-width:1080px;margin:0 auto;padding:64px 28px;position:relative;text-align:center;">
+      <h2 style="margin:0 auto;max-width:560px;font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1;">Questions? We're one message away.</h2>
+      <p style="margin:16px auto 28px;max-width:440px;font-size:16px;line-height:1.55;color:rgba(255,255,255,.7);">Reach your account team directly, or book the next session whenever you're ready.</p>
+      <a href="#" style="display:inline-flex;align-items:center;height:50px;padding:0 30px;border-radius:9999px;background:#78BC43;color:#0B1428;font-size:16px;font-weight:700;">Message the team</a>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+</body>
+</html>

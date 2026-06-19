@@ -12,7 +12,7 @@ API is a **tech-first company supported by top-notch services** (sourcing, plann
 | `uploads/api-logo-blue.svg` + `api-logo-white.svg` | ✅ read | Wordmark. The class-less blue version was rewritten with explicit fills; also produced navy/green/white variants |
 | `github.com/ecandamo/foundation-webapp` | ✅ read | Next.js + Tailwind + shadcn/ui starter. **This is a generic scaffold — not the real API product.** I lifted its *structure* (OKLCH token file pattern, shadcn button composition, design-tokens.ts reference format) but replaced its navy/teal/amber palette with API's actual brand colors. Imported source lives in `_source/` for reference |
 
-> **Caveat:** No real API product codebase or Figma was provided, and the PDF brand guidelines don't cover UI-level patterns. The UI kit is therefore a **plausible-fit recreation** of what an API operations dashboard would look like, built from the brand DNA — not a 1:1 copy of a shipping product.
+> **Note:** There is no separate API product codebase or Figma — confirmed by the team. This design system is the **canonical source of truth**: brand DNA from the guidelines, structural pattern from `foundation-webapp`, colors/type/components defined here in `colors_and_type.css`. The Ops Hub UI kit demonstrates the system on a real surface; build all future work (web apps, sites, decks, sales material) directly from these tokens.
 
 ---
 
@@ -27,21 +27,15 @@ API is a **tech-first company supported by top-notch services** (sourcing, plann
 │   ├── api-logo-navy.svg
 │   ├── api-logo-green.svg
 │   ├── api-logo-white.svg
-│   └── api-plus-mark.svg
-│   └── einvoicing-logo-white.svg
-│   └── einvoicing-logo-color.svg
-│   └── dpax-logo-white.svg
-│   └── dpax-logo-color.svg
-│   └── jetrfp-logo-white.svg
-│   └── jetrfp-logo-color.svg
-│   └── mycrewcare-logo-white.svg
-│   └── mycrewcare-logo-color.svg
-│   └── aces-logo-white.svg
-│   └── aces-logo-color.svg
-│   └── hotelexpress-logo-color.svg
-│   └── hotelexpress-logo-white.svg
-│   └── acesrail-logo-white.svg
-│   └── acesrail-logo-color.svg
+│   ├── api-plus-mark.svg
+│   └── products/                ← product & feature logos (color + white)
+│       ├── aces-{color,white,navy}.svg          · ACES
+│       ├── acesrail-{color,white,navy}.svg      · ACES Rail
+│       ├── hotelexpress-{color,white,navy}.svg  · Hotel Express
+│       ├── jetrfp-{color,white,navy}.svg        · JetRFP
+│       ├── dpax-{color,white,navy}.svg          · DPAX
+│       ├── mycrewcare-{color,white,navy}.svg    · MyCrewCare
+│       └── einvoicing-{color,white,navy}.svg    · eInvoicing
 ├── preview/                     ← Design System tab cards (one concept per file)
 ├── ui_kits/
 │   └── ops-hub/                 ← Operations dashboard UI kit (Overview, IROPS, Billing)
@@ -109,13 +103,31 @@ API is a **tech-first company supported by top-notch services** (sourcing, plann
 
 ---
 
-## Iconography
+## Product logos
+
+API's product and feature brands each have their own wordmark, carrying the "+" underline motif and built from the API palette (navy + green). Files live in `assets/products/` with `-color` (for light surfaces) and `-white` (reversed, for navy/dark) variants.
+
+| Product | What it is | Files |
+|---|---|---|
+| **ACES** | Core crew-accommodation platform | `aces-{color,white,navy}.svg` |
+| **ACES Rail** | Rail-operator edition | `acesrail-{color,white,navy}.svg` |
+| **Hotel Express** | Hotel sourcing / booking | `hotelexpress-{color,white,navy}.svg` |
+| **JetRFP** | RFP & rate-negotiation tool | `jetrfp-{color,white,navy}.svg` |
+| **DPAX** | Disrupted-passenger / IROPS handling | `dpax-{color,white,navy}.svg` |
+| **MyCrewCare** | Crew-facing care app | `mycrewcare-{color,white,navy}.svg` |
+| **eInvoicing** | Billing & reconciliation | `einvoicing-{color,white,navy}.svg` |
+
+**Variants:** `-color` (full navy + green, for light surfaces) · `-white` (reversed, for navy/dark) · `-navy` (single-color, for monochrome print or one-color contexts).
+
+**Rules:** use `-color` on white/light, `-white` on navy or dark imagery, `-navy` where only one ink is available. Don't recolor, stretch, or add effects. Give each the same clear-zone treatment as the API mark. Confirm the product descriptions above — they're my best inference from the names; correct any that are off.
+
+---
 
 - **System:** [Lucide](https://lucide.dev) (packaged as `lucide-react ^0.577` in the foundation repo).
 - **Style:** 2px stroke, round line-caps and joins, no fills, square 24×24 viewBox, rendered at 16–20px in UI.
 - **Color:** `currentColor` — icons take color from their parent.
 - **No emoji, no unicode icons, no PNG icons.** Ever.
-- **The one exception** is the "+" plus sign — it is a brand element, not a generic icon. Use it large (80px+) on hero surfaces, never as a tiny glyph. The "+" motif is allowed as a decorative background element at scale. See `assets/api-plus-mark.svg`.
+- **The one exception** is the "+" plus sign — it is a brand element, not a generic icon. Use it large (80px+) on hero surfaces, never as a tiny glyph. See `assets/api-plus-mark.svg`.
 
 The full Lucide set is available via CDN (`https://cdn.jsdelivr.net/npm/lucide-static@latest`). A hand-selected working subset is inlined in `ui_kits/ops-hub/Core.jsx` (<Ico name="…" />).
 
@@ -134,3 +146,14 @@ The brand fonts **Sailec** and **Century Gothic** are commercial licenses. After
 All three are free, open-licensed (OFL), and available via the same `@import` already wired into `colors_and_type.css` — no further action needed.
 
 ---
+
+## Scope & decisions (resolved)
+
+- **Source of truth.** There is no separate product codebase or Figma to mirror. This design system — `colors_and_type.css` plus the `foundation-webapp` structural pattern — *is* the canonical reference. Build new work directly from it.
+- **Surfaces to cover.** This system applies broadly: **web apps, websites, marketing sites, HTML slide decks, and all sales material.** The Ops Hub UI kit is the first build; the same tokens, type, iconography, and "+" motif extend to every surface above. (Decks, marketing pages, and one-pagers are natural next additions.)
+- **"+" motif.** ✅ Approved as a decorative background element **at scale** — large washes, dot-grids, oversized watermarks (see the IROPS hero in the Ops Hub kit) — in addition to its original clear-zone role. Keep it tonal/low-contrast behind content; don't let it compete with foreground type.
+
+## Next steps
+
+- Extend the kit beyond Ops Hub: a marketing-site UI kit, a sales **slide-deck template**, and a one-pager/sales-sheet template — all reusing `colors_and_type.css`.
+- Add the Sailec / Century Gothic `.woff2` files only if you ever want to move off the approved Google-Fonts stack (Mulish / Questrial) — not required.

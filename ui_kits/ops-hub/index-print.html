@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>API Ops Hub — Print</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="tailwind-static.css">
+<style>
+  html, body { margin:0; padding:0; }
+  body { font-family: var(--font-sans); color: var(--fg); background: #F7F8FB; }
+  *, *::before, *::after { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Each screen renders as a fixed 1280×900 page */
+  @page { size: 1280px 900px; margin: 0; }
+
+  .page {
+    width: 1280px;
+    height: 900px;
+    display: flex;
+    overflow: hidden;
+    background: #F7F8FB;
+    break-after: page;
+    break-inside: avoid;
+  }
+  .page:last-of-type { break-after: auto; }
+  .page > .pg-side { width: 232px; flex-shrink: 0; }
+  .page > .pg-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Sidebar in print: static, full height of page */
+  .page .pg-side > aside { height: 900px; }
+
+  @media print {
+    *, *::before, *::after {
+      animation-delay: -99s !important; animation-duration: .001s !important;
+      animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+      animation-play-state: running !important; transition-duration: 0s !important;
+    }
+    .page { box-shadow: none; }
+  }
+  /* On-screen preview: stack pages with a little gap */
+  @media screen {
+    body { padding: 24px; display: flex; flex-direction: column; gap: 24px; align-items: center; }
+    .page { box-shadow: 0 4px 24px rgba(39,59,110,.15); }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body class="font-sans">
+<div id="root"></div>
+
+<script type="text/babel" src="Core.jsx"></script>
+<script type="text/babel" src="Overview.jsx"></script>
+<script type="text/babel" src="Screens.jsx"></script>
+
+<script type="text/babel">
+  const PAGES = [
+    { key:'Overview', t:'Crew accommodations overview', screen: () => <OverviewScreen/> },
+    { key:'IROPS',    t:'IROPS response',                screen: () => <IROPSScreen/> },
+    { key:'Billing',  t:'Billing & reconciliation',     screen: () => <BillingScreen/> },
+  ];
+  function PrintApp() {
+    return (
+      <React.Fragment>
+        {PAGES.map((p) => (
+          <div className="page" key={p.key}>
+            <div className="pg-side"><Sidebar active={p.key} setActive={()=>{}}/></div>
+            <div className="pg-main">
+              <Topbar title={p.t} subtitle=""/>
+              <div style={{flex:1, overflow:'hidden'}}>{p.screen()}</div>
+            </div>
+          </div>
+        ))}
+      </React.Fragment>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<PrintApp/>);
+</script>
+
+<script>
+addEventListener('load', () => {
+  (async () => {
+    // wait for Babel to mount the React tree
+    const start = Date.now();
+    while (!document.querySelector('.page') && Date.now() - start < 8000) {
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    try { await document.fonts.ready; } catch (e) {}
+    const imgs = Array.from(document.images).filter((i) => !i.complete);
+    await Promise.race([
+      Promise.allSettled(imgs.map((i) => i.decode())),
+      new Promise((r) => setTimeout(r, 8000)),
+    ]);
+    setTimeout(() => window.print(), 600);
+  })();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Commercial Proposal" description="Multi-page A4 proposal document — cover, summary, scope, pricing table, timeline, terms & signature" -->
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+  body { margin: 0; background: #E7EAF0; font-family: 'Mulish', sans-serif; }
+  * { box-sizing: border-box; }
+  @media print {
+    body { background: #FFFFFF; }
+    .doc-wrap { padding: 0 !important; gap: 0 !important; }
+    .page { box-shadow: none !important; break-after: page; break-inside: avoid; }
+    .page:last-of-type { break-after: auto; }
+    @page { size: A4; margin: 0; }
+  }
+</style>
+<script src="./ds-base.js"></script>
+</helmet>
+
+<div class="doc-wrap" style="display:flex;flex-direction:column;align-items:center;gap:28px;padding:40px 20px;min-height:100vh;color:#18264B;">
+
+  <!-- ───────── PAGE 1 · COVER ───────── -->
+  <section class="page" data-screen-label="Cover" style="width:794px;height:1123px;flex:none;position:relative;overflow:hidden;background:#0B1428;color:#FFFFFF;box-shadow:0 12px 40px rgba(11,20,40,.2);display:flex;flex-direction:column;padding:72px;">
+    <div style="position:absolute;bottom:-160px;right:-90px;font-size:560px;line-height:1;font-weight:300;color:#78BC43;opacity:.10;user-select:none;">+</div>
+    <img src="../../assets/api-logo-white.svg" alt="API" style="height:38px;align-self:flex-start;position:relative;" />
+    <div style="flex:1;"></div>
+    <div style="position:relative;">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#78BC43;margin-bottom:22px;">Commercial Proposal</div>
+      <h1 style="margin:0;font-size:52px;line-height:1.06;letter-spacing:-.02em;font-weight:800;max-width:580px;">Crew accommodation services for [Client Name]</h1>
+      <p style="margin:22px 0 0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.7);max-width:480px;">A proposal for end-to-end crew lodging, sourcing, ground transport, and IROPS response across [Client]'s global network.</p>
+    </div>
+    <div style="margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative;border-top:1px solid rgba(255,255,255,.14);padding-top:28px;">
+      <div><div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:6px;">Prepared for</div><div style="font-size:15px;font-weight:700;">[Client Name]</div><div style="font-size:13px;color:rgba(255,255,255,.6);">[Contact · Title]</div></div>
+      <div><div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:6px;">Prepared by</div><div style="font-size:15px;font-weight:700;">API Global Solutions</div><div style="font-size:13px;color:rgba(255,255,255,.6);">[Account Director] · [Date]</div></div>
+    </div>
+  </section>
+
+  <!-- ───────── PAGE 2 · EXECUTIVE SUMMARY ───────── -->
+  <section class="page" data-screen-label="Summary" style="width:794px;height:1123px;flex:none;position:relative;overflow:hidden;background:#FFFFFF;box-shadow:0 12px 40px rgba(11,20,40,.12);padding:72px;display:flex;flex-direction:column;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;">
+      <span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8C95A6;">Commercial Proposal · [Client Name]</span>
+      <img src="../../assets/api-logo-navy.svg" alt="API" style="height:22px;" />
+    </div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#4A8524;">01 · Executive summary</div>
+    <h2 style="margin:10px 0 24px;font-size:32px;font-weight:800;letter-spacing:-.02em;color:#18264B;">The opportunity</h2>
+    <p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#3F4754;">[Client Name] manages crew accommodation across [N] hubs and [N] carriers, currently coordinated through fragmented suppliers and manual spreadsheets. This creates avoidable cost, slow IROPS response, and limited visibility for the operations team.</p>
+    <p style="margin:0 0 32px;font-size:15px;line-height:1.7;color:#3F4754;">API proposes a single operating platform plus managed sourcing services to consolidate this spend, automate rooming workflows, and cut disruption response from hours to minutes — delivering measurable savings within the first contract year.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:auto;">
+      <div style="border:1px solid #EEF0F5;border-radius:14px;padding:22px;background:#F7F8FB;">
+        <div style="font-size:34px;font-weight:800;letter-spacing:-.03em;color:#273B6E;line-height:1;">32%</div>
+        <div style="margin-top:8px;font-size:12.5px;line-height:1.4;color:#5B6472;font-weight:600;">projected reduction in cost per room-night</div>
+      </div>
+      <div style="border:1px solid #EEF0F5;border-radius:14px;padding:22px;background:#F7F8FB;">
+        <div style="font-size:34px;font-weight:800;letter-spacing:-.03em;color:#273B6E;line-height:1;">4 min</div>
+        <div style="margin-top:8px;font-size:12.5px;line-height:1.4;color:#5B6472;font-weight:600;">median IROPS relocation turnaround</div>
+      </div>
+      <div style="border:1px solid #EEF0F5;border-radius:14px;padding:22px;background:#F7F8FB;">
+        <div style="font-size:34px;font-weight:800;letter-spacing:-.03em;color:#273B6E;line-height:1;">90 days</div>
+        <div style="margin-top:8px;font-size:12.5px;line-height:1.4;color:#5B6472;font-weight:600;">to full network onboarding</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── PAGE 3 · SCOPE ───────── -->
+  <section class="page" data-screen-label="Scope" style="width:794px;height:1123px;flex:none;position:relative;overflow:hidden;background:#FFFFFF;box-shadow:0 12px 40px rgba(11,20,40,.12);padding:72px;display:flex;flex-direction:column;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;">
+      <span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8C95A6;">Commercial Proposal · [Client Name]</span>
+      <img src="../../assets/api-logo-navy.svg" alt="API" style="height:22px;" />
+    </div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#4A8524;">02 · Scope of services</div>
+    <h2 style="margin:10px 0 28px;font-size:32px;font-weight:800;letter-spacing:-.02em;color:#18264B;">What's included</h2>
+
+    <div style="display:flex;flex-direction:column;gap:0;">
+      <div style="display:flex;gap:18px;padding:20px 0;border-top:1px solid #EEF0F5;">
+        <span style="color:#78BC43;font-size:24px;font-weight:300;line-height:1;flex-shrink:0;">+</span>
+        <div><div style="font-size:16px;font-weight:800;color:#18264B;margin-bottom:4px;">Hotel sourcing &amp; contracting</div><p style="margin:0;font-size:13.5px;line-height:1.55;color:#5B6472;">Access to 12,000+ vetted properties, rate negotiation, RFP automation, and ongoing contract management across all hubs.</p></div>
+      </div>
+      <div style="display:flex;gap:18px;padding:20px 0;border-top:1px solid #EEF0F5;">
+        <span style="color:#78BC43;font-size:24px;font-weight:300;line-height:1;flex-shrink:0;">+</span>
+        <div><div style="font-size:16px;font-weight:800;color:#18264B;margin-bottom:4px;">Crew lodging management</div><p style="margin:0;font-size:13.5px;line-height:1.55;color:#5B6472;">Automated rooming lists from crew schedules, real-time confirmations, and audit-ready billing reconciliation.</p></div>
+      </div>
+      <div style="display:flex;gap:18px;padding:20px 0;border-top:1px solid #EEF0F5;">
+        <span style="color:#78BC43;font-size:24px;font-weight:300;line-height:1;flex-shrink:0;">+</span>
+        <div><div style="font-size:16px;font-weight:800;color:#18264B;margin-bottom:4px;">Ground transportation</div><p style="margin:0;font-size:13.5px;line-height:1.55;color:#5B6472;">Coordinated crew transfers synced to flight times, integrated with lodging bookings.</p></div>
+      </div>
+      <div style="display:flex;gap:18px;padding:20px 0;border-top:1px solid #EEF0F5;">
+        <span style="color:#78BC43;font-size:24px;font-weight:300;line-height:1;flex-shrink:0;">+</span>
+        <div><div style="font-size:16px;font-weight:800;color:#18264B;margin-bottom:4px;">IROPS response &amp; 24/7 support</div><p style="margin:0;font-size:13.5px;line-height:1.55;color:#5B6472;">Live disruption console with relocation playbooks, plus a dedicated account team available around the clock.</p></div>
+      </div>
+      <div style="display:flex;gap:18px;padding:20px 0;border-top:1px solid #EEF0F5;border-bottom:1px solid #EEF0F5;">
+        <span style="color:#78BC43;font-size:24px;font-weight:300;line-height:1;flex-shrink:0;">+</span>
+        <div><div style="font-size:16px;font-weight:800;color:#18264B;margin-bottom:4px;">Platform access &amp; reporting</div><p style="margin:0;font-size:13.5px;line-height:1.55;color:#5B6472;">Unlimited seats to the API Ops Hub, custom dashboards, and monthly performance reviews.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── PAGE 4 · PRICING + TIMELINE ───────── -->
+  <section class="page" data-screen-label="Pricing" style="width:794px;height:1123px;flex:none;position:relative;overflow:hidden;background:#FFFFFF;box-shadow:0 12px 40px rgba(11,20,40,.12);padding:72px;display:flex;flex-direction:column;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;">
+      <span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8C95A6;">Commercial Proposal · [Client Name]</span>
+      <img src="../../assets/api-logo-navy.svg" alt="API" style="height:22px;" />
+    </div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#4A8524;">03 · Commercial terms</div>
+    <h2 style="margin:10px 0 24px;font-size:32px;font-weight:800;letter-spacing:-.02em;color:#18264B;">Pricing</h2>
+
+    <div style="border:1px solid #EEF0F5;border-radius:14px;overflow:hidden;">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;background:#F7F8FB;border-bottom:1px solid #EEF0F5;padding:14px 22px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8C95A6;">
+        <div>Service component</div><div style="text-align:right;">Basis</div><div style="text-align:right;">Annual</div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;padding:16px 22px;border-bottom:1px solid #F2F4F8;font-size:13.5px;align-items:center;">
+        <div style="font-weight:600;color:#18264B;">Platform license (unlimited seats)</div><div style="text-align:right;color:#5B6472;font-family:'JetBrains Mono',monospace;font-size:12px;">Flat</div><div style="text-align:right;font-weight:700;font-family:'JetBrains Mono',monospace;">$180,000</div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;padding:16px 22px;border-bottom:1px solid #F2F4F8;font-size:13.5px;align-items:center;">
+        <div style="font-weight:600;color:#18264B;">Managed sourcing service</div><div style="text-align:right;color:#5B6472;font-family:'JetBrains Mono',monospace;font-size:12px;">% of spend</div><div style="text-align:right;font-weight:700;font-family:'JetBrains Mono',monospace;">$240,000</div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;padding:16px 22px;border-bottom:1px solid #F2F4F8;font-size:13.5px;align-items:center;">
+        <div style="font-weight:600;color:#18264B;">IROPS response &amp; 24/7 desk</div><div style="text-align:right;color:#5B6472;font-family:'JetBrains Mono',monospace;font-size:12px;">Flat</div><div style="text-align:right;font-weight:700;font-family:'JetBrains Mono',monospace;">$96,000</div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;padding:16px 22px;border-bottom:1px solid #F2F4F8;font-size:13.5px;align-items:center;">
+        <div style="font-weight:600;color:#18264B;">Onboarding &amp; integration (one-time)</div><div style="text-align:right;color:#5B6472;font-family:'JetBrains Mono',monospace;font-size:12px;">One-time</div><div style="text-align:right;font-weight:700;font-family:'JetBrains Mono',monospace;">$45,000</div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;padding:18px 22px;background:#0B1428;color:#fff;align-items:center;">
+        <div style="font-weight:800;font-size:15px;">Total — Year 1</div><div></div><div style="text-align:right;font-weight:800;font-family:'JetBrains Mono',monospace;font-size:16px;color:#78BC43;">$561,000</div>
+      </div>
+    </div>
+    <p style="margin:14px 0 0;font-size:11.5px;line-height:1.5;color:#8C95A6;">Figures are illustrative. Managed sourcing fees are offset by negotiated rate savings, projected to exceed total program cost within the first contract year. Pricing valid for 60 days from proposal date.</p>
+
+    <div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#4A8524;margin-top:40px;">04 · Implementation</div>
+    <h2 style="margin:10px 0 20px;font-size:24px;font-weight:800;letter-spacing:-.015em;color:#18264B;">90-day onboarding</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div style="border-left:3px solid #78BC43;padding:4px 0 4px 16px;"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#78BC43;font-weight:500;">Weeks 1–4</div><div style="font-size:14px;font-weight:700;color:#18264B;margin-top:4px;">Discovery &amp; integration</div><p style="margin:4px 0 0;font-size:12px;line-height:1.45;color:#5B6472;">Schedule feeds, hub mapping, supplier migration.</p></div>
+      <div style="border-left:3px solid #78BC43;padding:4px 0 4px 16px;"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#78BC43;font-weight:500;">Weeks 5–9</div><div style="font-size:14px;font-weight:700;color:#18264B;margin-top:4px;">Pilot &amp; training</div><p style="margin:4px 0 0;font-size:12px;line-height:1.45;color:#5B6472;">Pilot hubs live, ops-team enablement.</p></div>
+      <div style="border-left:3px solid #78BC43;padding:4px 0 4px 16px;"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#78BC43;font-weight:500;">Weeks 10–13</div><div style="font-size:14px;font-weight:700;color:#18264B;margin-top:4px;">Full rollout</div><p style="margin:4px 0 0;font-size:12px;line-height:1.45;color:#5B6472;">Network-wide go-live, performance baseline.</p></div>
+    </div>
+  </section>
+
+  <!-- ───────── PAGE 5 · TERMS & SIGNATURE ───────── -->
+  <section class="page" data-screen-label="Acceptance" style="width:794px;height:1123px;flex:none;position:relative;overflow:hidden;background:#FFFFFF;box-shadow:0 12px 40px rgba(11,20,40,.12);padding:72px;display:flex;flex-direction:column;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;">
+      <span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8C95A6;">Commercial Proposal · [Client Name]</span>
+      <img src="../../assets/api-logo-navy.svg" alt="API" style="height:22px;" />
+    </div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#4A8524;">05 · Terms &amp; acceptance</div>
+    <h2 style="margin:10px 0 24px;font-size:32px;font-weight:800;letter-spacing:-.02em;color:#18264B;">Agreement</h2>
+
+    <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:48px;">
+      <div style="display:flex;gap:12px;font-size:13px;line-height:1.55;color:#3F4754;"><span style="font-family:'JetBrains Mono',monospace;color:#8C95A6;flex-shrink:0;">1.</span>Term: initial 24-month agreement, renewing annually unless terminated with 90 days' notice.</div>
+      <div style="display:flex;gap:12px;font-size:13px;line-height:1.55;color:#3F4754;"><span style="font-family:'JetBrains Mono',monospace;color:#8C95A6;flex-shrink:0;">2.</span>Billing: platform and service fees invoiced quarterly in advance; sourcing fees monthly in arrears.</div>
+      <div style="display:flex;gap:12px;font-size:13px;line-height:1.55;color:#3F4754;"><span style="font-family:'JetBrains Mono',monospace;color:#8C95A6;flex-shrink:0;">3.</span>SLAs: 24/7 IROPS desk with a 15-minute response target; 99.9% platform uptime.</div>
+      <div style="display:flex;gap:12px;font-size:13px;line-height:1.55;color:#3F4754;"><span style="font-family:'JetBrains Mono',monospace;color:#8C95A6;flex-shrink:0;">4.</span>Data: [Client] retains ownership of all crew and booking data; processed under the attached DPA.</div>
+      <div style="display:flex;gap:12px;font-size:13px;line-height:1.55;color:#3F4754;"><span style="font-family:'JetBrains Mono',monospace;color:#8C95A6;flex-shrink:0;">5.</span>This proposal is valid for 60 days from the date of issue.</div>
+    </div>
+
+    <div style="margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:40px;border-top:1px solid #EEF0F5;">
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8C95A6;margin-bottom:40px;">Accepted for [Client Name]</div>
+        <div style="border-top:1px solid #18264B;padding-top:8px;font-size:12px;color:#5B6472;">Signature</div>
+        <div style="margin-top:24px;border-top:1px solid #18264B;padding-top:8px;font-size:12px;color:#5B6472;">Name &amp; title · Date</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8C95A6;margin-bottom:40px;">Accepted for API Global Solutions</div>
+        <div style="border-top:1px solid #18264B;padding-top:8px;font-size:12px;color:#5B6472;">Signature</div>
+        <div style="margin-top:24px;border-top:1px solid #18264B;padding-top:8px;font-size:12px;color:#5B6472;">Name &amp; title · Date</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+</body>
+</html>

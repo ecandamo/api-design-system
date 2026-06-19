@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Pricing & Packages" description="Print-ready A4 pricing document — plan tiers, what's included, comparison table, terms & contact" -->
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+  body { margin:0; background:#E7EAF0; font-family:'Mulish',sans-serif; }
+  * { box-sizing:border-box; }
+  @media print {
+    body { background:#fff; }
+    .pr-wrap { padding:0 !important; gap:0 !important; }
+    .page { box-shadow:none !important; break-after:page; break-inside:avoid; }
+    .page:last-of-type { break-after:auto; }
+    @page { size:A4; margin:0; }
+  }
+</style>
+<script src="./ds-base.js"></script>
+</helmet>
+
+<div class="pr-wrap" style="display:flex;flex-direction:column;align-items:center;gap:28px;padding:40px 20px;min-height:100vh;color:#18264B;">
+
+  <!-- ───────── PAGE 1 ───────── -->
+  <section class="page" data-screen-label="Page 1" style="width:794px;height:1123px;flex:none;position:relative;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(11,20,40,.18);display:flex;flex-direction:column;">
+
+    <!-- HEADER -->
+    <div style="position:relative;overflow:hidden;background:#0B1428;color:#fff;padding:44px 56px;">
+      <div style="position:absolute;top:-80px;right:-44px;font-size:320px;line-height:1;font-weight:300;color:#78BC43;opacity:.12;user-select:none;">+</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;position:relative;">
+        <img src="../../assets/api-logo-white.svg" alt="API" style="height:32px;" />
+        <span style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#78BC43;">Pricing &amp; Packages</span>
+      </div>
+      <h1 style="margin:28px 0 0;font-size:34px;line-height:1.12;letter-spacing:-.02em;font-weight:800;max-width:520px;position:relative;">Plans that scale with your network</h1>
+      <p style="margin:12px 0 0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.7);max-width:500px;position:relative;">From a single crew base to a global operation — pay for what you fly, with managed sourcing that pays for itself. Prepared for [Client Name] · valid 60 days from [Date].</p>
+    </div>
+
+    <!-- TIERS -->
+    <div style="padding:36px 56px;flex:1;display:flex;flex-direction:column;">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+
+        <div style="border:1px solid #EEF0F5;border-radius:14px;padding:22px;display:flex;flex-direction:column;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#273B6E;">Regional</div>
+          <p style="margin:6px 0 16px;font-size:12px;line-height:1.45;color:#5B6472;">Single hub or small fleet.</p>
+          <div style="display:flex;align-items:baseline;gap:4px;"><span style="font-size:30px;font-weight:800;letter-spacing:-.03em;color:#18264B;">$2,500</span><span style="font-size:12px;color:#8C95A6;">/mo</span></div>
+          <div style="font-size:11px;color:#8C95A6;margin-top:2px;">billed annually</div>
+          <div style="height:1px;background:#EEF0F5;margin:16px 0;"></div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>1 crew base</div>
+            <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Sourcing &amp; crew lodging</div>
+            <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Ops Hub · 10 seats</div>
+            <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Email support</div>
+          </div>
+        </div>
+
+        <div style="position:relative;overflow:hidden;border-radius:14px;padding:22px;background:#0B1428;color:#fff;display:flex;flex-direction:column;">
+          <div style="position:absolute;top:-40px;right:-20px;font-size:160px;line-height:1;font-weight:300;color:#78BC43;opacity:.10;user-select:none;">+</div>
+          <div style="position:relative;display:flex;align-items:center;justify-content:space-between;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#78BC43;">Network</div>
+            <span style="font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0B1428;background:#78BC43;border-radius:9999px;padding:3px 9px;">Popular</span>
+          </div>
+          <p style="margin:6px 0 16px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.7);position:relative;">Multi-hub carriers.</p>
+          <div style="display:flex;align-items:baseline;gap:4px;position:relative;"><span style="font-size:30px;font-weight:800;letter-spacing:-.03em;">$9,000</span><span style="font-size:12px;color:rgba(255,255,255,.6);">/mo</span></div>
+          <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:2px;position:relative;">annually · + % of spend</div>
+          <div style="height:1px;background:rgba(255,255,255,.12);margin:16px 0;position:relative;"></div>
+          <div style="display:flex;flex-direction:column;gap:9px;position:relative;">
+            <div style="display:flex;gap:8px;font-size:12.5px;color:rgba(255,255,255,.85);"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Unlimited bases</div>
+            <div style="display:flex;gap:8px;font-size:12.5px;color:rgba(255,255,255,.85);"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>All four workflows</div>
+            <div style="display:flex;gap:8px;font-size:12.5px;color:rgba(255,255,255,.85);"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Managed sourcing</div>
+            <div style="display:flex;gap:8px;font-size:12.5px;color:rgba(255,255,255,.85);"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>24/7 IROPS · unlimited seats</div>
+          </div>
+        </div>
+
+        <div style="border:1px solid #EEF0F5;border-radius:14px;padding:22px;display:flex;flex-direction:column;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#273B6E;">Enterprise</div>
+          <p style="margin:6px 0 16px;font-size:12px;line-height:1.45;color:#5B6472;">Global, bespoke needs.</p>
+          <div style="display:flex;align-items:baseline;gap:4px;"><span style="font-size:30px;font-weight:800;letter-spacing:-.03em;color:#18264B;">Custom</span></div>
+          <div style="font-size:11px;color:#8C95A6;margin-top:2px;">tailored to your network</div>
+          <div style="height:1px;background:#EEF0F5;margin:16px 0;"></div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Everything in Network</div>
+            <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Custom integrations &amp; SSO</div>
+            <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Dedicated account team</div>
+            <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Custom SLAs &amp; reporting</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ALL PLANS INCLUDE -->
+      <div style="margin-top:32px;border:1px solid #EEF0F5;border-radius:14px;background:#F7F8FB;padding:24px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4A8524;margin-bottom:14px;">All plans include</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;">
+          <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Access to the 12,000+ property network</div>
+          <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Audit-ready billing &amp; reconciliation</div>
+          <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>Ops Hub dashboard &amp; reporting</div>
+          <div style="display:flex;gap:8px;font-size:12.5px;color:#3F4754;"><span style="color:#78BC43;font-weight:300;flex-shrink:0;">+</span>SOC 2 · GDPR-compliant data handling</div>
+        </div>
+      </div>
+
+      <div style="flex:1;"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8C95A6;">Pricing · [Client Name]</span>
+        <span style="font-size:11px;color:#B6BECB;font-family:'JetBrains Mono',monospace;">01 / 02</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── PAGE 2 ───────── -->
+  <section class="page" data-screen-label="Page 2" style="width:794px;height:1123px;flex:none;position:relative;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(11,20,40,.18);display:flex;flex-direction:column;">
+
+    <div style="padding:44px 56px 0;display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8C95A6;">Pricing · [Client Name]</span>
+      <img src="../../assets/api-logo-navy.svg" alt="API" style="height:22px;" />
+    </div>
+
+    <div style="padding:32px 56px 0;flex:1;display:flex;flex-direction:column;">
+      <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;">Plan comparison</div>
+      <h2 style="margin:10px 0 22px;font-size:26px;font-weight:800;letter-spacing:-.015em;color:#18264B;">Feature by plan</h2>
+
+      <div style="border:1px solid #EEF0F5;border-radius:14px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;background:#F7F8FB;border-bottom:1px solid #EEF0F5;padding:13px 22px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8C95A6;"><div>Feature</div><div style="text-align:center;">Regional</div><div style="text-align:center;color:#273B6E;">Network</div><div style="text-align:center;">Enterprise</div></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:13px 22px;font-size:13px;align-items:center;border-bottom:1px solid #F2F4F8;"><div style="font-weight:600;color:#18264B;">Crew bases</div><div style="text-align:center;color:#5B6472;">1</div><div style="text-align:center;color:#273B6E;font-weight:700;">Unlimited</div><div style="text-align:center;color:#5B6472;">Unlimited</div></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:13px 22px;font-size:13px;align-items:center;border-bottom:1px solid #F2F4F8;"><div style="font-weight:600;color:#18264B;">Hotel sourcing &amp; lodging</div><div style="text-align:center;color:#78BC43;font-weight:800;">+</div><div style="text-align:center;color:#78BC43;font-weight:800;">+</div><div style="text-align:center;color:#78BC43;font-weight:800;">+</div></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:13px 22px;font-size:13px;align-items:center;border-bottom:1px solid #F2F4F8;"><div style="font-weight:600;color:#18264B;">Ground transport</div><div style="text-align:center;color:#C7CDD8;">—</div><div style="text-align:center;color:#78BC43;font-weight:800;">+</div><div style="text-align:center;color:#78BC43;font-weight:800;">+</div></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:13px 22px;font-size:13px;align-items:center;border-bottom:1px solid #F2F4F8;"><div style="font-weight:600;color:#18264B;">Managed sourcing service</div><div style="text-align:center;color:#C7CDD8;">—</div><div style="text-align:center;color:#78BC43;font-weight:800;">+</div><div style="text-align:center;color:#78BC43;font-weight:800;">+</div></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:13px 22px;font-size:13px;align-items:center;border-bottom:1px solid #F2F4F8;"><div style="font-weight:600;color:#18264B;">24/7 IROPS desk</div><div style="text-align:center;color:#C7CDD8;">—</div><div style="text-align:center;color:#78BC43;font-weight:800;">+</div><div style="text-align:center;color:#78BC43;font-weight:800;">+</div></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:13px 22px;font-size:13px;align-items:center;border-bottom:1px solid #F2F4F8;"><div style="font-weight:600;color:#18264B;">Ops Hub seats</div><div style="text-align:center;color:#5B6472;">10</div><div style="text-align:center;color:#273B6E;font-weight:700;">Unlimited</div><div style="text-align:center;color:#5B6472;">Unlimited</div></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:13px 22px;font-size:13px;align-items:center;border-bottom:1px solid #F2F4F8;"><div style="font-weight:600;color:#18264B;">Custom integrations &amp; SSO</div><div style="text-align:center;color:#C7CDD8;">—</div><div style="text-align:center;color:#C7CDD8;">—</div><div style="text-align:center;color:#78BC43;font-weight:800;">+</div></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:13px 22px;font-size:13px;align-items:center;"><div style="font-weight:600;color:#18264B;">Support</div><div style="text-align:center;color:#5B6472;">Email</div><div style="text-align:center;color:#273B6E;font-weight:700;">Priority</div><div style="text-align:center;color:#5B6472;">Dedicated</div></div>
+      </div>
+
+      <!-- TERMS -->
+      <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;margin-top:36px;">Terms</div>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:11px;">
+        <div style="display:flex;gap:12px;font-size:12.5px;line-height:1.5;color:#3F4754;"><span style="font-family:'JetBrains Mono',monospace;color:#8C95A6;flex-shrink:0;">1.</span>Managed-sourcing fees are a percentage of accommodation spend, offset by negotiated savings that typically exceed the fee within year one.</div>
+        <div style="display:flex;gap:12px;font-size:12.5px;line-height:1.5;color:#3F4754;"><span style="font-family:'JetBrains Mono',monospace;color:#8C95A6;flex-shrink:0;">2.</span>A one-time implementation fee covers integration and migration; full network onboarding runs 90 days.</div>
+        <div style="display:flex;gap:12px;font-size:12.5px;line-height:1.5;color:#3F4754;"><span style="font-family:'JetBrains Mono',monospace;color:#8C95A6;flex-shrink:0;">3.</span>Network and Enterprise include a 99.9% uptime SLA and a 15-minute IROPS response target.</div>
+        <div style="display:flex;gap:12px;font-size:12.5px;line-height:1.5;color:#3F4754;"><span style="font-family:'JetBrains Mono',monospace;color:#8C95A6;flex-shrink:0;">4.</span>Plans may be upgraded at any time. Pricing in this document is valid for 60 days from the date of issue.</div>
+      </div>
+    </div>
+
+    <!-- CONTACT FOOTER -->
+    <div style="background:#273B6E;color:#fff;padding:24px 56px;display:flex;align-items:center;justify-content:space-between;">
+      <div><div style="font-size:17px;font-weight:800;letter-spacing:-.01em;">Want a plan modeled on your routes?</div><div style="font-size:12.5px;color:rgba(255,255,255,.65);margin-top:2px;">We'll size the right plan and the savings.</div></div>
+      <div style="display:flex;gap:24px;font-size:12.5px;color:rgba(255,255,255,.85);">
+        <span><span style="color:#78BC43;font-weight:700;">Email&nbsp;&nbsp;</span>sales@apiglobalsolutions.com</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+</body>
+</html>

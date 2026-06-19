@@ -147,10 +147,10 @@
   --fs-5xl:  60px;
   --fs-6xl:  76px;
 
-  --lh-tight:  1.1;
-  --lh-snug:   1.25;
-  --lh-normal: 1.5;
-  --lh-relaxed:1.65;
+  --lh-tight:  1.1;   /* @kind font */
+  --lh-snug:   1.25;  /* @kind font */
+  --lh-normal: 1.5;   /* @kind font */
+  --lh-relaxed:1.65;  /* @kind font */
 
   --tracking-tight:  -0.02em;
   --tracking-normal: 0;
@@ -158,11 +158,11 @@
   --tracking-widest: 0.12em;
 
   /* ───────── MOTION ───────── */
-  --ease-out:      cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-in-out:   cubic-bezier(0.5, 0, 0.2, 1);
-  --dur-fast:   120ms;
-  --dur-base:   180ms;
-  --dur-slow:   280ms;
+  --ease-out:      cubic-bezier(0.2, 0.8, 0.2, 1);  /* @kind other */
+  --ease-in-out:   cubic-bezier(0.5, 0, 0.2, 1);    /* @kind other */
+  --dur-fast:   120ms;  /* @kind other */
+  --dur-base:   180ms;  /* @kind other */
+  --dur-slow:   280ms;  /* @kind other */
 }
 
 /* ──────────────────────────────────────────────────────────

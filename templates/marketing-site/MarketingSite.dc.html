@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Marketing Site" description="One-page marketing / landing site — nav, hero, trust bar, feature grid, stat band, spotlight, CTA, footer" -->
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+  body { margin: 0; background: #FFFFFF; font-family: 'Mulish', sans-serif; color: #18264B; }
+  * { box-sizing: border-box; }
+  a { text-decoration: none; color: inherit; }
+</style>
+<script src="./ds-base.js"></script>
+</helmet>
+
+<div style="width:100%;overflow-x:hidden;">
+
+  <!-- ───────── NAV ───────── -->
+  <header style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid #EEF0F5;">
+    <nav style="max-width:1200px;margin:0 auto;height:72px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;">
+      <img src="../../assets/api-logo-navy.svg" alt="API" style="height:30px;" />
+      <div style="display:flex;align-items:center;gap:36px;">
+        <a href="#product" style="font-size:15px;font-weight:600;color:#5B6472;">Product</a>
+        <a href="#results" style="font-size:15px;font-weight:600;color:#5B6472;">Results</a>
+        <a href="#company" style="font-size:15px;font-weight:600;color:#5B6472;">Company</a>
+        <a href="#cta" style="display:inline-flex;align-items:center;height:42px;padding:0 22px;border-radius:9999px;background:#273B6E;color:#FFFFFF;font-size:15px;font-weight:700;">Book a demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ───────── HERO ───────── -->
+  <section style="position:relative;overflow:hidden;background:#0B1428;color:#FFFFFF;">
+    <div style="position:absolute;top:-180px;right:-120px;font-size:760px;line-height:1;font-weight:300;color:#78BC43;opacity:.10;user-select:none;">+</div>
+    <div style="max-width:1200px;margin:0 auto;padding:120px 32px 128px;position:relative;">
+      <div style="font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#78BC43;margin-bottom:28px;">Crew accommodation platform</div>
+      <h1 style="margin:0;max-width:880px;font-size:72px;line-height:1.04;letter-spacing:-.025em;font-weight:800;">Every crew, housed. Every disruption, handled.</h1>
+      <p style="margin:28px 0 0;max-width:620px;font-size:21px;line-height:1.55;color:rgba(255,255,255,.72);">API is the operating system for crew lodging, hotel sourcing, ground transport, and IROPS response — trusted by the world's leading carriers.</p>
+      <div style="margin-top:44px;display:flex;gap:16px;">
+        <a href="#cta" style="display:inline-flex;align-items:center;height:54px;padding:0 30px;border-radius:9999px;background:#78BC43;color:#0B1428;font-size:16px;font-weight:700;">Book a demo</a>
+        <a href="#product" style="display:inline-flex;align-items:center;height:54px;padding:0 30px;border-radius:9999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#FFFFFF;font-size:16px;font-weight:700;">See the platform</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── TRUST BAR ───────── -->
+  <section style="border-bottom:1px solid #EEF0F5;background:#F7F8FB;">
+    <div style="max-width:1200px;margin:0 auto;padding:36px 32px;display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:space-between;">
+      <span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8C95A6;">Trusted by leading carriers</span>
+      <div style="display:flex;gap:48px;align-items:center;font-size:22px;font-weight:800;letter-spacing:-.01em;color:#B6BECB;">
+        <span>CATHAY</span><span>EMIRATES</span><span>QATAR</span><span>SINGAPORE</span><span>ANA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── FEATURE GRID ───────── -->
+  <section id="product" style="max-width:1200px;margin:0 auto;padding:110px 32px;">
+    <div style="font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#4A8524;">One platform</div>
+    <h2 style="margin:12px 0 12px;font-size:48px;font-weight:800;letter-spacing:-.02em;max-width:760px;">Four workflows, one source of truth</h2>
+    <p style="margin:0 0 56px;max-width:560px;font-size:18px;line-height:1.55;color:#5B6472;">From schedule to check-in to invoice — no spreadsheets, no rekeying, no fire drills.</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;">
+      <div style="border:1px solid #EEF0F5;border-radius:16px;padding:34px;background:#FFFFFF;box-shadow:0 1px 2px rgba(39,59,110,.05);">
+        <div style="width:48px;height:48px;border-radius:12px;background:#EEF1F8;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#273B6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13M3 21h18M9 21v-7h6v7"/></svg>
+        </div>
+        <div style="font-size:22px;font-weight:800;color:#18264B;margin-bottom:8px;">Sourcing</div>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:#5B6472;">12,000+ vetted properties with negotiated rates, RFP automation, and contract management in one catalog.</p>
+      </div>
+      <div style="border:1px solid #EEF0F5;border-radius:16px;padding:34px;background:#FFFFFF;box-shadow:0 1px 2px rgba(39,59,110,.05);">
+        <div style="width:48px;height:48px;border-radius:12px;background:#EEF1F8;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#273B6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9v11M22 20V13a4 4 0 00-4-4H2M2 13h20M7 9V6h10v3"/></svg>
+        </div>
+        <div style="font-size:22px;font-weight:800;color:#18264B;margin-bottom:8px;">Crew lodging</div>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:#5B6472;">Rooming lists flow from crew schedules to confirmed bookings, with audit-ready billing attached.</p>
+      </div>
+      <div style="border:1px solid #EEF0F5;border-radius:16px;padding:34px;background:#FFFFFF;box-shadow:0 1px 2px rgba(39,59,110,.05);">
+        <div style="width:48px;height:48px;border-radius:12px;background:#EEF1F8;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#273B6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h14a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2zM2 12h19.5M8 6v6M16 6v6"/></svg>
+        </div>
+        <div style="font-size:22px;font-weight:800;color:#18264B;margin-bottom:8px;">Ground transport</div>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:#5B6472;">Coordinated transfers synced to flight times and crew movements, fully integrated with lodging.</p>
+      </div>
+      <div style="border:1px solid #EEF0F5;border-radius:16px;padding:34px;background:#FFFFFF;box-shadow:0 1px 2px rgba(39,59,110,.05);">
+        <div style="width:48px;height:48px;border-radius:12px;background:#EEF1F8;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#273B6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg>
+        </div>
+        <div style="font-size:22px;font-weight:800;color:#18264B;margin-bottom:8px;">IROPS response</div>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:#5B6472;">Disruptions trigger instant relocation suggestions with live availability and one-tap crew notification.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── STAT BAND ───────── -->
+  <section id="results" style="position:relative;overflow:hidden;background:#78BC43;">
+    <div style="position:absolute;bottom:-160px;left:-50px;font-size:480px;line-height:1;font-weight:300;color:#0B1428;opacity:.07;user-select:none;">+</div>
+    <div style="max-width:1200px;margin:0 auto;padding:88px 32px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;">
+      <div>
+        <div style="font-size:76px;font-weight:800;letter-spacing:-.03em;color:#0B1428;line-height:1;font-variant-numeric:tabular-nums;">32%</div>
+        <div style="margin-top:14px;font-size:17px;line-height:1.45;color:#1E3A24;font-weight:600;">lower cost per room-night in year one</div>
+      </div>
+      <div>
+        <div style="font-size:76px;font-weight:800;letter-spacing:-.03em;color:#0B1428;line-height:1;font-variant-numeric:tabular-nums;">12k+</div>
+        <div style="margin-top:14px;font-size:17px;line-height:1.45;color:#1E3A24;font-weight:600;">properties in the global sourcing network</div>
+      </div>
+      <div>
+        <div style="font-size:76px;font-weight:800;letter-spacing:-.03em;color:#0B1428;line-height:1;font-variant-numeric:tabular-nums;">4&nbsp;min</div>
+        <div style="margin-top:14px;font-size:17px;line-height:1.45;color:#1E3A24;font-weight:600;">median IROPS relocation turnaround</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── SPOTLIGHT ───────── -->
+  <section id="company" style="max-width:1200px;margin:0 auto;padding:110px 32px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+    <div>
+      <div style="font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#4A8524;">Built for operations</div>
+      <h2 style="margin:12px 0 20px;font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1.1;">A live console your ops team will actually trust</h2>
+      <p style="margin:0 0 28px;font-size:18px;line-height:1.6;color:#5B6472;">Every booking, flight, and invoice in one navy-and-green workspace — designed with the same density and calm your dispatchers need at 3am.</p>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;color:#18264B;"><span style="color:#78BC43;font-size:20px;font-weight:300;">+</span>Real-time rooming lists across every carrier</div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;color:#18264B;"><span style="color:#78BC43;font-size:20px;font-weight:300;">+</span>Automated reconciliation and dispute tracking</div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;color:#18264B;"><span style="color:#78BC43;font-size:20px;font-weight:300;">+</span>IROPS playbooks that act in minutes, not hours</div>
+      </div>
+    </div>
+    <div style="background:#0B1428;border-radius:18px;padding:24px;box-shadow:0 24px 48px -12px rgba(39,59,110,.30);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#78BC43;">Today's rooming list</span>
+        <span style="font-size:11px;color:rgba(255,255,255,.5);font-family:'JetBrains Mono',monospace;">186 properties</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);border-radius:10px;padding:14px 16px;">
+          <div><div style="font-size:14px;font-weight:700;color:#fff;">Hilton Midtown</div><div style="font-size:12px;color:rgba(255,255,255,.5);font-family:'JetBrains Mono',monospace;">BA 178 · 7Y2QXP</div></div>
+          <span style="font-size:11px;font-weight:700;color:#0B1428;background:#78BC43;border-radius:9999px;padding:4px 12px;">Confirmed</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);border-radius:10px;padding:14px 16px;">
+          <div><div style="font-size:14px;font-weight:700;color:#fff;">Pullman HND</div><div style="font-size:12px;color:rgba(255,255,255,.5);font-family:'JetBrains Mono',monospace;">JL 006 · M3T0PL</div></div>
+          <span style="font-size:11px;font-weight:700;color:#fff;background:rgba(198,52,44,.85);border-radius:9999px;padding:4px 12px;">IROPS</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);border-radius:10px;padding:14px 16px;">
+          <div><div style="font-size:14px;font-weight:700;color:#fff;">Sofitel CDG</div><div style="font-size:12px;color:rgba(255,255,255,.5);font-family:'JetBrains Mono',monospace;">AF 011 · K4QX11</div></div>
+          <span style="font-size:11px;font-weight:700;color:#0B1428;background:#78BC43;border-radius:9999px;padding:4px 12px;">Confirmed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── CTA ───────── -->
+  <section id="cta" style="position:relative;overflow:hidden;background:#273B6E;color:#FFFFFF;">
+    <div style="position:absolute;bottom:-220px;right:-110px;font-size:660px;line-height:1;font-weight:300;color:#FFFFFF;opacity:.06;user-select:none;">+</div>
+    <div style="max-width:1200px;margin:0 auto;padding:100px 32px;position:relative;text-align:center;">
+      <h2 style="margin:0 auto;max-width:760px;font-size:52px;font-weight:800;letter-spacing:-.025em;line-height:1.08;">See API in action with your own routes</h2>
+      <p style="margin:22px auto 40px;max-width:520px;font-size:19px;line-height:1.55;color:rgba(255,255,255,.75);">A 30-minute walkthrough using your crew schedules and properties.</p>
+      <a href="#" style="display:inline-flex;align-items:center;height:56px;padding:0 34px;border-radius:9999px;background:#78BC43;color:#0B1428;font-size:17px;font-weight:700;">Book a demo</a>
+    </div>
+  </section>
+
+  <!-- ───────── FOOTER ───────── -->
+  <footer style="background:#0B1428;color:rgba(255,255,255,.6);">
+    <div style="max-width:1200px;margin:0 auto;padding:56px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;">
+      <img src="../../assets/api-logo-white.svg" alt="API" style="height:28px;" />
+      <div style="display:flex;gap:32px;font-size:14px;font-weight:600;">
+        <a href="#product" style="color:rgba(255,255,255,.6);">Product</a>
+        <a href="#results" style="color:rgba(255,255,255,.6);">Results</a>
+        <a href="#company" style="color:rgba(255,255,255,.6);">Company</a>
+        <a href="#cta" style="color:rgba(255,255,255,.6);">Contact</a>
+      </div>
+      <span style="font-size:13px;color:rgba(255,255,255,.4);">© 2026 API Global Solutions</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+</body>
+</html>
