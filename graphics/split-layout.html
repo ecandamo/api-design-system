@@ -1,0 +1,232 @@
+<!-- @dsCard group="Graphics" name="Split Layout" subtitle="Prose + visual paired 2-column layout" viewport="720x700" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split layout — API proposal graphic</title>
+<!--
+metadata:
+  name: split-layout
+  category: layout
+  source-trigger: |
+    Use whenever the source has a paired concept — a visual on one side and prose on the other.
+    Common patterns: diagram + explanation, screenshot + bullet list, stat + supporting text.
+    Fills the gap left by all the full-width components and replaces the docx's two-column tables
+    that are really a text + image layout in disguise.
+  proposal-sections:
+    - solution-overview
+    - feature-explainer
+    - product-walkthrough
+    - methodology-section
+    - any section that pairs one visual with one piece of prose
+  source-evidence-required:
+    - one heading (3 to 8 words)
+    - one short body paragraph (1 to 3 sentences)
+    - 2 to 5 bullet points (optional)
+    - one visual to slot on the other side (diagram, screenshot, mini-chart, stat card)
+  insertion: |
+    Place after a paragraph that sets up the pairing. Default split is 5fr / 7fr (prose / visual)
+    with the visual on the right; swap the order by adding .reverse on the container. The visual
+    slot is unstyled by default — drop in any other component (closed-loop-cycle, screenshot-card,
+    a kpi-card, an SVG, an image). Never use this for two equal blocks of prose; that's not a
+    split, it's a two-column. Atomic on the page — never breaks across pages.
+  replaces-docx-image: |
+    Sometimes — replaces a docx 2-column table where one cell holds an image and the other holds
+    text. More often this is net-new structural chrome that lifts a paragraph + image pair into
+    a deliberate split layout the docx rendered as inline content.
+  fallback: |
+    If no visual is ready, drop a .visual-placeholder in the slot — the layout still works. If
+    the prose is short (no bullets), let the visual dominate by switching the split to 4fr / 8fr.
+    For mobile / narrow contexts, the layout collapses to stacked single-column.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --api-navy: #273B6E;
+  --green-500: #78BC43;
+  --green-700: #4A8524;
+  --navy-50: #EEF1F8;
+  --navy-700: #18264B;
+  --ink-50: #F7F8FB;
+  --ink-100: #EEF0F5;
+  --ink-200: #D4D9E1;
+  --ink-400: #8C95A6;
+  --ink-600: #5B6472;
+  --ink-700: #3F4754;
+  --ink-900: #11151E;
+  --border-soft: #EEF0F5;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  --fs-xs: 11px;
+  --fs-sm: 13px;
+  --fs-base: 14.5px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+
+  --font-sans: 'Mulish', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ink-100);
+  font-family: var(--font-docs);
+  color: var(--ink-900);
+  padding: 48px;
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-8);
+  align-items: center;
+  max-width: 980px;
+  margin: 0 auto;
+  break-inside: avoid;
+}
+.split-layout.reverse { grid-template-columns: 7fr 5fr; }
+.split-layout.reverse .prose { order: 2; }
+.split-layout.reverse .visual { order: 1; }
+
+@media (max-width: 720px) {
+  .split-layout, .split-layout.reverse {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .split-layout.reverse .prose,
+  .split-layout.reverse .visual { order: initial; }
+}
+
+.split-layout .eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green-700);
+  margin-bottom: var(--space-3);
+}
+.split-layout h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  color: var(--navy-700);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-4);
+}
+.split-layout .body {
+  font-family: var(--font-docs);
+  font-size: var(--fs-md);
+  color: var(--ink-700);
+  line-height: 1.7;
+  margin: 0 0 var(--space-5);
+}
+.split-layout ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.split-layout li {
+  display: flex;
+  gap: var(--space-3);
+  font-family: var(--font-docs);
+  font-size: var(--fs-base);
+  color: var(--ink-700);
+  line-height: 1.5;
+}
+.split-layout li::before {
+  content: "+";
+  color: var(--green-500);
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+/* Visual slot — drop any component or image inside */
+.split-layout .visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.split-layout .visual-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--ink-50);
+  border: 1px dashed var(--ink-200);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-400);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<!-- Demo 1: visual on right (default) -->
+<div class="split-layout">
+  <div class="prose">
+    <div class="eyebrow">Closed-loop platform</div>
+    <h3>One workflow, every stage, fully connected</h3>
+    <p class="body">From schedule ingestion to invoice reconciliation, ACES keeps every booking, change and payment in a single source of truth — no rekeying, no fire drills, no spreadsheets.</p>
+    <ul>
+      <li>Real-time rooming lists across all hubs</li>
+      <li>Automated billing &amp; dispute tracking</li>
+      <li>IROPS relocation in under 4 minutes</li>
+      <li>Audit-ready reporting for finance &amp; ops</li>
+    </ul>
+  </div>
+  <div class="visual">
+    <!-- Drop any component, SVG, or image here. Example placeholder shown. -->
+    <div class="visual-placeholder">Visual slot · diagram, screenshot, chart</div>
+  </div>
+</div>
+
+<div style="height:48px;"></div>
+
+<!-- Demo 2: visual on left (.reverse) -->
+<div class="split-layout reverse">
+  <div class="prose">
+    <div class="eyebrow">Live ops console</div>
+    <h3>The view your dispatchers will actually trust</h3>
+    <p class="body">A calm, dense interface designed for 3am decisions — not a marketing dashboard. Every booking, flight and invoice in one navy-and-green workspace.</p>
+    <ul>
+      <li>Real-time crew locations</li>
+      <li>Disruption playbooks, one click away</li>
+      <li>Side-by-side cost &amp; coverage views</li>
+    </ul>
+  </div>
+  <div class="visual">
+    <div class="visual-placeholder">Visual slot · drop screenshot-card or any image</div>
+  </div>
+</div>
+
+</body>
+</html>

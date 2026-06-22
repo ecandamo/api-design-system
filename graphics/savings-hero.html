@@ -1,0 +1,88 @@
+<!-- @dsCard group="Graphics" name="Savings Hero" subtitle="Before / After / Savings three-up panel · the savings story at a glance" viewport="720x260" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings hero — API proposal graphic</title>
+<!--
+metadata:
+  name: savings-hero
+  category: pricing
+  source-trigger: |
+    Use when the source needs to communicate the SAVINGS STORY for a deal — pairs the customer's
+    current spend, their projected with-API spend, and the resulting saving (% or absolute). Use
+    once per pricing document, near the top. Distinct from navy-stat-hero (which spotlights ONE
+    number) and kpi-card-row (which is a row of independent stats).
+  proposal-sections:
+    - commercial-summary
+    - savings-claim
+    - executive-pricing-summary
+  source-evidence-required:
+    - "Before" / current spend figure (with optional sub-label)
+    - "With API" / projected spend figure (with optional sub-label)
+    - "Savings" figure (% recommended; absolute $ as a secondary line)
+    - optional source / assumptions footnote
+  insertion: |
+    Place as a hero block near the top of the pricing document — ideally right after the masthead
+    or the executive paragraph. The three cells use color to signal: ink-700 (Before, dim), navy-700
+    (With API, bold), green-700 (Savings, largest). Atomic — never splits across pages.
+  replaces-docx-image: |
+    Yes — typical replacement for a "savings infographic" the docx renders as a flattened image.
+    The HTML version stays editable and re-uses the brand stack.
+  fallback: |
+    If only ONE figure is the story (e.g. just "32% lower cost"), use navy-stat-hero instead.
+    If you have 4+ comparison numbers, use kpi-card-row.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --api-white:#FFFFFF;
+  --navy-500:#273B6E;--navy-700:#18264B;--navy-900:#0B1428;
+  --green-50:#F2FAEA;--green-200:#BAE391;--green-500:#78BC43;--green-700:#4A8524;
+  --ink-50:#F7F8FB;--ink-100:#EEF0F5;--ink-200:#D4D9E1;--ink-300:#B6BECB;--ink-500:#7F7F7F;--ink-700:#3F4754;--ink-900:#11151E;
+  --border-soft:#EEF0F5;
+  --radius-lg:14px;
+  --font-display:'Mulish',ui-sans-serif,system-ui,sans-serif;
+  --font-docs:'Questrial',ui-sans-serif,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+.savings-hero{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:0;background:var(--api-white);border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden;break-inside:avoid}
+.sh-cell{padding:24px 26px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--border-soft)}
+.sh-cell:last-child{border-right:0}
+.sh-cell .sh-label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-500)}
+.sh-cell .sh-value{font-family:var(--font-display);font-weight:800;letter-spacing:-0.025em;line-height:1;font-variant-numeric:tabular-nums}
+.sh-cell .sh-meta{font-family:var(--font-docs);font-size:11.5px;color:var(--ink-500);margin-top:4px;line-height:1.4}
+.sh-before .sh-value{font-size:30px;color:var(--ink-400);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--ink-300)}
+.sh-after .sh-value{font-size:34px;color:var(--navy-700)}
+.sh-saving{background:var(--green-50)}
+.sh-saving .sh-label{color:var(--green-700)}
+.sh-saving .sh-value{font-size:48px;color:var(--green-700)}
+.sh-saving .sh-meta{color:var(--green-700)}
+</style>
+</head>
+<body style="margin:0;padding:48px;background:var(--ink-100);font-family:var(--font-docs);color:var(--ink-900);min-height:100vh;">
+<div style="max-width:794px;margin:0 auto;background:var(--api-white);padding:48px;border-radius:14px;">
+
+  <div class="savings-hero">
+    <div class="sh-cell sh-before">
+      <div class="sh-label">Before · current spend</div>
+      <div class="sh-value">$820,000</div>
+      <div class="sh-meta">Year 1 · indicative baseline</div>
+    </div>
+    <div class="sh-cell sh-after">
+      <div class="sh-label">With API · Year 1</div>
+      <div class="sh-value">$561,000</div>
+      <div class="sh-meta">All services included</div>
+    </div>
+    <div class="sh-cell sh-saving">
+      <div class="sh-label">You save</div>
+      <div class="sh-value">32%</div>
+      <div class="sh-meta">≈ $259,000 Year 1 · funds program in Year 1</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

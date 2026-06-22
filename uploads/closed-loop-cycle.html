@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closed-loop cycle — API proposal graphic</title>
+<!--
+metadata:
+  name: closed-loop-cycle
+  category: diagram
+  source-trigger: |
+    Use when the source describes a cyclical end-to-end process — typically 4 to 6 stages that
+    feed into each other in a loop, where the output of the last stage becomes the input of the
+    first. Distinct from process-pipeline (linear) and vertical-phase-track (time-bound).
+  proposal-sections:
+    - solution-overview
+    - closed-loop-process
+    - end-to-end-cycle
+    - integrated-platform
+  source-evidence-required:
+    - exactly 6 stages (use 4 or 5 with adjusted SVG positions if fewer)
+    - one stage name per node (1 to 3 words)
+    - one subtitle per node (3 to 5 words, optional tools/sub-features)
+    - a central label (typically "CLOSED-LOOP" or platform name)
+  insertion: |
+    Hero-position diagram — typically the first major visual after a solution intro paragraph.
+    Anchors the rest of the section. The 360x666 SVG is tuned for a 794px A4 page.
+  replaces-docx-image: |
+    Yes — direct replacement for the photo-realistic circular flow diagram the docx renders as a
+    flattened image. The SVG version is editable, prints clean, and stays on-brand.
+  fallback: |
+    If only 3 to 4 stages, simplify to a triangle/square arrangement (manual SVG edit needed).
+    If the process is not cyclical, use process-pipeline instead.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --navy-500: #273B6E;
+  --navy-700: #18264B;
+  --navy-900: #0B1428;
+  --green-500: #78BC43;
+  --ink-100: #EEF0F5;
+  --ink-500: #7F7F7F;
+  --ink-900: #11151E;
+
+  --space-5: 20px;
+
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.cycle-frame {
+  width: 100%;
+  height: 360px;
+  margin: var(--space-5) 0;
+}
+.cycle-node {
+  fill: var(--api-white);
+  stroke: var(--navy-500);
+  stroke-width: 1.5;
+}
+.cycle-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  fill: var(--navy-700);
+  text-anchor: middle;
+}
+.cycle-sub {
+  font-family: var(--font-docs);
+  font-size: 9px;
+  fill: var(--ink-500);
+  text-anchor: middle;
+}
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+<div style="max-width:794px; margin:0 auto; background:var(--api-white); padding:48px; border-radius:14px;">
+
+  <div class="cycle-frame">
+    <svg viewBox="0 0 666 360" width="100%" height="360" xmlns="http://www.w3.org/2000/svg" aria-label="Closed-loop cycle">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#78BC43"/>
+        </marker>
+      </defs>
+
+      <!-- Center hub -->
+      <circle cx="333" cy="180" r="56" fill="#0B1428"/>
+      <text x="333" y="170" text-anchor="middle" font-family="Mulish, sans-serif" font-size="11" font-weight="800" fill="#78BC43" letter-spacing="2">CLOSED-LOOP</text>
+      <!-- API logo placeholder — would render api-logo-white.svg here, ~80x30px, anchored at x=293 y=178 -->
+
+      <!-- 6 nodes arranged clockwise around the center -->
+      <!-- 1 Stage One (top) -->
+      <g>
+        <rect x="263" y="22" width="140" height="60" rx="10" class="cycle-node"/>
+        <text x="333" y="46" class="cycle-label">Stage One</text>
+        <text x="333" y="60" class="cycle-label">label line two</text>
+        <text x="333" y="74" class="cycle-sub">Sub-feature · Sub-feature</text>
+      </g>
+      <!-- 2 Stage Two (top right) -->
+      <g>
+        <rect x="463" y="92" width="160" height="60" rx="10" class="cycle-node"/>
+        <text x="543" y="116" class="cycle-label">Stage Two</text>
+        <text x="543" y="130" class="cycle-sub">Sub-feature · Sub-feature</text>
+      </g>
+      <!-- 3 Stage Three (bottom right) -->
+      <g>
+        <rect x="463" y="208" width="160" height="60" rx="10" class="cycle-node"/>
+        <text x="543" y="232" class="cycle-label">Stage Three</text>
+        <text x="543" y="246" class="cycle-sub">Sub-feature · Sub-feature</text>
+      </g>
+      <!-- 4 Stage Four (bottom) -->
+      <g>
+        <rect x="263" y="278" width="140" height="60" rx="10" class="cycle-node"/>
+        <text x="333" y="302" class="cycle-label">Stage Four</text>
+        <text x="333" y="316" class="cycle-sub">Sub-feature · Sub-feature</text>
+      </g>
+      <!-- 5 Stage Five (bottom left) -->
+      <g>
+        <rect x="43" y="208" width="160" height="60" rx="10" class="cycle-node"/>
+        <text x="123" y="232" class="cycle-label">Stage Five</text>
+        <text x="123" y="246" class="cycle-sub">Sub-feature · Sub-feature</text>
+      </g>
+      <!-- 6 Stage Six (top left) -->
+      <g>
+        <rect x="43" y="92" width="160" height="60" rx="10" class="cycle-node"/>
+        <text x="123" y="116" class="cycle-label">Stage Six</text>
+        <text x="123" y="130" class="cycle-sub">Sub-feature · Sub-feature</text>
+      </g>
+
+      <!-- Arrows clockwise between stages -->
+      <path d="M 403 60 Q 443 70 470 95"  fill="none" stroke="#78BC43" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+      <path d="M 543 152 L 543 205"        fill="none" stroke="#78BC43" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+      <path d="M 463 268 Q 430 295 405 304" fill="none" stroke="#78BC43" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+      <path d="M 263 308 Q 230 295 205 268" fill="none" stroke="#78BC43" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+      <path d="M 123 208 L 123 155"        fill="none" stroke="#78BC43" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+      <path d="M 203 95 Q 230 70 263 60"   fill="none" stroke="#78BC43" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+    </svg>
+  </div>
+
+</div>
+</body>
+</html>

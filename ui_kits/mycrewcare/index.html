@@ -1,0 +1,254 @@
+<!-- @dsCard group="UI Kit — MyCrewCare" name="MyCrewCare Mobile" subtitle="Crew-facing mobile app · 4 representative screens" viewport="900x780" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyCrewCare — Mobile UI Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --api-white:#FFFFFF;
+  --navy-500:#273B6E;--navy-700:#18264B;--navy-900:#0B1428;
+  --green-500:#78BC43;--green-700:#4A8524;
+  --green-50:#F2FAEA;--green-200:#BAE391;
+  --navy-50:#EEF1F8;
+  --ink-50:#F7F8FB;--ink-100:#EEF0F5;--ink-200:#D4D9E1;--ink-400:#8C95A6;--ink-500:#7F7F7F;--ink-700:#3F4754;--ink-900:#11151E;
+  --red-50:#FBECEB;--red-500:#C6342C;
+  --amber-50:#FDF3E0;--amber-700:#C47A0B;
+  --border-soft:#EEF0F5;
+  --font-display:'Mulish',ui-sans-serif,system-ui,sans-serif;
+  --font-docs:'Questrial',ui-sans-serif,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--ink-100);font-family:var(--font-docs);color:var(--ink-900);min-height:100vh;padding:40px 24px}
+.kit-shell{max-width:1080px;margin:0 auto}
+.kit-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border-soft)}
+.kit-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green-700);margin-bottom:6px}
+.kit-title{font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--navy-700);margin:0}
+.kit-sub{font-family:var(--font-docs);font-size:14px;color:var(--ink-700);margin-top:4px;max-width:560px;line-height:1.55}
+.phone-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.phone-frame{position:relative;width:240px;height:500px;background:var(--navy-900);border-radius:36px;padding:10px;box-shadow:0 12px 32px rgba(11,20,40,.22)}
+.phone-screen{position:relative;width:100%;height:100%;background:var(--api-white);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.phone-notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80px;height:18px;background:var(--navy-900);border-radius:9999px;z-index:5}
+.status-bar{height:28px;padding:8px 18px 0;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:9.5px;font-weight:700;color:var(--navy-900);flex-shrink:0}
+.status-bar .icons{display:flex;gap:4px;align-items:center}
+.status-bar .icons span{font-size:8.5px}
+.app-header{padding:8px 16px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-bottom:1px solid var(--border-soft)}
+.app-header .logo{height:14px;width:auto}
+.app-header .avatar{width:22px;height:22px;border-radius:9999px;background:var(--navy-500);color:#fff;font-family:var(--font-display);font-weight:700;font-size:9px;display:flex;align-items:center;justify-content:center}
+.screen-body{flex:1;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--ink-50)}
+.screen-eyebrow{font-family:var(--font-mono);font-size:8.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-500)}
+.screen-h1{font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--navy-700);letter-spacing:-.015em;margin:0;line-height:1.15}
+.screen-h2{font-family:var(--font-display);font-size:12px;font-weight:800;color:var(--navy-700);margin:0}
+.body-card{background:var(--api-white);border:1px solid var(--border-soft);border-radius:10px;padding:10px 12px}
+.kv{display:flex;align-items:baseline;justify-content:space-between;font-size:10.5px}
+.kv .k{color:var(--ink-500);font-family:var(--font-mono);font-size:9px;letter-spacing:.04em;text-transform:uppercase}
+.kv .v{color:var(--navy-700);font-weight:700}
+.mono{font-family:var(--font-mono)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:9999px;font-family:var(--font-mono);font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pill.g{background:var(--green-50);color:var(--green-700)}
+.pill.a{background:var(--amber-50);color:var(--amber-700)}
+.pill.r{background:var(--red-50);color:var(--red-500)}
+.pill.n{background:var(--navy-50);color:var(--navy-500)}
+.tab-bar{height:48px;padding:0 14px;border-top:1px solid var(--border-soft);background:var(--api-white);display:flex;align-items:center;justify-content:space-around;flex-shrink:0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--font-mono);font-size:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-400)}
+.tab.is-active{color:var(--green-700)}
+.tab .icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center}
+.tab .icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-primary{display:flex;align-items:center;justify-content:center;height:36px;background:var(--green-500);color:var(--navy-900);font-family:var(--font-display);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;flex-shrink:0;margin-top:auto}
+.btn-secondary{display:flex;align-items:center;justify-content:center;height:36px;background:var(--api-white);border:1px solid var(--border-soft);color:var(--navy-700);font-family:var(--font-display);font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border-radius:8px;flex-shrink:0}
+.phone-caption{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-700);text-align:center}
+.phone-caption small{display:block;margin-top:2px;font-family:var(--font-docs);font-size:11px;font-weight:400;color:var(--ink-500);letter-spacing:0;text-transform:none}
+.star{color:var(--green-500);font-size:12px;letter-spacing:1.5px}
+.star.dim{color:var(--ink-200)}
+.divider{height:1px;background:var(--border-soft);margin:2px 0}
+.alert-card{background:var(--red-50);border:1px solid #F2C9C5;border-left:3px solid var(--red-500);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.alert-card .alert-title{font-family:var(--font-display);font-size:11.5px;font-weight:800;color:var(--navy-900);line-height:1.2}
+.alert-card .alert-body{font-family:var(--font-docs);font-size:10.5px;line-height:1.4;color:var(--ink-700)}
+.diff-row{display:flex;align-items:center;gap:8px}
+.diff-row .arrow{color:var(--green-700);font-size:14px;font-weight:300;line-height:1}
+</style>
+</head>
+<body>
+<div class="kit-shell">
+
+  <div class="kit-header">
+    <div>
+      <div class="kit-eyebrow">UI Kit · Mobile</div>
+      <h1 class="kit-title">MyCrewCare — crew-facing mobile app</h1>
+      <p class="kit-sub">Four representative screens for the MyCrewCare mobile UI: tonight's lodging, the property detail, post-stay feedback, and an IROPS alert with auto-relocation.</p>
+    </div>
+  </div>
+
+  <div class="phone-grid">
+
+    <!-- ───── PHONE 1 · TODAY ───── -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="status-bar"><span>09:24</span><span class="icons"><span>●●●</span><span>5G</span><span>96</span></span></div>
+          <div class="app-header">
+            <img class="logo" src="../../assets/products/mycrewcare-color.svg" alt="MyCrewCare"/>
+            <div class="avatar">SK</div>
+          </div>
+          <div class="screen-body">
+            <div class="screen-eyebrow">Tonight · Tue 22 Sep</div>
+            <h2 class="screen-h1">You're staying at Pullman HND</h2>
+            <div class="body-card">
+              <div class="kv"><span class="k">Check-in</span><span class="v mono">22:40 · TONIGHT</span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">Room</span><span class="v mono">812 · KING NS</span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">Pickup</span><span class="v mono">05:50 · LOBBY</span></div>
+            </div>
+            <div class="screen-eyebrow" style="margin-top:6px;">Next flight</div>
+            <div class="body-card">
+              <div class="kv"><span class="k mono">JL 006</span><span class="pill g">ON TIME</span></div>
+              <div class="kv" style="margin-top:6px"><span class="k">HND → JFK</span><span class="v mono">07:20</span></div>
+            </div>
+            <div class="btn-primary">Open boarding pass</div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab is-active"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg></span>Today</div>
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M3 21h18M9 21v-7h6v7"/></svg></span>Trips</div>
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span>Inbox</div>
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0114 0"/></svg></span>Me</div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-caption">Today<small>Tonight's lodging at a glance</small></div>
+    </div>
+
+    <!-- ───── PHONE 2 · HOTEL DETAIL ───── -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="status-bar"><span>09:24</span><span class="icons"><span>●●●</span><span>5G</span><span>96</span></span></div>
+          <div class="app-header">
+            <img class="logo" src="../../assets/products/mycrewcare-color.svg" alt="MyCrewCare"/>
+            <div class="avatar">SK</div>
+          </div>
+          <div class="screen-body">
+            <div class="screen-eyebrow">Property</div>
+            <h2 class="screen-h1">Pullman HND</h2>
+            <div style="font-family:var(--font-mono);font-size:9px;color:var(--ink-500);letter-spacing:.04em">2-12-9 Hanedakuko · Tokyo · Japan</div>
+            <div class="body-card">
+              <div class="kv"><span class="k">Rating</span><span class="star">★★★★<span class="dim">★</span></span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">Distance to airport</span><span class="v mono">800 m</span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">WiFi</span><span class="v mono">FREE · FAST</span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">Gym · Pool</span><span class="v mono">24/7 · 06–22</span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">Crew breakfast</span><span class="v mono">04:00–10:00</span></div>
+            </div>
+            <div class="body-card" style="background:var(--green-50);border-color:var(--green-200)">
+              <div class="screen-eyebrow" style="color:var(--green-700)">Your last stay</div>
+              <div class="kv" style="margin-top:4px"><span class="k">Rated</span><span class="star">★★★★★</span></div>
+            </div>
+            <div class="btn-secondary">Get directions</div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg></span>Today</div>
+            <div class="tab is-active"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M3 21h18M9 21v-7h6v7"/></svg></span>Trips</div>
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span>Inbox</div>
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0114 0"/></svg></span>Me</div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-caption">Property<small>Hotel detail · ratings · amenities</small></div>
+    </div>
+
+    <!-- ───── PHONE 3 · RATE STAY ───── -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="status-bar"><span>09:24</span><span class="icons"><span>●●●</span><span>5G</span><span>96</span></span></div>
+          <div class="app-header">
+            <img class="logo" src="../../assets/products/mycrewcare-color.svg" alt="MyCrewCare"/>
+            <div class="avatar">SK</div>
+          </div>
+          <div class="screen-body">
+            <div class="screen-eyebrow">Post-stay</div>
+            <h2 class="screen-h1">How was your stay?</h2>
+            <div style="font-family:var(--font-docs);font-size:10.5px;color:var(--ink-700);line-height:1.45">Your scores help us source better properties for the whole crew.</div>
+            <div class="body-card">
+              <div class="kv"><span class="k">Room comfort</span><span class="star">★★★★<span class="dim">★</span></span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">Sleep quality</span><span class="star">★★★★★</span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">Breakfast</span><span class="star">★★★<span class="dim">★★</span></span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">Noise</span><span class="star">★★★★<span class="dim">★</span></span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">Transport</span><span class="star">★★★★★</span></div>
+            </div>
+            <div class="body-card" style="background:var(--api-white)">
+              <div class="screen-eyebrow">Notes (optional)</div>
+              <div style="font-family:var(--font-docs);font-size:10.5px;color:var(--ink-500);margin-top:6px;font-style:italic">Add any context the next crew should know…</div>
+            </div>
+            <div class="btn-primary">Submit feedback</div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg></span>Today</div>
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M3 21h18M9 21v-7h6v7"/></svg></span>Trips</div>
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span>Inbox</div>
+            <div class="tab is-active"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0114 0"/></svg></span>Me</div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-caption">Rate stay<small>5-attribute feedback · post-stay</small></div>
+    </div>
+
+    <!-- ───── PHONE 4 · IROPS ALERT ───── -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="status-bar"><span>14:08</span><span class="icons"><span>●●●</span><span>5G</span><span>72</span></span></div>
+          <div class="app-header">
+            <img class="logo" src="../../assets/products/mycrewcare-color.svg" alt="MyCrewCare"/>
+            <div class="avatar">SK</div>
+          </div>
+          <div class="screen-body">
+            <div class="screen-eyebrow">IROPS alert · 2m ago</div>
+            <div class="alert-card">
+              <div class="alert-title">JL 006 delayed · +5h</div>
+              <div class="alert-body">Operations has booked you an extra night. New transport time and hotel below.</div>
+            </div>
+            <div class="screen-eyebrow" style="margin-top:6px;">What's changed</div>
+            <div class="body-card">
+              <div class="kv"><span class="k">Hotel</span><span class="v"><span class="pill n">UPDATED</span></span></div>
+              <div class="diff-row" style="margin-top:6px"><span style="font-family:var(--font-docs);font-size:10px;color:var(--ink-500);text-decoration:line-through">Villa Fontaine HND</span><span class="arrow">→</span><span class="v mono" style="font-size:10.5px;color:var(--navy-700);font-weight:700">Pullman HND · ext.</span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">Pickup</span><span class="v"><span class="pill n">UPDATED</span></span></div>
+              <div class="diff-row" style="margin-top:6px"><span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-500);text-decoration:line-through">05:50</span><span class="arrow">→</span><span class="v mono" style="font-size:10.5px;color:var(--navy-700);font-weight:700">10:50 · LOBBY</span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">New ETD</span><span class="v mono">12:20 LOCAL</span></div>
+            </div>
+            <div class="btn-primary">Acknowledge</div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg></span>Today</div>
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M3 21h18M9 21v-7h6v7"/></svg></span>Trips</div>
+            <div class="tab is-active"><span class="icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span>Inbox</div>
+            <div class="tab"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0114 0"/></svg></span>Me</div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-caption">IROPS alert<small>Live diff · old vs. new arrangement</small></div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>

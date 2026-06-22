@@ -15,6 +15,11 @@
   body { margin: 0; background: #FFFFFF; font-family: 'Mulish', sans-serif; color: #18264B; }
   * { box-sizing: border-box; }
   a { text-decoration: none; color: inherit; }
+
+  /* ── graphics/customer-logo-wall.html (canonical asset-slot pattern) ── */
+  .clw-row{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+  .clw-row img{height:28px;width:auto;opacity:0.7;filter:grayscale(1)}
+  .clw-row .logo-slot{height:28px;width:108px;border:1px dashed #8C95A6;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Mulish',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#8C95A6}
 </style>
 <script src="./ds-base.js"></script>
 </helmet>
@@ -48,12 +53,20 @@
     </div>
   </section>
 
-  <!-- ───────── TRUST BAR ───────── -->
+  <!-- ───────── TRUST BAR ─────────
+       Composes graphics/customer-logo-wall.html canonical pattern
+       (.clw-row > .logo-slot) — dashed slots stay until real carrier
+       logos drop in: replace each <div class="logo-slot"> with
+       <img src="../../assets/customers/[carrier]-logo.svg" alt="…"> -->
   <section style="border-bottom:1px solid #EEF0F5;background:#F7F8FB;">
     <div style="max-width:1200px;margin:0 auto;padding:36px 32px;display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:space-between;">
       <span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8C95A6;">Trusted by leading carriers</span>
-      <div style="display:flex;gap:48px;align-items:center;font-size:22px;font-weight:800;letter-spacing:-.01em;color:#B6BECB;">
-        <span>CATHAY</span><span>EMIRATES</span><span>QATAR</span><span>SINGAPORE</span><span>ANA</span>
+      <div class="clw-row">
+        <div class="logo-slot">Carrier 1</div>
+        <div class="logo-slot">Carrier 2</div>
+        <div class="logo-slot">Carrier 3</div>
+        <div class="logo-slot">Carrier 4</div>
+        <div class="logo-slot">Carrier 5</div>
       </div>
     </div>
   </section>
@@ -94,6 +107,16 @@
       </div>
     </div>
   </section>
+
+  <!-- ALSO AVAILABLE in graphics/ for the marketing landing page:
+       · testimonial-quote.html   → high-impact customer quote (insert as its own section)
+       · before-after-pair.html   → qualitative Without API / With API comparison
+       · stat-with-context.html   → spotlight ONE stat with a paragraph of context
+       · big-quote-slide.html     → not for web; reserved for the sales deck
+       · cta-banner.html          → canonical CTA panel (the current CTA section is
+                                     a marketing-site-specific centered variant; cta-banner
+                                     is the asymmetric library pattern)
+       · team-card-row.html       → "Meet the team" section if the brand goes that route -->
 
   <!-- ───────── STAT BAND ───────── -->
   <section id="results" style="position:relative;overflow:hidden;background:#78BC43;">

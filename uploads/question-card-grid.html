@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question card grid — API proposal graphic</title>
+<!--
+metadata:
+  name: question-card-grid
+  category: cards
+  source-trigger: |
+    Use when the source poses 3 to 6 rhetorical questions to frame a problem before introducing
+    the solution. Common in narrative sections that start with "How does Operations know if..." or
+    "Why is X so hard?". The italic question framing creates pause before the answer arrives.
+  proposal-sections:
+    - executive-summary
+    - problem-framing
+    - challenge-overview
+    - why-this-matters
+  source-evidence-required:
+    - 3 to 6 rhetorical questions
+    - short category eyebrow per question (2 to 4 words)
+    - one or two questions per card (single italic question recommended)
+  insertion: |
+    Place directly under a problem-statement paragraph. The 2-column grid works well for 4
+    questions; for 3 use a single row of 3 narrower cards.
+  replaces-docx-image: |
+    Sometimes — replaces a quote-style block or a discussion-prompt callout. More often this
+    structure didn't exist in the docx and is added to lift dry text into a scannable framing.
+  fallback: |
+    If only 1 or 2 questions, drop in a single .card.tint instead. If 7+ questions, this becomes
+    too busy — convert to a numbered list.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --ink-50:  #F7F8FB;
+  --ink-100: #EEF0F5;
+  --ink-400: #8C95A6;
+  --ink-700: #3F4754;
+  --ink-900: #11151E;
+  --border-soft: #EEF0F5;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-5: 20px;
+
+  --radius-lg: 14px;
+
+  --fs-xs: 11px;
+  --fs-sm: 13px;
+
+  --tracking-widest: 0.16em;
+
+  --font-sans: 'Mulish', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.kpi-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+.kpi-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+.card {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--api-white);
+}
+.card.tint { background: var(--ink-50); }
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+.q-text {
+  font-family: var(--font-docs);
+  font-style: italic;
+  margin: 0;
+  color: var(--ink-700);
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+}
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+<div style="max-width:794px; margin:0 auto; background:var(--api-white); padding:48px; border-radius:14px;">
+
+  <div class="kpi-grid cols-2">
+    <div class="card tint">
+      <div class="eyebrow" style="margin-bottom: var(--space-2);">Category one</div>
+      <p class="q-text">How does Function A ensure that the work products created by Function B reflect the constraints agreed earlier in the cycle?</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow" style="margin-bottom: var(--space-2);">Category two</div>
+      <p class="q-text">How does the team know whether outputs from Function C match the contract terms or the original commitments?</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow" style="margin-bottom: var(--space-2);">Category three</div>
+      <p class="q-text">How are real-time changes communicated across functions and to the downstream stakeholders affected by them?</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow" style="margin-bottom: var(--space-2);">Category four</div>
+      <p class="q-text">How does the organisation confirm what actually happened at the point of delivery — and reconcile it to plan?</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

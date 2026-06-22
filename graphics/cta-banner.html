@@ -1,0 +1,84 @@
+<!-- @dsCard group="Graphics" name="CTA Banner" subtitle="Closing call-to-action · headline + body + primary button · navy or green variant" viewport="720x200" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CTA banner — API proposal graphic</title>
+<!--
+metadata:
+  name: cta-banner
+  category: cta
+  source-trigger: |
+    Use to close a marketing page, sales sheet, sales-room, sales-deck, or proposal acceptance
+    page with ONE primary call-to-action ("Book a demo", "Talk to sales", "Start onboarding").
+    Reused across multiple templates that currently re-roll their own.
+  proposal-sections: [closing, cta, footer-action, end-of-section]
+  source-evidence-required:
+    - one bold headline (3 to 8 words)
+    - optional one-line supporting sentence
+    - one primary action label + URL
+    - optional secondary action label + URL
+  insertion: |
+    Place at the END of a section or document. Two variants — .navy (default, for body sections)
+    and .green (high-impact, for marketing closers). Always one primary action; secondary action
+    optional, rendered as a quieter outline button.
+  replaces-docx-image: |
+    No — replaces an inline call-to-action block.
+  fallback: |
+    For multi-step CTAs (e.g. 3 next-step links), use numbered-hl-cards instead.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&display=swap');
+:root{
+  --api-white:#FFF;--navy-500:#273B6E;--navy-700:#18264B;--navy-900:#0B1428;
+  --green-500:#78BC43;--green-700:#4A8524;
+  --ink-100:#EEF0F5;--ink-900:#11151E;
+  --radius-lg:14px;--radius-pill:9999px;
+  --font-display:'Mulish',ui-sans-serif,sans-serif;--font-docs:'Questrial',ui-sans-serif,sans-serif;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+.cta-banner{position:relative;overflow:hidden;padding:36px 48px;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:space-between;gap:32px;break-inside:avoid}
+.cta-banner::before{content:"+";position:absolute;bottom:-80px;right:-30px;font-size:280px;line-height:1;font-weight:300;color:var(--green-500);opacity:.10;user-select:none;pointer-events:none}
+.cta-banner.navy{background:var(--navy-900);color:var(--api-white)}
+.cta-banner.green{background:var(--green-500);color:var(--navy-900)}
+.cta-banner.green::before{color:var(--navy-900);opacity:.08}
+.cta-text{position:relative;flex:1;min-width:0}
+.cta-headline{font-family:var(--font-display);font-size:26px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0;color:inherit}
+.cta-sub{font-family:var(--font-docs);font-size:14.5px;line-height:1.5;margin-top:8px;max-width:560px}
+.cta-banner.navy .cta-sub{color:rgba(255,255,255,.72)}
+.cta-banner.green .cta-sub{color:rgba(11,20,40,.78)}
+.cta-actions{display:flex;align-items:center;gap:12px;position:relative;flex-shrink:0}
+.cta-btn{display:inline-flex;align-items:center;height:48px;padding:0 26px;border-radius:var(--radius-pill);font-family:var(--font-display);font-size:14.5px;font-weight:800;letter-spacing:0.02em;text-decoration:none;border:1px solid transparent}
+.cta-btn-primary{background:var(--green-500);color:var(--navy-900)}
+.cta-banner.green .cta-btn-primary{background:var(--navy-900);color:var(--api-white)}
+.cta-btn-secondary{background:transparent;border-color:rgba(255,255,255,.3);color:var(--api-white)}
+.cta-banner.green .cta-btn-secondary{border-color:rgba(11,20,40,.3);color:var(--navy-900)}
+</style>
+</head>
+<body style="margin:0;padding:48px;background:var(--ink-100);font-family:var(--font-docs);color:var(--ink-900)">
+<div style="max-width:794px;margin:0 auto;background:#fff;padding:48px;border-radius:14px;display:flex;flex-direction:column;gap:24px">
+  <!-- Navy variant — default, for body sections and document closers -->
+  <div class="cta-banner navy">
+    <div class="cta-text">
+      <div class="cta-headline">Ready to see API on your routes?</div>
+      <div class="cta-sub">30-minute walkthrough with your crew schedules and properties. No sales pitch.</div>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn cta-btn-primary" href="#">Book a demo</a>
+      <a class="cta-btn cta-btn-secondary" href="#">Read the proposal</a>
+    </div>
+  </div>
+
+  <!-- Green variant — high-impact, for marketing closers -->
+  <div class="cta-banner green">
+    <div class="cta-text">
+      <div class="cta-headline">Crew, housed. Disruptions, handled.</div>
+      <div class="cta-sub">Talk to the team that runs accommodation for 100+ carriers worldwide.</div>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn cta-btn-primary" href="#">Talk to sales</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

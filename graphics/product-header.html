@@ -1,0 +1,115 @@
+<!-- @dsCard group="Graphics" name="Product Header" subtitle="Sub-section heading + product logo + hairline" viewport="720x140" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product header — API proposal graphic</title>
+<!--
+metadata:
+  name: product-header
+  category: header
+  source-trigger: |
+    Use whenever a sub-section is dedicated to a single named API product (JetRFP, ACES,
+    MyCrewCare, HotelExpress) or a third-party platform the proposal calls out by name (Concur).
+    The product logo on the right anchors the section visually so readers always know which
+    product they're reading about.
+  proposal-sections:
+    - jetrfp-sourcing
+    - aces-technology
+    - mycrewcare-app
+    - hotelexpress-duty-travel
+    - any product-scoped sub-section
+  source-evidence-required:
+    - sub-section heading (H2 or H3)
+    - one product name with a known logo asset in design-system/assets/products/
+  insertion: |
+    Place at the top of any product-scoped sub-section, replacing a plain H3. The hairline border
+    underneath creates a clean separation from the body prose. The logo SVG would normally come
+    from design-system/assets/products/[product]-color.svg.
+  replaces-docx-image: |
+    Sometimes — replaces an inline product logo + heading composite in the docx. More often the
+    docx just has plain text and this pattern adds visual product identification.
+  fallback: |
+    If no product logo asset exists for the named product, fall back to a plain h3 and skip the
+    .product-logo element entirely. Better to omit than to render a broken image or generic
+    placeholder.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --navy-700: #18264B;
+  --ink-100: #EEF0F5;
+  --ink-700: #3F4754;
+  --ink-800: #262D39;
+  --ink-900: #11151E;
+  --border-soft: #EEF0F5;
+
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-8: 32px;
+
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+
+  --lh-snug: 1.25;
+  --lh-tight: 1.1;
+  --tracking-tight: -0.02em;
+
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+h2, h3 { font-family: var(--font-display); color: var(--navy-700); margin: 0; }
+h2 { font-size: var(--fs-2xl); line-height: var(--lh-tight); letter-spacing: var(--tracking-tight); font-weight: 800; }
+h3 { font-size: var(--fs-xl); line-height: var(--lh-snug); font-weight: 700; }
+
+.product-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  margin-bottom: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-soft);
+}
+.product-header h2,
+.product-header h3 { margin: 0; flex: 1; }
+.product-header .product-logo-slot {
+  flex-shrink: 0;
+  height: 28px;
+  width: 120px;
+  border: 1px dashed var(--ink-700);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-800);
+  opacity: .65;
+}
+.product-header:has(h2) .product-logo-slot { height: 38px; }
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+<div style="max-width:794px; margin:0 auto; background:var(--api-white); padding:48px; border-radius:14px;">
+
+  <div class="product-header">
+    <h3>2.1 · Product sub-section title</h3>
+    <!-- Product logo placeholder — would render design-system/assets/products/[product]-color.svg here, ~28px tall (38px when used with h2) -->
+    <div class="product-logo-slot">Product logo</div>
+  </div>
+  <p style="font-family:var(--font-docs); color:var(--ink-700); margin-top:16px;">Body prose for this sub-section starts here, immediately under the hairline border-bottom that closes the product header.</p>
+
+</div>
+</body>
+</html>

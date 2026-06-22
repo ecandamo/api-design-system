@@ -37,7 +37,9 @@
         <img src="../../assets/api-logo-white.svg" alt="API" style="height:32px;" />
         <span style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#78BC43;">Customer Story</span>
       </div>
-      <!-- customer + segment -->
+      <!-- customer + segment — the [CARRIER LOGO] block is a canonical asset slot.
+           Replace with <img src="../../assets/customers/[carrier]-logo-white.svg"
+           alt="[Carrier]" style="height:38px;" /> when the real logo is available. -->
       <div style="margin-top:34px;display:flex;align-items:center;gap:14px;position:relative;">
         <div style="height:38px;padding:0 18px;border:1px dashed rgba(255,255,255,.35);border-radius:8px;display:flex;align-items:center;font-size:14px;font-weight:800;letter-spacing:.02em;color:rgba(255,255,255,.85);">[CARRIER LOGO]</div>
         <span style="font-size:13px;color:rgba(255,255,255,.6);">Passenger airline · 240 aircraft · 38 crew bases</span>
@@ -95,7 +97,10 @@
         <div style="border:1px solid #EEF0F5;border-radius:12px;padding:20px;background:#F7F8FB;"><div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;"><span style="color:#78BC43;font-size:20px;font-weight:300;">+</span><b style="font-size:15px;color:#18264B;">Unified reporting</b></div><p style="margin:0;font-size:13px;line-height:1.55;color:#5B6472;">One dashboard for spend, compliance, and supplier performance.</p></div>
       </div>
 
-      <!-- PULL QUOTE -->
+      <!-- PULL QUOTE
+           Inline equivalent of graphics/testimonial-quote.html with a navy background variant.
+           The `[]` avatar div is a placeholder — swap for <img class="avatar"> when a real photo
+           is available, or keep initials. -->
       <div style="position:relative;overflow:hidden;background:#0B1428;color:#fff;border-radius:16px;padding:34px 38px;margin-bottom:28px;">
         <div style="position:absolute;top:-60px;right:-20px;font-size:240px;line-height:1;font-weight:300;color:#78BC43;opacity:.12;user-select:none;">+</div>
         <p style="margin:0;font-size:21px;line-height:1.45;font-weight:700;letter-spacing:-.01em;position:relative;max-width:560px;">"API gave us one source of truth for crew lodging. What used to take a team three weeks now runs itself — and our IROPS response is measured in minutes."</p>
@@ -114,6 +119,17 @@
       </div>
 
     </div>
+
+    <!-- ALSO AVAILABLE in graphics/ to compose this case study differently:
+         · before-after-pair.html   → swap the Challenge bullet list + Solution intro for
+                                     a single qualitative Without/With block
+         · stat-with-context.html   → spotlight ONE result KPI with a paragraph of context
+         · kpi-card-row.html        → alternative results stat row (more than 3 numbers)
+         · chart-bar.html / chart-line.html → if results need a trend or comparison chart
+         · team-card-row.html       → byline section if there are named contributors
+         · customer-logo-wall.html  → "Other carriers in similar segments" social-proof row
+         · cta-banner.html          → canonical closer (the current CTA footer is a
+                                     case-study-specific compact variant) -->
 
     <!-- CTA FOOTER -->
     <div style="background:#273B6E;color:#fff;padding:24px 56px;display:flex;align-items:center;justify-content:space-between;">

@@ -1,0 +1,125 @@
+<!-- @dsCard group="Graphics" name="Org Chart" subtitle="Team / governance hierarchy · 3-4 levels · SVG with connectors" viewport="720x420" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Org chart — API proposal graphic</title>
+<!--
+metadata:
+  name: org-chart
+  category: diagram
+  source-trigger: |
+    Use when the source describes a TEAM HIERARCHY or governance structure — typically the
+    proposed deal team with reporting lines, or steering / working / operational committees.
+    Most common in technical proposals' "Engagement model" or "Governance" sub-sections.
+  proposal-sections: [governance, engagement-model, deal-team, escalation, organisation]
+  source-evidence-required:
+    - 3 to 4 hierarchy levels (e.g. Steering → Working group → Operational team)
+    - 1 to 4 boxes per level
+    - name + role per box (or "vacant" / "TBD" placeholder)
+    - optional dashed lines for matrix / advisory relationships
+  insertion: |
+    Place after a paragraph that introduces the engagement model. Inline SVG so it scales and
+    prints cleanly. Top tier in navy-900, middle in navy-500, bottom in white-with-border.
+    Lines in green-500.
+  replaces-docx-image: |
+    Yes — direct replacement for an org chart the docx renders as a flattened image.
+  fallback: |
+    For a single-tier team (no hierarchy), use team-card-row instead. For more than 4 levels,
+    consider a vertical-phase-track or a true Gantt rendered outside this template.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&display=swap');
+:root{
+  --api-white:#FFF;--navy-500:#273B6E;--navy-700:#18264B;--navy-900:#0B1428;
+  --green-500:#78BC43;
+  --ink-100:#EEF0F5;--ink-500:#7F7F7F;--ink-700:#3F4754;--ink-900:#11151E;
+  --border-soft:#EEF0F5;--radius-lg:14px;
+  --font-display:'Mulish',ui-sans-serif,sans-serif;--font-docs:'Questrial',ui-sans-serif,sans-serif;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+.org-chart{background:var(--api-white);border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:28px 24px;break-inside:avoid}
+.org-chart svg{display:block;width:100%;height:auto}
+.oc-box-fill-navy{fill:var(--navy-900)}
+.oc-box-fill-mid{fill:var(--navy-500)}
+.oc-box-fill-light{fill:var(--api-white);stroke:var(--border-soft);stroke-width:1.5}
+.oc-name{font-family:'Mulish',sans-serif;font-size:11.5px;font-weight:800;fill:var(--api-white);text-anchor:middle;letter-spacing:-0.01em}
+.oc-name.dark{fill:var(--navy-700)}
+.oc-role{font-family:'Questrial',sans-serif;font-size:9.5px;fill:rgba(255,255,255,.75);text-anchor:middle}
+.oc-role.dark{fill:var(--ink-500)}
+.oc-line{stroke:var(--green-500);stroke-width:1.5;fill:none}
+.oc-line.dashed{stroke-dasharray:4 3}
+</style>
+</head>
+<body style="margin:0;padding:48px;background:var(--ink-100);font-family:var(--font-docs);color:var(--ink-900)">
+<div style="max-width:794px;margin:0 auto;background:var(--api-white);padding:48px;border-radius:14px">
+  <div class="org-chart">
+    <svg viewBox="0 0 720 380" aria-label="Engagement model — deal team">
+      <!-- TIER 1: Steering committee -->
+      <g>
+        <rect x="280" y="20" width="160" height="58" rx="10" class="oc-box-fill-navy"/>
+        <text x="360" y="44" class="oc-name">Steering committee</text>
+        <text x="360" y="60" class="oc-role">[Client] CFO · API Director</text>
+        <text x="360" y="72" class="oc-role">Monthly</text>
+      </g>
+
+      <!-- Connector 1->2 trunk -->
+      <line x1="360" y1="78" x2="360" y2="110" class="oc-line"/>
+      <line x1="180" y1="110" x2="540" y2="110" class="oc-line"/>
+      <line x1="180" y1="110" x2="180" y2="140" class="oc-line"/>
+      <line x1="360" y1="110" x2="360" y2="140" class="oc-line"/>
+      <line x1="540" y1="110" x2="540" y2="140" class="oc-line"/>
+
+      <!-- TIER 2: Working groups -->
+      <g>
+        <rect x="100" y="140" width="160" height="58" rx="10" class="oc-box-fill-mid"/>
+        <text x="180" y="164" class="oc-name">Platform working group</text>
+        <text x="180" y="180" class="oc-role">[Client] IT · API Solutions Eng</text>
+        <text x="180" y="192" class="oc-role">Weekly</text>
+      </g>
+      <g>
+        <rect x="280" y="140" width="160" height="58" rx="10" class="oc-box-fill-mid"/>
+        <text x="360" y="164" class="oc-name">Sourcing working group</text>
+        <text x="360" y="180" class="oc-role">[Client] Procurement · API Sourcing</text>
+        <text x="360" y="192" class="oc-role">Weekly</text>
+      </g>
+      <g>
+        <rect x="460" y="140" width="160" height="58" rx="10" class="oc-box-fill-mid"/>
+        <text x="540" y="164" class="oc-name">Operations working group</text>
+        <text x="540" y="180" class="oc-role">[Client] Ops · API Account Director</text>
+        <text x="540" y="192" class="oc-role">Bi-weekly</text>
+      </g>
+
+      <!-- Connector 2->3 from operations -->
+      <line x1="540" y1="198" x2="540" y2="230" class="oc-line"/>
+      <line x1="380" y1="230" x2="700" y2="230" class="oc-line"/>
+      <line x1="380" y1="230" x2="380" y2="260" class="oc-line"/>
+      <line x1="540" y1="230" x2="540" y2="260" class="oc-line"/>
+      <line x1="700" y1="230" x2="700" y2="260" class="oc-line"/>
+
+      <!-- TIER 3: Operational teams -->
+      <g>
+        <rect x="300" y="260" width="160" height="50" rx="10" class="oc-box-fill-light"/>
+        <text x="380" y="282" class="oc-name dark">IROPS desk</text>
+        <text x="380" y="296" class="oc-role dark">24/7 · API-led</text>
+      </g>
+      <g>
+        <rect x="460" y="260" width="160" height="50" rx="10" class="oc-box-fill-light"/>
+        <text x="540" y="282" class="oc-name dark">Billing reconciliation</text>
+        <text x="540" y="296" class="oc-role dark">Monthly · joint</text>
+      </g>
+      <g>
+        <rect x="620" y="260" width="80" height="50" rx="10" class="oc-box-fill-light"/>
+        <text x="660" y="282" class="oc-name dark">Reporting</text>
+        <text x="660" y="296" class="oc-role dark">API</text>
+      </g>
+
+      <!-- Optional dashed advisory line from platform-WG to billing -->
+      <line x1="180" y1="198" x2="180" y2="340" class="oc-line dashed"/>
+      <line x1="180" y1="340" x2="540" y2="340" class="oc-line dashed"/>
+      <line x1="540" y1="340" x2="540" y2="310" class="oc-line dashed"/>
+    </svg>
+  </div>
+</div>
+</body>
+</html>

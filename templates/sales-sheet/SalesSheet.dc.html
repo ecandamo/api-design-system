@@ -20,6 +20,11 @@
     .sheet { box-shadow: none !important; }
     @page { size: A4; margin: 0; }
   }
+
+  /* ── graphics/customer-logo-wall.html (canonical asset-slot pattern) ── */
+  .clw-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 34px}
+  .clw-row img{height:24px;width:auto;opacity:0.7;filter:grayscale(1)}
+  .clw-row .logo-slot{height:24px;width:88px;border:1px dashed #8C95A6;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Mulish',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#8C95A6}
 </style>
 <script src="./ds-base.js"></script>
 </helmet>
@@ -103,13 +108,26 @@
         <div style="flex:1;height:1px;background:#EEF0F5;"></div>
       </div>
 
-      <!-- trusted by -->
+      <!-- trusted by — composes graphics/customer-logo-wall.html canonical pattern.
+           Replace each .logo-slot with <img src="../../assets/customers/[carrier]-logo.svg"> -->
       <div style="text-align:center;">
         <div style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8C95A6;margin-bottom:14px;">Trusted by leading carriers</div>
-        <div style="display:flex;gap:34px;align-items:center;justify-content:center;font-size:17px;font-weight:800;letter-spacing:-.01em;color:#B6BECB;">
-          <span>CATHAY</span><span>EMIRATES</span><span>QATAR</span><span>SINGAPORE</span><span>ANA</span>
+        <div class="clw-row">
+          <div class="logo-slot">Carrier 1</div>
+          <div class="logo-slot">Carrier 2</div>
+          <div class="logo-slot">Carrier 3</div>
+          <div class="logo-slot">Carrier 4</div>
+          <div class="logo-slot">Carrier 5</div>
         </div>
       </div>
+
+      <!-- ALSO AVAILABLE in graphics/ for this one-pager:
+           · testimonial-quote.html  → customer quote block (swap with the feature grid for
+                                       a social-proof oriented variant)
+           · stat-with-context.html  → single stat + paragraph (replaces the 3-up strip
+                                       for a one-headline-number variant)
+           · before-after-pair.html  → qualitative without/with comparison
+           · cta-banner.html         → canonical CTA panel (replaces the centered footer) -->
     </div>
 
     <!-- ───────── FOOTER / CONTACT ───────── -->

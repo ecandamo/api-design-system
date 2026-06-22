@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual contents (TOC) — API proposal graphic</title>
+<!--
+metadata:
+  name: visual-contents
+  category: navigation
+  source-trigger: |
+    Use whenever the source document is long enough to warrant a Table of Contents — 3 or more
+    distinct top-level sections. Replaces the bare numbered list a docx typically renders.
+  proposal-sections:
+    - contents
+  source-evidence-required:
+    - 3 to 7 top-level sections
+    - title for each section
+    - one-line blurb for each section
+    - 2 to 8 sub-section labels per row (renders as pills)
+    - target page number per section
+  insertion: |
+    Always page 2 — directly after the cover. One row per top-level section. Each row needs a
+    title + blurb + sub-pills + sub-section count + page number.
+  replaces-docx-image: |
+    No — this replaces a text-only TOC. The docx version is usually a plain numbered list; this
+    component lifts it into a visual index with sub-section pills and a page badge per row.
+  fallback: |
+    If only 1 or 2 top-level sections exist, skip the TOC entirely — go straight from cover to
+    section divider. If sub-section labels are unavailable, hide the .toc-subs pill row and let
+    the title + blurb stand alone.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --navy-200: #B3BFDC;
+  --navy-700: #18264B;
+  --navy-900: #0B1428;
+  --green-500: #78BC43;
+  --green-600: #61A331;
+  --green-700: #4A8524;
+  --ink-50:  #F7F8FB;
+  --ink-100: #EEF0F5;
+  --ink-400: #8C95A6;
+  --ink-500: #7F7F7F;
+  --ink-700: #3F4754;
+  --ink-800: #262D39;
+  --ink-900: #11151E;
+  --border-soft: #EEF0F5;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-10: 40px;
+  --space-14: 56px;
+  --space-16: 64px;
+
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  --fs-xs: 11px;
+  --fs-sm: 13px;
+  --fs-base: 14.5px;
+  --fs-md: 16px;
+  --fs-xl: 22px;
+
+  --lh-tight: 1.1;
+  --lh-snug: 1.25;
+  --lh-relaxed: 1.7;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.04em;
+  --tracking-widest: 0.16em;
+
+  --font-sans: 'Mulish', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-soft);
+}
+.page-header .eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+.page-header .logo { height: 22px; }
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.section-eyebrow .num-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--api-white);
+  background: var(--green-600);
+  padding: 3px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+}
+.section-eyebrow .label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--green-700);
+}
+
+h1 {
+  font-family: var(--font-display);
+  color: var(--navy-700);
+  font-size: 36px;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 800;
+  margin: 0;
+}
+.lead {
+  font-family: var(--font-docs);
+  font-size: var(--fs-md);
+  line-height: var(--lh-relaxed);
+  color: var(--ink-800);
+  margin: var(--space-3) 0 0;
+}
+
+.toc-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+.toc-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 100px 50px;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--api-white);
+  align-items: center;
+  position: relative;
+}
+.toc-row .toc-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 200;
+  color: var(--navy-200);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-tight);
+  text-align: center;
+}
+.toc-row .toc-mid .toc-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  color: var(--navy-700);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 0 2px;
+  line-height: var(--lh-tight);
+}
+.toc-row .toc-mid .toc-blurb {
+  font-family: var(--font-docs);
+  font-size: 11.5px;
+  color: var(--ink-700);
+  margin: 0 0 var(--space-2);
+  line-height: var(--lh-snug);
+}
+.toc-row .toc-subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 4px;
+}
+.toc-row .toc-subs span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--ink-500);
+  background: var(--ink-50);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+}
+.toc-row .toc-count {
+  text-align: center;
+  border-left: 1px solid var(--border-soft);
+  padding-left: var(--space-2);
+}
+.toc-row .toc-count .num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  font-size: var(--fs-xl);
+  color: var(--navy-700);
+  line-height: 1;
+}
+.toc-row .toc-count .label {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--ink-400);
+  margin-top: 2px;
+}
+.toc-row .toc-page {
+  text-align: center;
+  background: var(--navy-900);
+  color: var(--api-white);
+  border-radius: var(--radius-md);
+  padding: 6px 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.toc-row .toc-page .label {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: var(--tracking-widest);
+  color: rgba(255,255,255,.5);
+  display: block;
+  text-transform: uppercase;
+}
+.toc-row .toc-page .pg {
+  font-family: var(--font-mono);
+  font-size: var(--fs-base);
+  color: var(--green-500);
+  font-weight: 700;
+}
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+<div style="max-width:794px; margin:0 auto; background:var(--api-white); padding:56px 64px; border-radius:14px;">
+
+  <div class="page-header">
+    <span class="eyebrow">Proposal title · Client name</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166.22 85.48" class="logo" aria-label="API"><g fill="#273B6E" stroke="#273B6E"><rect x="148.84" y="0.02" width="17.38" height="85.4" stroke="none"/><path d="M120.17,0c-12.66,0-25.32.12-38,.12V69.64L52.72.06H36.15L0,85.42H16.46L44.43,18,72.29,85.42h9.9v.06H97.38V15.36h22.79c19.34,0,19.46,30.24,0,30.24h-7.59V60.36h7.59C159.66,60.36,159.55,0,120.17,0Z" stroke="none"/><line x1="43.9" y1="49.84" x2="43.9" y2="72.34" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="55.15" y1="61.09" x2="32.65" y2="61.09" fill="none" stroke-width="3.5" stroke-linecap="round"/></g></svg>
+  </div>
+
+  <div class="section-eyebrow">
+    <span class="num-chip">00</span>
+    <span class="label">Contents</span>
+  </div>
+  <h1>What's inside this document</h1>
+  <p class="lead" style="max-width: 580px;">Five sections — short framing line describing the arc of the document and how the reader should use it.</p>
+
+  <div class="toc-grid">
+
+    <div class="toc-row">
+      <div class="toc-num">01</div>
+      <div class="toc-mid">
+        <div class="toc-title">Section one title</div>
+        <p class="toc-blurb">One-line summary of what this section covers and why the reader should care.</p>
+        <div class="toc-subs">
+          <span>1.1 Sub-topic</span><span>1.2 Sub-topic</span><span>1.3 Sub-topic</span><span>1.4 Sub-topic</span>
+        </div>
+      </div>
+      <div class="toc-count"><div class="num">4</div><div class="label">Sub-sections</div></div>
+      <div class="toc-page"><span class="label">Page</span><span class="pg">3</span></div>
+    </div>
+
+    <div class="toc-row">
+      <div class="toc-num">02</div>
+      <div class="toc-mid">
+        <div class="toc-title">Section two title</div>
+        <p class="toc-blurb">One-line summary of what this section covers and why the reader should care.</p>
+        <div class="toc-subs">
+          <span>2.1 Sub-topic</span><span>2.2 Sub-topic</span><span>2.3 Sub-topic</span><span>2.4 Sub-topic</span><span>2.5 Sub-topic</span>
+        </div>
+      </div>
+      <div class="toc-count"><div class="num">5</div><div class="label">Sub-sections</div></div>
+      <div class="toc-page"><span class="label">Page</span><span class="pg">11</span></div>
+    </div>
+
+    <div class="toc-row">
+      <div class="toc-num">03</div>
+      <div class="toc-mid">
+        <div class="toc-title">Section three title</div>
+        <p class="toc-blurb">One-line summary of what this section covers and why the reader should care.</p>
+        <div class="toc-subs">
+          <span>3.1 Sub-topic</span><span>3.2 Sub-topic</span><span>3.3 Sub-topic</span>
+        </div>
+      </div>
+      <div class="toc-count"><div class="num">3</div><div class="label">Sub-sections</div></div>
+      <div class="toc-page"><span class="label">Page</span><span class="pg">22</span></div>
+    </div>
+
+    <div class="toc-row">
+      <div class="toc-num">04</div>
+      <div class="toc-mid">
+        <div class="toc-title">Section four title</div>
+        <p class="toc-blurb">One-line summary of what this section covers and why the reader should care.</p>
+        <div class="toc-subs">
+          <span>4.1 Sub-topic</span><span>4.2 Sub-topic</span>
+        </div>
+      </div>
+      <div class="toc-count"><div class="num">2</div><div class="label">Sub-sections</div></div>
+      <div class="toc-page"><span class="label">Page</span><span class="pg">29</span></div>
+    </div>
+
+    <div class="toc-row">
+      <div class="toc-num">05</div>
+      <div class="toc-mid">
+        <div class="toc-title">Section five title</div>
+        <p class="toc-blurb">One-line summary of what this section covers and why the reader should care.</p>
+        <div class="toc-subs">
+          <span>5.1 Sub-topic</span><span>5.2 Sub-topic</span>
+        </div>
+      </div>
+      <div class="toc-count"><div class="num">2</div><div class="label">Sub-sections</div></div>
+      <div class="toc-page"><span class="label">Page</span><span class="pg">34</span></div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>

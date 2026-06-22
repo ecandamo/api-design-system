@@ -1,0 +1,172 @@
+<!-- @dsCard group="Graphics" name="Section Divider" subtitle="Full-bleed navy divider before each top-level section" viewport="720x720" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section divider — API proposal graphic</title>
+<!--
+metadata:
+  name: section-divider
+  category: navigation
+  source-trigger: |
+    Use whenever the source document starts a new major section (Heading 1 in docx, or H1 in
+    markdown). Acts as a visual breath between sections and re-anchors the reader.
+  proposal-sections:
+    - executive-summary
+    - corporate-overview
+    - implementation
+    - any top-level section opener
+  source-evidence-required:
+    - section number (01–99)
+    - section name (heading)
+    - short intro paragraph (1 to 3 sentences)
+    - optional 2 meta items (e.g. sub-section count, scope, calendar)
+  insertion: |
+    Insert as a full-bleed dark page before each top-level section. Mirrors the cover page so the
+    document has a rhythm of dark dividers followed by light content pages.
+  replaces-docx-image: |
+    No — the docx version usually has nothing here, just a Heading 1 on a white page. This is
+    additive structural chrome that gives the document its tempo.
+  fallback: |
+    If only one section exists (single-topic proposal), skip dividers entirely and rely on the
+    cover page alone.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --green-500: #78BC43;
+  --navy-900: #0B1428;
+  --ink-100: #EEF0F5;
+  --ink-900: #11151E;
+
+  --space-2: 8px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  --fs-xs: 11px;
+  --fs-sm: 13px;
+  --fs-lg: 18px;
+
+  --lh-tight: 1.1;
+  --lh-relaxed: 1.7;
+  --tracking-tight: -0.02em;
+  --tracking-widest: 0.16em;
+
+  --font-sans: 'Mulish', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.section-divider {
+  background: var(--navy-900);
+  color: var(--api-white);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-20) var(--space-16);
+  width: 794px;
+  min-height: 1123px;
+  position: relative;
+  overflow: hidden;
+}
+.section-divider::before {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: -120px;
+  transform: translateY(-50%);
+  font-size: 720px;
+  line-height: 1;
+  font-weight: 300;
+  color: var(--green-500);
+  opacity: .08;
+  user-select: none;
+  pointer-events: none;
+}
+.section-divider > * { position: relative; z-index: 1; }
+.section-divider .sd-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--green-500);
+  margin-bottom: var(--space-6);
+}
+.section-divider .sd-number {
+  font-family: var(--font-display);
+  font-size: 200px;
+  line-height: 1;
+  font-weight: 200;
+  color: rgba(255,255,255,.10);
+  letter-spacing: -0.04em;
+  margin: 0 0 var(--space-2);
+}
+.section-divider h1 {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 800;
+  color: var(--api-white);
+  margin: 0 0 var(--space-5);
+  max-width: 580px;
+}
+.section-divider .sd-intro {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-relaxed);
+  color: rgba(255,255,255,.78);
+  max-width: 500px;
+  font-weight: 400;
+  margin: 0;
+}
+.section-divider .sd-spacer { flex: 1; }
+.section-divider .sd-meta {
+  display: flex;
+  gap: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid rgba(255,255,255,.14);
+  margin-top: var(--space-12);
+}
+.section-divider .sd-meta-block .label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: rgba(255,255,255,.45);
+  margin-bottom: var(--space-2);
+}
+.section-divider .sd-meta-block .value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: rgba(255,255,255,.85);
+}
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+
+<section class="section-divider">
+  <div class="sd-eyebrow">Section · One of Five</div>
+  <div class="sd-number">01</div>
+  <h1>Section title goes here</h1>
+  <p class="sd-intro">A two-sentence intro that frames what the section covers and why it matters. Sets up the reader for the content pages that follow.</p>
+  <div class="sd-spacer"></div>
+  <div class="sd-meta">
+    <div class="sd-meta-block"><div class="label">Sub-sections</div><div class="value">4</div></div>
+    <div class="sd-meta-block"><div class="label">Includes</div><div class="value">Topic one · Topic two · Topic three</div></div>
+  </div>
+</section>
+
+</body>
+</html>

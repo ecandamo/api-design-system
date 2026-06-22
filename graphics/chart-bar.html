@@ -1,0 +1,129 @@
+<!-- @dsCard group="Graphics" name="Chart — Bar" subtitle="Vertical bar chart · 5-8 categories" viewport="720x340" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar chart — API proposal graphic</title>
+<!--
+metadata:
+  name: chart-bar
+  category: chart
+  source-trigger: |
+    Use when the source has 5 to 8 discrete categorical values to compare — typically a "by region",
+    "by quarter", "by product" breakdown. The single tallest bar is always navy and labeled "current"
+    or the focus category; other bars are ink-tinted. Distinct from kpi-card-row (which is for
+    headline stats) and lookback-bar-chart (which is paired observed-vs-recommended).
+  proposal-sections:
+    - results-by-region
+    - quarterly-performance
+    - cost-breakdown
+    - any categorical comparison
+  source-evidence-required:
+    - 5 to 8 categories with one numerical value each
+    - one category to highlight (rendered in green-500)
+    - chart title (3 to 6 words)
+    - y-axis label (1 to 2 words) and unit
+  insertion: |
+    Place under a paragraph that frames the comparison. Bars share a common scale. Highlight bar
+    in green-500, default bars in ink-300. Axis labels in mono small.
+  replaces-docx-image: |
+    Yes — direct replacement for a basic bar chart the docx renders as a flattened image.
+    The SVG version stays editable and crisp at any zoom.
+  fallback: |
+    For 2 to 4 categories, switch to kpi-card-row (which scans better as tiles). For trend data
+    over time use chart-line. For categorical share of a whole use chart-donut.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --api-white:#FFFFFF;
+  --navy-700:#18264B;
+  --green-500:#78BC43;
+  --green-700:#4A8524;
+  --ink-100:#EEF0F5;
+  --ink-300:#B6BECB;
+  --ink-500:#7F7F7F;
+  --ink-700:#3F4754;
+  --ink-900:#11151E;
+  --border-soft:#EEF0F5;
+  --space-3:12px;--space-4:16px;--space-5:20px;
+  --radius-lg:14px;
+  --font-display:'Mulish',ui-sans-serif,system-ui,sans-serif;
+  --font-docs:'Questrial',ui-sans-serif,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+.chart-bar{background:var(--api-white);border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:var(--space-5)}
+.chart-bar .ch-title{font-family:var(--font-display);font-size:14px;font-weight:800;color:var(--navy-700);letter-spacing:-0.01em;margin:0 0 4px}
+.chart-bar .ch-sub{font-family:var(--font-mono);font-size:10px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-500);margin-bottom:var(--space-4)}
+.bar-rect{transition:none}
+.bar-rect.is-focus{fill:var(--green-500)}
+.bar-rect.is-default{fill:var(--ink-300)}
+.bar-value{font-family:var(--font-mono);font-size:10px;fill:var(--navy-700);text-anchor:middle;font-weight:700}
+.bar-value.is-focus{fill:var(--green-700)}
+.bar-cat{font-family:var(--font-mono);font-size:9px;fill:var(--ink-500);text-anchor:middle;letter-spacing:0.04em;text-transform:uppercase}
+.bar-axis-line{stroke:var(--ink-100);stroke-width:1}
+.bar-axis-tick{font-family:var(--font-mono);font-size:8.5px;fill:var(--ink-500);text-anchor:end}
+</style>
+</head>
+<body style="margin:0;padding:48px;background:var(--ink-100);font-family:var(--font-docs);color:var(--ink-900);min-height:100vh;">
+<div style="max-width:794px;margin:0 auto;background:var(--api-white);padding:32px;border-radius:14px;">
+
+  <div class="chart-bar">
+    <div class="ch-title">Room-nights by region</div>
+    <div class="ch-sub">Q3 2026 · in thousands</div>
+    <svg viewBox="0 0 680 220" width="100%" aria-label="Bar chart">
+      <!-- grid lines + y-axis ticks -->
+      <line class="bar-axis-line" x1="40" y1="20"  x2="680" y2="20"/>
+      <line class="bar-axis-line" x1="40" y1="65"  x2="680" y2="65"/>
+      <line class="bar-axis-line" x1="40" y1="110" x2="680" y2="110"/>
+      <line class="bar-axis-line" x1="40" y1="155" x2="680" y2="155"/>
+      <line class="bar-axis-line" x1="40" y1="180" x2="680" y2="180" stroke-width="1.5" stroke="#3F4754"/>
+      <text class="bar-axis-tick" x="36" y="24">200</text>
+      <text class="bar-axis-tick" x="36" y="69">150</text>
+      <text class="bar-axis-tick" x="36" y="114">100</text>
+      <text class="bar-axis-tick" x="36" y="159">50</text>
+      <text class="bar-axis-tick" x="36" y="183">0</text>
+      <!-- bars -->
+      <g>
+        <rect class="bar-rect is-default" x="70"  y="80"  width="64" height="100" rx="3"/>
+        <text class="bar-value" x="102" y="74">112</text>
+        <text class="bar-cat"   x="102" y="200">AMER</text>
+      </g>
+      <g>
+        <rect class="bar-rect is-focus" x="160" y="40"  width="64" height="140" rx="3"/>
+        <text class="bar-value is-focus" x="192" y="34">156</text>
+        <text class="bar-cat" x="192" y="200">EMEA</text>
+      </g>
+      <g>
+        <rect class="bar-rect is-default" x="250" y="65"  width="64" height="115" rx="3"/>
+        <text class="bar-value" x="282" y="59">128</text>
+        <text class="bar-cat"   x="282" y="200">APAC</text>
+      </g>
+      <g>
+        <rect class="bar-rect is-default" x="340" y="100" width="64" height="80" rx="3"/>
+        <text class="bar-value" x="372" y="94">89</text>
+        <text class="bar-cat"   x="372" y="200">MEA</text>
+      </g>
+      <g>
+        <rect class="bar-rect is-default" x="430" y="130" width="64" height="50" rx="3"/>
+        <text class="bar-value" x="462" y="124">56</text>
+        <text class="bar-cat"   x="462" y="200">LATAM</text>
+      </g>
+      <g>
+        <rect class="bar-rect is-default" x="520" y="115" width="64" height="65" rx="3"/>
+        <text class="bar-value" x="552" y="109">72</text>
+        <text class="bar-cat"   x="552" y="200">CIS</text>
+      </g>
+      <g>
+        <rect class="bar-rect is-default" x="610" y="140" width="64" height="40" rx="3"/>
+        <text class="bar-value" x="642" y="134">44</text>
+        <text class="bar-cat"   x="642" y="200">CARIB</text>
+      </g>
+    </svg>
+  </div>
+
+</div>
+</body>
+</html>

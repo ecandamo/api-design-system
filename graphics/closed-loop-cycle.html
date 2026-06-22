@@ -1,0 +1,189 @@
+<!-- @dsCard group="Graphics" name="Closed-Loop Cycle" subtitle="CSS circle hub with 6 surrounding nodes" viewport="720x500" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closed-loop cycle — API proposal graphic</title>
+<!--
+metadata:
+  name: closed-loop-cycle
+  category: diagram
+  source-trigger: |
+    Use when the source describes a cyclical end-to-end process — typically 6 stages that feed
+    into each other in a loop, where the output of the last stage becomes the input of the first.
+    Distinct from process-pipeline (linear) and vertical-phase-track (time-bound).
+  proposal-sections:
+    - solution-overview
+    - closed-loop-process
+    - end-to-end-cycle
+    - integrated-platform
+  source-evidence-required:
+    - exactly 6 stages (the layout positions n1..n6 around a circle)
+    - one stage name per node (1 to 2 words)
+    - one short subtitle per node (3 to 5 words, optional tools/sub-features)
+    - a central hub with a small eyebrow tag and the platform logo
+  insertion: |
+    Hero-position diagram — typically the first major visual after a solution intro paragraph.
+    Anchors the rest of the section. A compact 340x340 circle with 6 white nodes positioned
+    around a dashed ring, and a navy hub in the center carrying the platform logo. CSS-only
+    (no SVG), so every label is plain text and trivially editable.
+  replaces-docx-image: |
+    Yes — direct replacement for the photo-realistic circular flow diagram the docx renders as a
+    flattened image. The CSS version is editable, prints clean, and stays on-brand.
+  fallback: |
+    If only 4 to 5 stages, drop nodes from the end and let the remaining ones space out naturally.
+    If the process is not cyclical, use process-pipeline instead.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --navy-700: #18264B;
+  --navy-900: #0B1428;
+  --green-500: #78BC43;
+  --ink-100: #EEF0F5;
+  --ink-200: #D4D9E1;
+  --ink-500: #7F7F7F;
+  --ink-900: #11151E;
+  --border-soft: #EEF0F5;
+
+  --space-5: 20px;
+  --radius-md: 10px;
+  --radius-pill: 9999px;
+
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.cycle-frame {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-5) 0;
+  padding: 24px 0;
+}
+.cycle {
+  position: relative;
+  width: 340px;
+  height: 340px;
+}
+.cycle .ring {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--ink-200);
+  border-radius: var(--radius-pill);
+}
+.cycle .hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-pill);
+  background: var(--navy-900);
+  color: var(--api-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  text-align: center;
+}
+.cycle .hub .h-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--green-500);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.cycle .hub img {
+  height: 20px;
+  width: auto;
+  display: block;
+}
+.cycle .hub .logo-slot {
+  height: 24px;
+  width: 76px;
+  border: 1px dashed rgba(255,255,255,0.45);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+.cycle .hub .h-label {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.cycle .node {
+  position: absolute;
+  width: 118px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--api-white);
+  border: 1px solid var(--border-soft);
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(39,59,110,0.06);
+}
+.cycle .node .n-name {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--navy-700);
+  line-height: 1.15;
+}
+.cycle .node .n-sub {
+  font-size: 10px;
+  color: var(--ink-500);
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  line-height: 1.2;
+}
+/* 6 positions around the ring */
+.cycle .n1 { top: -4px;    left: 50%;      transform: translateX(-50%); }
+.cycle .n2 { top: 62px;    right: -26px; }
+.cycle .n3 { bottom: 62px; right: -26px; }
+.cycle .n4 { bottom: -4px; left: 50%;      transform: translateX(-50%); }
+.cycle .n5 { bottom: 62px; left: -26px; }
+.cycle .n6 { top: 62px;    left: -26px; }
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+<div style="max-width:794px; margin:0 auto; background:var(--api-white); padding:48px; border-radius:14px;">
+
+  <div class="cycle-frame">
+    <div class="cycle">
+      <div class="ring"></div>
+      <div class="hub">
+        <div class="h-eyebrow">Closed-loop</div>
+        <!-- Replace the .logo-slot below with the platform logo, e.g.:
+             <img src="../../assets/products/aces-white.svg" alt="ACES" />          -->
+        <div class="logo-slot">Logo</div>
+      </div>
+      <div class="node n1"><div class="n-name">Stage One</div><div class="n-sub">tool · tool</div></div>
+      <div class="node n2"><div class="n-name">Stage Two</div><div class="n-sub">tool · tool</div></div>
+      <div class="node n3"><div class="n-name">Stage Three</div><div class="n-sub">tool · tool</div></div>
+      <div class="node n4"><div class="n-name">Stage Four</div><div class="n-sub">tool · tool</div></div>
+      <div class="node n5"><div class="n-name">Stage Five</div><div class="n-sub">tool · tool</div></div>
+      <div class="node n6"><div class="n-name">Stage Six</div><div class="n-sub">tool · tool</div></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

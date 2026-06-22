@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ops center card row — API proposal graphic</title>
+<!--
+metadata:
+  name: ops-center-card-row
+  category: cards
+  source-trigger: |
+    Use when the source lists a set of physical locations, offices, hubs, or operations centers
+    — typically 4 to 6 named cities each with a country, optional status badge (24/7, primary,
+    secondary). Generalises beyond ops-centers to any "where we are present" list.
+  proposal-sections:
+    - locations
+    - operations-overview
+    - global-presence
+    - support-coverage
+  source-evidence-required:
+    - 3 to 6 locations
+    - city name + country/region per location
+    - optional status badge (24/7, HQ, primary, etc.)
+    - one Lucide-style icon per location (defaults to navy stroke)
+  insertion: |
+    Insert directly under a heading like "Our locations" or "Global ops centers". Each card is
+    compact — text-only, no photography. Icons differentiate the cards visually.
+  replaces-docx-image: |
+    Yes — typical replacement for a world-map graphic with pin labels, or a row of photographic
+    location cards. The icon-based approach is intentional brand discipline (no AI-slop globe
+    photos).
+  fallback: |
+    If only 2 locations, switch to a side-by-side card pair rather than the 5-up grid. If 7+
+    locations, split across two stacked rows or fall back to a simple bulleted list.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --green-50:  #F2FAEA;
+  --green-700: #4A8524;
+  --navy-500: #273B6E;
+  --navy-700: #18264B;
+  --ink-100: #EEF0F5;
+  --ink-500: #7F7F7F;
+  --ink-900: #11151E;
+  --border-soft: #EEF0F5;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+
+  --radius-md: 10px;
+  --radius-pill: 9999px;
+
+  --fs-sm: 13px;
+
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.04em;
+
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.ops-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-2);
+}
+.ops-card {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-3);
+  background: var(--api-white);
+  text-align: center;
+  position: relative;
+}
+.ops-card .ops-icon {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto var(--space-2);
+  color: var(--navy-500);
+}
+.ops-card .ops-city {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--navy-700);
+  letter-spacing: var(--tracking-tight);
+}
+.ops-card .ops-country {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--ink-500);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  margin-top: 2px;
+}
+.ops-card .ops-badge {
+  margin-top: var(--space-2);
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  background: var(--green-50);
+  color: var(--green-700);
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.04em;
+}
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+<div style="max-width:794px; margin:0 auto; background:var(--api-white); padding:48px; border-radius:14px;">
+
+  <div class="ops-grid">
+    <div class="ops-card">
+      <svg class="ops-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg>
+      <div class="ops-city">City One</div>
+      <div class="ops-country">Country · HQ</div>
+      <div class="ops-badge">24 / 7 / 365</div>
+    </div>
+    <div class="ops-card">
+      <svg class="ops-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <div class="ops-city">City Two</div>
+      <div class="ops-country">Country</div>
+      <div class="ops-badge">24 / 7 / 365</div>
+    </div>
+    <div class="ops-card">
+      <svg class="ops-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-6h4v6"/></svg>
+      <div class="ops-city">City Three</div>
+      <div class="ops-country">Country</div>
+      <div class="ops-badge">24 / 7 / 365</div>
+    </div>
+    <div class="ops-card">
+      <svg class="ops-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+      <div class="ops-city">City Four</div>
+      <div class="ops-country">Country</div>
+      <div class="ops-badge">24 / 7 / 365</div>
+    </div>
+    <div class="ops-card">
+      <svg class="ops-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <div class="ops-city">City Five</div>
+      <div class="ops-country">Country</div>
+      <div class="ops-badge">24 / 7 / 365</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

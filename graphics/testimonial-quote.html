@@ -1,0 +1,67 @@
+<!-- @dsCard group="Graphics" name="Testimonial Quote" subtitle="Pull-quote with attribution · author name + role + optional avatar slot" viewport="720x300" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Testimonial quote — API proposal graphic</title>
+<!--
+metadata:
+  name: testimonial-quote
+  category: social-proof
+  source-trigger: |
+    Use when the source has ONE high-impact customer quote (1 to 3 sentences) with attribution.
+    Common in marketing pages, case studies, proposals, sales sheets, and sales rooms.
+  proposal-sections: [social-proof, case-study, executive-summary, marketing-hero]
+  source-evidence-required:
+    - one quote (1 to 3 sentences, verbatim)
+    - author name + role + company (any 2 of 3 minimum)
+    - optional company logo
+    - optional avatar (uses dashed slot if absent)
+  insertion: |
+    Place once per major section. Single-card layout with a large green "+" mark in the corner,
+    italic quote text in navy-700, attribution row below with avatar slot + name + role + company.
+  replaces-docx-image: |
+    No — replaces a block-quote or styled paragraph the docx renders as text.
+  fallback: |
+    If you have 3+ short quotes for one section, switch to a 2x2 grid of logo-mini-quote cards
+    (build-on-demand). For just a one-liner without attribution, use a navy callout block instead.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --api-white:#FFF;--navy-500:#273B6E;--navy-700:#18264B;--navy-900:#0B1428;
+  --green-500:#78BC43;--green-700:#4A8524;
+  --ink-50:#F7F8FB;--ink-100:#EEF0F5;--ink-400:#8C95A6;--ink-500:#7F7F7F;--ink-700:#3F4754;--ink-800:#262D39;--ink-900:#11151E;
+  --border-soft:#EEF0F5;--radius-lg:14px;
+  --font-display:'Mulish',ui-sans-serif,sans-serif;--font-docs:'Questrial',ui-sans-serif,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+.testimonial-quote{position:relative;background:var(--api-white);border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:32px 36px;break-inside:avoid;overflow:hidden}
+.testimonial-quote::before{content:"+";position:absolute;top:-30px;right:-10px;font-size:180px;line-height:1;font-weight:300;color:var(--green-500);opacity:.12;user-select:none}
+.tq-mark{font-family:var(--font-display);font-size:48px;font-weight:300;color:var(--green-500);line-height:1;margin-bottom:8px}
+.tq-text{font-family:var(--font-docs);font-style:italic;font-size:20px;line-height:1.5;color:var(--navy-700);margin:0 0 24px;max-width:680px}
+.tq-attr{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--border-soft)}
+.tq-avatar{width:44px;height:44px;border-radius:9999px;background:var(--ink-100);color:var(--ink-700);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:14px;letter-spacing:0.04em;flex-shrink:0}
+.tq-avatar.slot{background:transparent;border:1px dashed var(--ink-400);color:var(--ink-500);font-size:8px;font-family:var(--font-mono);font-weight:700;letter-spacing:0.12em;text-transform:uppercase}
+.tq-by{display:flex;flex-direction:column;gap:2px}
+.tq-name{font-family:var(--font-display);font-size:14.5px;font-weight:800;color:var(--navy-700);letter-spacing:-0.01em}
+.tq-role{font-family:var(--font-docs);font-size:12.5px;color:var(--ink-500)}
+.tq-logo-slot{margin-left:auto;height:24px;width:92px;border:1px dashed var(--ink-400);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-500)}
+</style>
+</head>
+<body style="margin:0;padding:48px;background:var(--ink-100);font-family:var(--font-docs);color:var(--ink-900)">
+<div style="max-width:794px;margin:0 auto;background:var(--api-white);padding:48px;border-radius:14px">
+  <div class="testimonial-quote">
+    <div class="tq-mark">"</div>
+    <p class="tq-text">API turned our 3am IROPS fire-drills into a 4-minute, one-click response. Our crews now sleep through the disruption, and our ops team gets their evenings back.</p>
+    <div class="tq-attr">
+      <!-- Replace .tq-avatar.slot with an <img class="tq-avatar"> for a real photo, or keep initials with <div class="tq-avatar">SK</div> -->
+      <div class="tq-avatar slot">Photo</div>
+      <div class="tq-by"><div class="tq-name">S. Kahn</div><div class="tq-role">Director of Crew Operations · Cathay Pacific</div></div>
+      <!-- Replace with <img class="tq-logo-slot"> when a real customer logo is available -->
+      <div class="tq-logo-slot">Logo</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

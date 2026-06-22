@@ -1,0 +1,85 @@
+<!-- @dsCard group="Graphics" name="Before/After Pair" subtitle="Two parallel labelled states · qualitative comparison (without API vs. with API)" viewport="720x340" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before/after pair — API proposal graphic</title>
+<!--
+metadata:
+  name: before-after-pair
+  category: cards
+  source-trigger: |
+    Use to communicate a QUALITATIVE before/after — two parallel labelled states with a heading
+    and a bullet list each. Distinct from savings-hero (numerical) — this is the prose story.
+    Case study, marketing site, sales deck.
+  proposal-sections: [results, transformation, before-after, customer-story]
+  source-evidence-required:
+    - 2 parallel state labels ("Without API" / "With API" or similar)
+    - heading per state (3 to 6 words)
+    - 3 to 5 bullet points per state
+  insertion: |
+    Place under a paragraph that frames the transformation. The "before" card is ink-tinted with
+    a red accent rail (problem-state); the "after" card is navy with a green accent rail (solved
+    state). Visually asymmetric so the eye reads the better state second.
+  replaces-docx-image: |
+    Sometimes — replaces an inline "old vs. new" comparison.
+  fallback: |
+    For more than 2 states (e.g. evolution over 3 phases), use process-pipeline or vertical-phase-track.
+    For numerical before/after, use savings-hero.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&display=swap');
+:root{
+  --api-white:#FFF;--navy-700:#18264B;--navy-800:#121D3A;--navy-900:#0B1428;
+  --green-500:#78BC43;--green-700:#4A8524;
+  --red-500:#C6342C;
+  --ink-50:#F7F8FB;--ink-100:#EEF0F5;--ink-300:#B6BECB;--ink-500:#7F7F7F;--ink-700:#3F4754;--ink-900:#11151E;
+  --border-soft:#EEF0F5;--radius-lg:14px;
+  --font-display:'Mulish',ui-sans-serif,sans-serif;--font-docs:'Questrial',ui-sans-serif,sans-serif;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+.before-after-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;break-inside:avoid}
+.ba-card{border-radius:var(--radius-lg);padding:22px;border-left:4px solid transparent;border:1px solid var(--border-soft)}
+.ba-card.before{background:var(--ink-50);border-left-color:var(--red-500)}
+.ba-card.after{background:var(--navy-900);color:var(--api-white);border-color:var(--navy-800);border-left-color:var(--green-500)}
+.ba-tag{display:inline-block;font-family:var(--font-display);font-size:10px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+.ba-card.before .ba-tag{background:#FBECEB;color:var(--red-500)}
+.ba-card.after .ba-tag{background:var(--green-500);color:var(--navy-900)}
+.ba-head{font-family:var(--font-display);font-size:18px;font-weight:800;line-height:1.2;letter-spacing:-0.01em;margin:0 0 12px}
+.ba-card.before .ba-head{color:var(--navy-700)}
+.ba-card.after .ba-head{color:var(--api-white)}
+.ba-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.ba-list li{display:flex;gap:10px;font-family:var(--font-docs);font-size:13px;line-height:1.5}
+.ba-card.before .ba-list li{color:var(--ink-700)}
+.ba-card.after .ba-list li{color:rgba(255,255,255,.78)}
+.ba-card.before .ba-list li::before{content:"·";color:var(--red-500);font-weight:800;font-size:18px;line-height:1;flex-shrink:0}
+.ba-card.after .ba-list li::before{content:"+";color:var(--green-500);font-weight:300;font-size:16px;line-height:1.2;flex-shrink:0}
+</style>
+</head>
+<body style="margin:0;padding:48px;background:var(--ink-100);font-family:var(--font-docs);color:var(--ink-900)">
+<div style="max-width:794px;margin:0 auto;background:#fff;padding:48px;border-radius:14px">
+  <div class="before-after-pair">
+    <div class="ba-card before">
+      <span class="ba-tag">Without API</span>
+      <div class="ba-head">Fragmented suppliers, manual coordination</div>
+      <ul class="ba-list">
+        <li>Spreadsheets passed between teams</li>
+        <li>Disruption response measured in hours</li>
+        <li>Reconciliation done at month-end</li>
+        <li>No visibility for ops directors</li>
+      </ul>
+    </div>
+    <div class="ba-card after">
+      <span class="ba-tag">With API</span>
+      <div class="ba-head">One closed-loop platform</div>
+      <ul class="ba-list">
+        <li>Real-time rooming list across all hubs</li>
+        <li>4-minute median IROPS turnaround</li>
+        <li>Reconciliation in the same workflow</li>
+        <li>Live console for every ops role</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

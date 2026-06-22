@@ -1,0 +1,64 @@
+<!-- @dsCard group="Graphics" name="Big Quote Slide" subtitle="Section-opener slide · giant statement on navy or green · no attribution" viewport="960x540" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Big quote slide — API proposal graphic</title>
+<!--
+metadata:
+  name: big-quote-slide
+  category: deck
+  source-trigger: |
+    Use as a 16:9 slide-shaped section opener or emotional pivot — a giant statement on a navy
+    or green background. Distinct from testimonial-quote (has attribution) — this is just the
+    statement, no source. Sales deck and presentation-style sections.
+  proposal-sections: [section-opener, deck-pivot, manifesto, problem-statement]
+  source-evidence-required:
+    - one statement (8 to 20 words — needs to read at deck-projection size)
+    - optional eyebrow (e.g. "01 · The problem")
+    - background variant (navy default, green for high-energy moments)
+  insertion: |
+    16:9 slide (1920x1080) wrapped in the same .deck-slide envelope used by sales-deck. The "+"
+    motif sits as a large watermark in the corner. Always one statement per slide; never combine
+    with body text.
+  replaces-docx-image: |
+    Yes — replaces a slide title or section break the docx renders as a flattened image.
+  fallback: |
+    For a quote with attribution, use testimonial-quote. For a slide with a stat instead of a
+    statement, use navy-stat-hero on a deck slide background.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&display=swap');
+:root{
+  --api-white:#FFF;--navy-700:#18264B;--navy-900:#0B1428;
+  --green-500:#78BC43;--green-700:#4A8524;
+  --ink-100:#EEF0F5;--ink-900:#11151E;
+  --font-display:'Mulish',ui-sans-serif,sans-serif;--font-docs:'Questrial',ui-sans-serif,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+.big-quote-slide{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;padding:88px 96px;display:flex;flex-direction:column;justify-content:center;border-radius:6px;break-inside:avoid}
+.bqs-plus{position:absolute;bottom:-180px;right:-80px;font-size:680px;line-height:1;font-weight:300;color:var(--green-500);opacity:.12;user-select:none}
+.big-quote-slide.navy{background:var(--navy-900);color:var(--api-white)}
+.big-quote-slide.green{background:var(--green-500);color:var(--navy-900)}
+.big-quote-slide.green .bqs-plus{color:var(--navy-900);opacity:.08}
+.bqs-eyebrow{font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:32px;position:relative}
+.big-quote-slide.navy .bqs-eyebrow{color:var(--green-500)}
+.big-quote-slide.green .bqs-eyebrow{color:var(--navy-900);opacity:.7}
+.bqs-text{font-family:var(--font-display);font-size:64px;line-height:1.15;letter-spacing:-0.02em;font-weight:800;margin:0;position:relative;max-width:1200px}
+</style>
+</head>
+<body style="margin:0;padding:48px;background:var(--ink-100);font-family:var(--font-docs);color:var(--ink-900)">
+<div style="max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+  <div class="big-quote-slide navy">
+    <span class="bqs-plus">+</span>
+    <div class="bqs-eyebrow">01 · The problem</div>
+    <h2 class="bqs-text">Crew accommodation runs on spreadsheets, fire drills, and disconnected suppliers.</h2>
+  </div>
+  <div class="big-quote-slide green">
+    <span class="bqs-plus">+</span>
+    <div class="bqs-eyebrow">02 · The change</div>
+    <h2 class="bqs-text">One platform. Every crew. Every disruption. Handled.</h2>
+  </div>
+</div>
+</body>
+</html>

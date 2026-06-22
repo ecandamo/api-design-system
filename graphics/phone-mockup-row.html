@@ -1,0 +1,203 @@
+<!-- @dsCard group="Graphics" name="Phone Mockup Row" subtitle="3-up phone-frame SVG mockups" viewport="720x460" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone mockup row — API proposal graphic</title>
+<!--
+metadata:
+  name: phone-mockup-row
+  category: mockup
+  source-trigger: |
+    Use when the source describes a mobile app and shows or describes 3 screens — typical
+    "mobile-enabled platform" sections. Recreates the device frame + screen content in SVG so the
+    visual reads as a real phone UI without needing photographic device frames or app screenshots.
+  proposal-sections:
+    - mobile-app
+    - crew-app-overview
+    - self-service-platform
+    - traveller-experience
+  source-evidence-required:
+    - exactly 3 mobile screens to depict
+    - screen title per mockup (e.g. "Hotel Rating", "Feedback", "Notification")
+    - 3 to 6 lines of indicative content per screen
+    - one primary action button per screen
+  insertion: |
+    Place after a paragraph introducing the app. Each phone is a self-contained 200x380 SVG so
+    the row scales without rasterising. The dark header bar would carry an embedded product logo
+    in the source — preserved as a commented placeholder here.
+  replaces-docx-image: |
+    Yes — direct replacement for app-screenshot composites the docx renders as a wide flattened
+    image. The SVG version stays crisp at any zoom and prints clean.
+  fallback: |
+    If only 1 screen to show, render a single centered phone-mock at double width. If 4+ screens,
+    move to a 2x2 grid by adjusting .phone-row to grid-template-columns: repeat(2, 1fr).
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --green-700: #4A8524;
+  --ink-50:  #F7F8FB;
+  --ink-100: #EEF0F5;
+  --ink-900: #11151E;
+  --border-soft: #EEF0F5;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  --radius-lg: 14px;
+
+  --tracking-widest: 0.16em;
+
+  --font-sans: 'Mulish', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.phone-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+}
+.phone-mock {
+  background: var(--ink-50);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  text-align: center;
+}
+.phone-mock svg { width: 100%; height: auto; max-height: 280px; display: block; margin: 0 auto; }
+.phone-caption {
+  margin-top: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--green-700);
+}
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+<div style="max-width:794px; margin:0 auto; background:var(--api-white); padding:48px; border-radius:14px;">
+
+  <div class="phone-row">
+
+    <!-- Phone 1 — list with rating UI -->
+    <div class="phone-mock">
+      <svg viewBox="0 0 200 380" width="100%" height="380" xmlns="http://www.w3.org/2000/svg" aria-label="App screen one">
+        <rect x="6" y="6" width="188" height="368" rx="22" fill="#FFFFFF" stroke="#273B6E" stroke-width="2"/>
+        <rect x="14" y="42" width="172" height="320" rx="6" fill="#F7F8FB"/>
+        <rect x="76" y="14" width="48" height="14" rx="7" fill="#273B6E"/>
+        <rect x="14" y="42" width="172" height="34" fill="#0B1428"/>
+        <!-- Product logo SLOT — dashed placeholder for design-system/assets/products/[product]-white.svg.
+             Swap the dashed rect + LOGO text below for an <image href="..."/> tag when filling in. -->
+        <rect x="75" y="50" width="50" height="18" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-dasharray="3 2"/>
+        <text x="100" y="62" text-anchor="middle" font-family="Mulish, sans-serif" font-size="6.5" font-weight="700" fill="#FFFFFF" fill-opacity="0.55" letter-spacing="1">LOGO</text>
+        <text x="100" y="92" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9" font-weight="800" fill="#5B6472" letter-spacing="1.5">SCREEN ONE</text>
+        <rect x="24" y="100" width="152" height="56" rx="8" fill="#FFFFFF" stroke="#EEF0F5"/>
+        <text x="34" y="118" font-family="Mulish, sans-serif" font-size="9" font-weight="800" fill="#18264B">List item title</text>
+        <text x="34" y="130" font-family="Mulish, sans-serif" font-size="7" fill="#8C95A6">Sub-label · Context</text>
+        <text x="34" y="146" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#5B6472">22 / 03 / 2026</text>
+        <g transform="translate(34,176)">
+          <polygon points="6,0 7.5,4.5 12,4.5 8.25,7.5 9.75,12 6,9 2.25,12 3.75,7.5 0,4.5 4.5,4.5" fill="#78BC43"/>
+          <polygon points="22,0 23.5,4.5 28,4.5 24.25,7.5 25.75,12 22,9 18.25,12 19.75,7.5 16,4.5 20.5,4.5" fill="#78BC43"/>
+          <polygon points="38,0 39.5,4.5 44,4.5 40.25,7.5 41.75,12 38,9 34.25,12 35.75,7.5 32,4.5 36.5,4.5" fill="#78BC43"/>
+          <polygon points="54,0 55.5,4.5 60,4.5 56.25,7.5 57.75,12 54,9 50.25,12 51.75,7.5 48,4.5 52.5,4.5" fill="#78BC43"/>
+          <polygon points="70,0 71.5,4.5 76,4.5 72.25,7.5 73.75,12 70,9 66.25,12 67.75,7.5 64,4.5 68.5,4.5" fill="#D4D9E1"/>
+        </g>
+        <text x="34" y="205" font-family="Mulish, sans-serif" font-size="7.5" fill="#5B6472">Rating prompt</text>
+        <rect x="24" y="218" width="152" height="20" rx="6" fill="#FFFFFF" stroke="#EEF0F5"/>
+        <text x="34" y="232" font-family="Mulish, sans-serif" font-size="7.5" fill="#18264B">Attribute one</text>
+        <text x="166" y="232" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#78BC43">4.5</text>
+        <rect x="24" y="244" width="152" height="20" rx="6" fill="#FFFFFF" stroke="#EEF0F5"/>
+        <text x="34" y="258" font-family="Mulish, sans-serif" font-size="7.5" fill="#18264B">Attribute two</text>
+        <text x="166" y="258" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#78BC43">4.0</text>
+        <rect x="24" y="270" width="152" height="20" rx="6" fill="#FFFFFF" stroke="#EEF0F5"/>
+        <text x="34" y="284" font-family="Mulish, sans-serif" font-size="7.5" fill="#18264B">Attribute three</text>
+        <text x="166" y="284" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#78BC43">5.0</text>
+        <rect x="24" y="320" width="152" height="28" rx="8" fill="#273B6E"/>
+        <text x="100" y="338" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" letter-spacing="1">PRIMARY ACTION</text>
+      </svg>
+      <div class="phone-caption">Screen one</div>
+    </div>
+
+    <!-- Phone 2 — input / comment screen -->
+    <div class="phone-mock">
+      <svg viewBox="0 0 200 380" width="100%" height="380" xmlns="http://www.w3.org/2000/svg" aria-label="App screen two">
+        <rect x="6" y="6" width="188" height="368" rx="22" fill="#FFFFFF" stroke="#273B6E" stroke-width="2"/>
+        <rect x="14" y="42" width="172" height="320" rx="6" fill="#F7F8FB"/>
+        <rect x="76" y="14" width="48" height="14" rx="7" fill="#273B6E"/>
+        <rect x="14" y="42" width="172" height="34" fill="#0B1428"/>
+        <!-- Product logo SLOT — dashed placeholder. -->
+        <rect x="75" y="50" width="50" height="18" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-dasharray="3 2"/>
+        <text x="100" y="62" text-anchor="middle" font-family="Mulish, sans-serif" font-size="6.5" font-weight="700" fill="#FFFFFF" fill-opacity="0.55" letter-spacing="1">LOGO</text>
+        <text x="100" y="92" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9" font-weight="800" fill="#5B6472" letter-spacing="1.5">SCREEN TWO</text>
+        <g transform="translate(24,108)">
+          <rect x="0" y="0" width="46" height="18" rx="9" fill="#78BC43"/>
+          <text x="23" y="12" text-anchor="middle" font-family="Mulish, sans-serif" font-size="7" font-weight="700" fill="#0B1428">Tab A</text>
+          <rect x="52" y="0" width="46" height="18" rx="9" fill="#FFFFFF" stroke="#D4D9E1"/>
+          <text x="75" y="12" text-anchor="middle" font-family="Mulish, sans-serif" font-size="7" font-weight="700" fill="#5B6472">Tab B</text>
+          <rect x="104" y="0" width="46" height="18" rx="9" fill="#FFFFFF" stroke="#D4D9E1"/>
+          <text x="127" y="12" text-anchor="middle" font-family="Mulish, sans-serif" font-size="7" font-weight="700" fill="#5B6472">Tab C</text>
+        </g>
+        <rect x="24" y="140" width="152" height="120" rx="8" fill="#FFFFFF" stroke="#EEF0F5"/>
+        <text x="34" y="158" font-family="Mulish, sans-serif" font-size="7.5" fill="#18264B" font-weight="700">Comment</text>
+        <line x1="34" y1="172" x2="166" y2="172" stroke="#EEF0F5"/>
+        <text x="34" y="186" font-family="Mulish, sans-serif" font-size="7" fill="#5B6472">Body line one of the comment.</text>
+        <text x="34" y="200" font-family="Mulish, sans-serif" font-size="7" fill="#5B6472">Body line two of the comment.</text>
+        <text x="34" y="214" font-family="Mulish, sans-serif" font-size="7" fill="#5B6472">Body line three of the comment.</text>
+        <rect x="24" y="272" width="48" height="48" rx="6" fill="#EEF0F5" stroke="#D4D9E1" stroke-dasharray="3 2"/>
+        <text x="48" y="299" text-anchor="middle" font-family="Mulish, sans-serif" font-size="7" font-weight="700" fill="#5B6472">+ ATTACH</text>
+        <rect x="80" y="278" width="96" height="36" rx="8" fill="#273B6E"/>
+        <text x="128" y="300" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" letter-spacing="1">SEND</text>
+        <rect x="24" y="332" width="152" height="14" rx="3" fill="#F2FAEA"/>
+        <text x="34" y="343" font-family="Mulish, sans-serif" font-size="6.5" font-weight="700" fill="#4A8524">CONFIRMATION LINE</text>
+      </svg>
+      <div class="phone-caption">Screen two</div>
+    </div>
+
+    <!-- Phone 3 — live notification / update screen -->
+    <div class="phone-mock">
+      <svg viewBox="0 0 200 380" width="100%" height="380" xmlns="http://www.w3.org/2000/svg" aria-label="App screen three">
+        <rect x="6" y="6" width="188" height="368" rx="22" fill="#FFFFFF" stroke="#273B6E" stroke-width="2"/>
+        <rect x="14" y="42" width="172" height="320" rx="6" fill="#F7F8FB"/>
+        <rect x="76" y="14" width="48" height="14" rx="7" fill="#273B6E"/>
+        <rect x="14" y="42" width="172" height="34" fill="#0B1428"/>
+        <!-- Product logo SLOT — dashed placeholder. -->
+        <rect x="75" y="50" width="50" height="18" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-dasharray="3 2"/>
+        <text x="100" y="62" text-anchor="middle" font-family="Mulish, sans-serif" font-size="6.5" font-weight="700" fill="#FFFFFF" fill-opacity="0.55" letter-spacing="1">LOGO</text>
+        <text x="100" y="92" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9" font-weight="800" fill="#5B6472" letter-spacing="1.5">SCREEN THREE</text>
+        <circle cx="34" cy="118" r="3" fill="#78BC43"/>
+        <circle cx="34" cy="118" r="6" fill="none" stroke="#78BC43" stroke-width="1" opacity=".4"/>
+        <text x="46" y="121" font-family="Mulish, sans-serif" font-size="7" font-weight="700" fill="#4A8524" letter-spacing="1">LIVE UPDATE</text>
+        <rect x="24" y="132" width="152" height="44" rx="8" fill="#FFFFFF" stroke="#EEF0F5"/>
+        <text x="34" y="148" font-family="Mulish, sans-serif" font-size="7.5" fill="#5B6472" text-decoration="line-through">Previous item</text>
+        <text x="34" y="162" font-family="Mulish, sans-serif" font-size="6.5" fill="#8C95A6">ORIGINAL CONTEXT</text>
+        <text x="34" y="171" font-family="JetBrains Mono, monospace" font-size="6" fill="#C6342C">CANCELLED — REASON</text>
+        <line x1="100" y1="184" x2="100" y2="194" stroke="#78BC43" stroke-width="2"/>
+        <polygon points="100,200 96,194 104,194" fill="#78BC43"/>
+        <rect x="24" y="206" width="152" height="60" rx="8" fill="#F2FAEA" stroke="#78BC43" stroke-width="1.5"/>
+        <text x="34" y="222" font-family="Mulish, sans-serif" font-size="9" font-weight="800" fill="#18264B">Updated item</text>
+        <text x="34" y="234" font-family="Mulish, sans-serif" font-size="6.5" fill="#5B6472">NEW STATUS · DETAIL</text>
+        <text x="34" y="250" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#4A8524">DETAIL LINE TWO</text>
+        <text x="34" y="260" font-family="JetBrains Mono, monospace" font-size="6" fill="#8C95A6">CONFIRMED</text>
+        <rect x="24" y="282" width="152" height="28" rx="8" fill="#78BC43"/>
+        <text x="100" y="300" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9" font-weight="800" fill="#0B1428" letter-spacing="1">ACKNOWLEDGE</text>
+        <text x="100" y="328" text-anchor="middle" font-family="Mulish, sans-serif" font-size="6.5" fill="#8C95A6">Push · SMS · Email</text>
+      </svg>
+      <div class="phone-caption">Screen three</div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>

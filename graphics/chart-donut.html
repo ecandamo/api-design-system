@@ -1,0 +1,108 @@
+<!-- @dsCard group="Graphics" name="Chart — Donut" subtitle="Categorical share-of-whole · 4-6 segments + center value" viewport="720x340" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donut chart — API proposal graphic</title>
+<!--
+metadata:
+  name: chart-donut
+  category: chart
+  source-trigger: |
+    Use when the source needs to communicate a share-of-whole breakdown — 4 to 6 segments adding to
+    a total. Common for cost composition, channel mix, region mix. The center holds the total or
+    a key segment percentage. Distinct from chart-bar (where bars are independent) and from
+    kpi-card-row (which is for headline stats).
+  proposal-sections:
+    - cost-breakdown
+    - revenue-mix
+    - portfolio-composition
+    - any "share of total" data
+  source-evidence-required:
+    - 4 to 6 segments adding to 100% (or to a meaningful total)
+    - segment labels (1 to 3 words)
+    - center value (typically the total, or the largest segment's %)
+    - chart title and an optional unit (%, $, count)
+  insertion: |
+    Place under a paragraph that introduces the breakdown. Largest segment is green-500, second
+    navy-500, others ink-tinted. Legend on the right with values. Center number anchored at the
+    middle of the donut.
+  replaces-docx-image: |
+    Yes — direct replacement for a basic pie/donut the docx renders as a flattened image.
+  fallback: |
+    For categorical comparison without share-of-whole semantics, use chart-bar. For 2 or 3 segments,
+    a 2-up KPI tile + explanation reads cleaner.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --api-white:#FFFFFF;
+  --navy-500:#273B6E;--navy-700:#18264B;
+  --green-500:#78BC43;--green-700:#4A8524;
+  --ink-100:#EEF0F5;--ink-200:#D4D9E1;--ink-300:#B6BECB;--ink-400:#8C95A6;--ink-500:#7F7F7F;--ink-700:#3F4754;--ink-900:#11151E;
+  --border-soft:#EEF0F5;
+  --space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;
+  --radius-lg:14px;
+  --font-display:'Mulish',ui-sans-serif,system-ui,sans-serif;
+  --font-docs:'Questrial',ui-sans-serif,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+.chart-donut{background:var(--api-white);border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:var(--space-5);display:grid;grid-template-columns:240px 1fr;gap:var(--space-5);align-items:center}
+.chart-donut .ch-title{font-family:var(--font-display);font-size:14px;font-weight:800;color:var(--navy-700);letter-spacing:-0.01em;margin:0 0 4px;grid-column:1/-1}
+.chart-donut .ch-sub{font-family:var(--font-mono);font-size:10px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-500);margin-bottom:var(--space-2);grid-column:1/-1}
+.donut-center-num{font-family:var(--font-display);font-size:30px;font-weight:800;letter-spacing:-0.02em;fill:var(--navy-700);text-anchor:middle;dominant-baseline:central}
+.donut-center-lbl{font-family:var(--font-mono);font-size:8.5px;letter-spacing:0.12em;fill:var(--ink-500);text-anchor:middle;text-transform:uppercase}
+.donut-legend{display:flex;flex-direction:column;gap:8px;font-family:var(--font-docs);font-size:13px;color:var(--ink-700)}
+.donut-legend-row{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center}
+.donut-legend-swatch{width:12px;height:12px;border-radius:3px}
+.donut-legend-value{font-family:var(--font-mono);font-weight:700;color:var(--navy-700)}
+</style>
+</head>
+<body style="margin:0;padding:48px;background:var(--ink-100);font-family:var(--font-docs);color:var(--ink-900);min-height:100vh;">
+<div style="max-width:794px;margin:0 auto;background:var(--api-white);padding:32px;border-radius:14px;">
+
+  <div class="chart-donut">
+    <div class="ch-title">Year-1 spend composition</div>
+    <div class="ch-sub">% of total program cost · indicative</div>
+
+    <!-- donut svg -->
+    <svg viewBox="0 0 200 200" width="200" height="200" aria-label="Donut chart">
+      <!-- segments: built from stroked circles with stroke-dasharray.
+           Circumference = 2 * pi * 70 = 439.823.
+           Total = 100 segments (40, 25, 18, 10, 7). -->
+      <g transform="rotate(-90 100 100)">
+        <!-- Sourcing 40% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#78BC43" stroke-width="28"
+                stroke-dasharray="175.93 263.89" stroke-dashoffset="0"/>
+        <!-- Lodging 25% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#273B6E" stroke-width="28"
+                stroke-dasharray="109.96 329.86" stroke-dashoffset="-175.93"/>
+        <!-- IROPS desk 18% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#4A8524" stroke-width="28"
+                stroke-dasharray="79.17 360.65" stroke-dashoffset="-285.89"/>
+        <!-- Ground 10% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#8C95A6" stroke-width="28"
+                stroke-dasharray="43.98 395.84" stroke-dashoffset="-365.06"/>
+        <!-- Onboarding 7% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#D4D9E1" stroke-width="28"
+                stroke-dasharray="30.79 409.04" stroke-dashoffset="-409.04"/>
+      </g>
+      <text class="donut-center-num" x="100" y="96">40%</text>
+      <text class="donut-center-lbl" x="100" y="120">Sourcing</text>
+    </svg>
+
+    <!-- legend -->
+    <div class="donut-legend">
+      <div class="donut-legend-row"><span class="donut-legend-swatch" style="background:#78BC43"></span><span>Sourcing service</span><span class="donut-legend-value">40%</span></div>
+      <div class="donut-legend-row"><span class="donut-legend-swatch" style="background:#273B6E"></span><span>Lodging &amp; rooming</span><span class="donut-legend-value">25%</span></div>
+      <div class="donut-legend-row"><span class="donut-legend-swatch" style="background:#4A8524"></span><span>IROPS desk &amp; SLA</span><span class="donut-legend-value">18%</span></div>
+      <div class="donut-legend-row"><span class="donut-legend-swatch" style="background:#8C95A6"></span><span>Ground transport</span><span class="donut-legend-value">10%</span></div>
+      <div class="donut-legend-row"><span class="donut-legend-swatch" style="background:#D4D9E1"></span><span>Onboarding (one-time)</span><span class="donut-legend-value">7%</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

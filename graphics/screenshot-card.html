@@ -1,0 +1,237 @@
+<!-- @dsCard group="Graphics" name="Screenshot Card" subtitle="Desktop UI screen · browser chrome + 16:10 + caption" viewport="720x540" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshot card — API proposal graphic</title>
+<!--
+metadata:
+  name: screenshot-card
+  category: mockup
+  source-trigger: |
+    Use whenever the source needs to show ONE desktop UI screenshot — typically a dashboard, an
+    Ops Hub screen, a report view, or any non-mobile product surface. Fills the gap left by
+    phone-mockup-row (which is mobile-only) and avoids inline screenshot images that go stale.
+  proposal-sections:
+    - solution-overview
+    - product-walkthrough
+    - dashboard-overview
+    - reporting-screen
+    - any product sub-section that wants to show a real screen
+  source-evidence-required:
+    - one product / screen name (e.g. "Ops Hub · Crew lodging")
+    - one short caption (1 to 2 sentences) describing what the screen does
+    - optional corner badge (e.g. "Live · v3.2", "Beta", "Coming Q3")
+    - the actual screenshot image (drag into the placeholder)
+  insertion: |
+    Place mid-section as visual proof after the prose that sets up the screen. Single column,
+    full-width. The image area is a 16:10 placeholder with a dot-grid background; the user drops
+    a real screenshot in place of the placeholder by editing the src or using the image-slot.
+    The chrome bar (3 dots + URL pill) gives the placeholder a believable "browser" frame.
+  replaces-docx-image: |
+    Yes — direct replacement for an inline product screenshot the docx renders as an embedded
+    image. The HTML version stays editable (caption, badge) and prints cleanly with the same
+    brand-aligned chrome regardless of which screenshot is dropped in.
+  fallback: |
+    If no screenshot is ready, leave the dot-grid placeholder and the caption — the frame alone
+    communicates "screen here". If multiple screens to show, repeat the component (max 2 per
+    page) or fall back to phone-mockup-row if they happen to be mobile.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --api-navy: #273B6E;
+  --green-500: #78BC43;
+  --navy-50: #EEF1F8;
+  --navy-700: #18264B;
+  --navy-900: #0B1428;
+  --ink-50: #F7F8FB;
+  --ink-100: #EEF0F5;
+  --ink-200: #D4D9E1;
+  --ink-400: #8C95A6;
+  --ink-600: #5B6472;
+  --ink-700: #3F4754;
+  --ink-900: #11151E;
+  --border-soft: #EEF0F5;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  --fs-xs: 11px;
+  --fs-sm: 13px;
+  --fs-base: 14.5px;
+  --fs-md: 16px;
+
+  --font-sans: 'Mulish', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ink-100);
+  font-family: var(--font-docs);
+  color: var(--ink-900);
+  padding: 48px;
+}
+
+.screenshot-card {
+  background: var(--api-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  max-width: 720px;
+  margin: 0 auto;
+  box-shadow: 0 1px 2px 0 rgb(39 59 110 / 0.05);
+}
+
+.screenshot-card .chrome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--ink-50);
+  border-bottom: 1px solid var(--border-soft);
+}
+.screenshot-card .dots {
+  display: flex;
+  gap: 6px;
+}
+.screenshot-card .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--ink-200);
+}
+.screenshot-card .url-pill {
+  flex: 1;
+  background: var(--api-white);
+  border: 1px solid var(--ink-100);
+  border-radius: var(--radius-pill);
+  padding: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-400);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.screenshot-card .url-pill::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--green-500);
+  border-radius: 9999px;
+}
+.screenshot-card .badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  background: var(--navy-50);
+  color: var(--api-navy);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.04em;
+}
+
+.screenshot-card .frame {
+  aspect-ratio: 16 / 10;
+  background: var(--navy-900);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.screenshot-card .frame::after {
+  content: "+";
+  position: absolute;
+  bottom: -40px;
+  right: -20px;
+  font-size: 220px;
+  line-height: 1;
+  font-weight: 300;
+  color: var(--green-500);
+  opacity: 0.10;
+}
+.screenshot-card .placeholder {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  z-index: 1;
+}
+.screenshot-card .placeholder small {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-docs);
+  font-size: 11.5px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: rgba(255,255,255,0.40);
+}
+
+.screenshot-card .caption {
+  padding: 16px 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.screenshot-card .caption-text {
+  font-family: var(--font-docs);
+  font-size: var(--fs-base);
+  color: var(--ink-700);
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+}
+.screenshot-card .caption-text strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--navy-700);
+}
+</style>
+</head>
+<body>
+
+<!-- Demo: screenshot-card -->
+<div class="screenshot-card">
+  <div class="chrome">
+    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div class="url-pill">opshub.apiglobalsolutions.com/lodging</div>
+    <span class="badge">Live · v3.2</span>
+  </div>
+  <div class="frame">
+    <!-- Drop a real <img src="..."> here to replace the placeholder. -->
+    <div class="placeholder">
+      Screenshot placeholder
+      <small>Drop the product screenshot here · 16:10 aspect</small>
+    </div>
+  </div>
+  <div class="caption">
+    <p class="caption-text"><strong>Ops Hub · Crew lodging.</strong> Real-time rooming list across all hubs, with status, IROPS triggers, and one-click reconciliation.</p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -22,13 +22,14 @@ API is a **tech-first company supported by top-notch services** (sourcing, plann
 .
 ├── README.md                    ← you are here
 ├── SKILL.md                     ← portable skill card
+├── conventions.md               ← imagery / print / multi-lang / product iconography conventions
 ├── colors_and_type.css          ← all tokens (colors, type, spacing, radii, shadows, motion)
 ├── assets/                      ← logos + motifs
 │   ├── api-logo-navy.svg
 │   ├── api-logo-green.svg
 │   ├── api-logo-white.svg
 │   ├── api-plus-mark.svg
-│   └── products/                ← product & feature logos (color + white)
+│   └── products/                ← product & feature logos (color + white + navy)
 │       ├── aces-{color,white,navy}.svg          · ACES
 │       ├── acesrail-{color,white,navy}.svg      · ACES Rail
 │       ├── hotelexpress-{color,white,navy}.svg  · Hotel Express
@@ -36,6 +37,10 @@ API is a **tech-first company supported by top-notch services** (sourcing, plann
 │       ├── dpax-{color,white,navy}.svg          · DPAX
 │       ├── mycrewcare-{color,white,navy}.svg    · MyCrewCare
 │       └── einvoicing-{color,white,navy}.svg    · eInvoicing
+├── graphics/                    ← 39-component shared library (used by every template)
+│   ├── index.html                   · visual catalogue
+│   ├── index.json                   · machine-readable metadata
+│   └── <component>.html             · each component self-contained
 ├── preview/                     ← Design System tab cards (one concept per file)
 ├── templates/                   ← copyable starting points (Design Components, .dc.html)
 │   ├── web-app/                 · authenticated dashboard shell (Ops Hub pattern)
@@ -43,16 +48,18 @@ API is a **tech-first company supported by top-notch services** (sourcing, plann
 │   ├── sales-deck/              · 16:9 slide presentation
 │   ├── sales-sheet/             · A4 one-pager / leave-behind
 │   ├── case-study/              · 2-page customer story
-│   ├── proposal/                · multi-page commercial proposal
+│   ├── proposal/                · multi-page technical proposal (no pricing)
 │   ├── pricing/                 · A4 pricing document (never a web page)
 │   ├── fact-sheet/              · A4 company fact sheet
 │   └── sales-room/              · co-branded digital sales room
 ├── ui_kits/
-│   └── ops-hub/                 ← Operations dashboard UI kit (Overview, IROPS, Billing)
-│       ├── index.html
-│       ├── Core.jsx
-│       ├── Overview.jsx
-│       └── Screens.jsx
+│   ├── ops-hub/                 ← Operations dashboard UI kit (Overview, IROPS, Billing)
+│   │   ├── index.html
+│   │   ├── Core.jsx
+│   │   ├── Overview.jsx
+│   │   └── Screens.jsx
+│   └── mycrewcare/              ← Crew-facing mobile UI kit (4 representative screens)
+│       └── index.html
 └── _source/                     ← imported foundation-webapp files, for reference only
 ```
 
@@ -176,17 +183,29 @@ Nine copyable starting points live under `templates/<slug>/`, each a Design Comp
 | **Sales Deck** | Sales / marketing presentation | 16:9 slides |
 | **Sales Sheet** | One-pager / leave-behind | A4 print |
 | **Case Study** | Customer story | 2-page A4 print |
-| **Commercial Proposal** | Deal proposal w/ pricing + signature | Multi-page A4 print |
+| **Technical Proposal** | Deal proposal w/ signature (technical only — no pricing) | Multi-page A4 print |
 | **Pricing & Packages** | Plan tiers + comparison | A4 print **document** |
 | **Company Fact Sheet** | Corporate overview | A4 print |
 | **Digital Sales Room** | Co-branded buyer portal | Scrolling web page |
 
 **Standing rules**
 - **Pricing is always a document, never a website.** The Pricing template is A4 print, by deliberate decision.
+- **The Proposal template is technical only — no pricing.** Pricing lives in its own document; the proposal references it where needed.
+- **Green `branded-callout` blocks are reserved for client requirements only.** Never use them for our commitments, SLAs, or marketing claims — those use a different visual treatment (navy-tinted cards, KPI rows, etc).
 - Templates are **not** self-contained — they render inside the design system (or a project bound to it). For a portable, offline file, ask for a **self-contained export** and any template is bundled into one inlined `.html` (CSS, fonts, logos, runtime).
 - The **Ops Hub** UI kit in `ui_kits/` stays as the richer multi-screen React reference (Overview / IROPS / Billing); the Web App template is its single-screen, directly-editable counterpart.
 
+## Graphics component library
+
+The shared `graphics/` folder at project root is a **39-component reusable library** — every component is a self-contained HTML file with its own brand tokens and a YAML metadata header (source-trigger, evidence required, insertion guidance, fallback). **Every template can compose from it** — the proposal uses it most extensively, but the same patterns apply to case studies, fact sheets, sales decks, marketing pages, sales rooms, and any future template.
+
+Browse the library at `graphics/index.html`; machine-readable metadata in `graphics/index.json`.
+
+Categories: **cover &amp; navigation** (3), **stats** (4), **cards** (8), **process &amp; diagram** (4), **timeline** (2), **table** (1), **callouts** (2), **header &amp; mockup** (3), **charts** (3), **pricing** (4), **social proof** (2), **cta** (1), **deck** (1), **layout** (1). Pick the most specific match per content pattern.
+
 ## Next steps (optional)
 
-- Highest-leverage gaps from the shortlist not yet built: **crew mobile screens** (end-user product surface) and **branded email templates**.
+- **Branded email templates** — the remaining cross-template gap not yet built (sales follow-up, demo invite, onboarding kickoff, IROPS alert, monthly business review).
+- **Web-app patterns beyond the dashboard** — forms, auth screens, empty/error states, modal dialogs (when needed for an actual product surface).
 - Add the Sailec / Century Gothic `.woff2` files only if you ever want to move off the approved Google-Fonts stack — not required.
+- See `conventions.md` for imagery, print-document chrome, multi-language, and product iconography rules that aren't covered above.

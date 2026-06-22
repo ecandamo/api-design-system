@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module card row — API proposal graphic</title>
+<!--
+metadata:
+  name: module-card-row
+  category: cards
+  source-trigger: |
+    Use when the source describes 2 to 4 discrete service modules, packages, or offering tiers
+    that the customer can pick from — each with a code-like tag (MODULE A, ENTERPRISE, CONCUR),
+    a name, an intro paragraph, and a bulleted list of inclusions. The monospace tag chip on
+    navy gives the cards a "product SKU" feel.
+  proposal-sections:
+    - service-modules
+    - module-a-b-c
+    - product-packages
+    - bundle-offerings
+  source-evidence-required:
+    - 2 to 4 modules
+    - short tag per module (MODULE A, TIER 1, etc.)
+    - module title (4 to 8 words)
+    - one-paragraph intro
+    - 3 to 6 bullets of inclusions
+  insertion: |
+    Stack the cards vertically — one per row. Each card is atomic so the paginator can keep
+    headings with their bullet lists. Distinguish from numbered-hl-cards by the presence of a
+    formal code-like tag and a product-style framing.
+  replaces-docx-image: |
+    Sometimes — replaces a service-tier comparison graphic or a product brochure spread. More
+    often the docx renders this as Heading 3 + paragraph + bullets, and this template lifts it
+    into a product-card pattern.
+  fallback: |
+    If just 1 module to show, drop the row and use a single .module-card. For 5+ modules, switch
+    to a comparison table (branded-table) since the cards become repetitive.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --navy-700: #18264B;
+  --navy-900: #0B1428;
+  --green-500: #78BC43;
+  --green-600: #61A331;
+  --ink-100: #EEF0F5;
+  --ink-700: #3F4754;
+  --ink-900: #11151E;
+  --border-soft: #EEF0F5;
+
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+
+  --fs-sm: 13px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+
+  --lh-relaxed: 1.7;
+  --tracking-wide: 0.04em;
+
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.module-card {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--api-white);
+  margin-bottom: var(--space-4);
+}
+.module-card .module-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-soft);
+}
+.module-card .module-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--navy-900);
+  color: var(--green-500);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  letter-spacing: var(--tracking-wide);
+}
+.module-card .module-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  color: var(--navy-700);
+}
+.module-card p {
+  font-family: var(--font-docs);
+  font-size: var(--fs-md);
+  color: var(--ink-700);
+  line-height: 1.55;
+  margin: 0 0 var(--space-3);
+}
+.module-card ul {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+.module-card li {
+  font-family: var(--font-docs);
+  font-size: var(--fs-sm);
+  color: var(--ink-700);
+  line-height: var(--lh-relaxed);
+  margin-bottom: 4px;
+}
+.module-card li::marker { color: var(--green-600); }
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+<div style="max-width:794px; margin:0 auto; background:var(--api-white); padding:48px; border-radius:14px;">
+
+  <div class="module-card">
+    <div class="module-head">
+      <span class="module-tag">MODULE A</span>
+      <span class="module-title">First module — name and short framing</span>
+    </div>
+    <p>One-paragraph intro describing what this module does at a high level and who it's for.</p>
+    <ul>
+      <li>First inclusion line — concrete capability.</li>
+      <li>Second inclusion line — concrete capability.</li>
+      <li>Third inclusion line — concrete capability.</li>
+      <li>Fourth inclusion line — concrete capability.</li>
+    </ul>
+  </div>
+
+  <div class="module-card">
+    <div class="module-head">
+      <span class="module-tag">MODULE B</span>
+      <span class="module-title">Second module — adds onto the first</span>
+    </div>
+    <p>One-paragraph intro framing this module as the next tier up, usually "everything in Module A plus...".</p>
+    <ul>
+      <li>First inclusion line — additional capability.</li>
+      <li>Second inclusion line — additional capability.</li>
+      <li>Third inclusion line — additional capability.</li>
+      <li>Fourth inclusion line — additional capability.</li>
+      <li>Fifth inclusion line — additional capability.</li>
+    </ul>
+  </div>
+
+  <div class="module-card">
+    <div class="module-head">
+      <span class="module-tag">MODULE C</span>
+      <span class="module-title">Optional third module or integration partner</span>
+    </div>
+    <p>One-paragraph intro framing this module — often the "works alongside existing system" tier.</p>
+    <ul>
+      <li>First inclusion line — capability.</li>
+      <li>Second inclusion line — capability.</li>
+      <li>Third inclusion line — capability.</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>

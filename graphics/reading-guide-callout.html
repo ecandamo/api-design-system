@@ -1,0 +1,125 @@
+<!-- @dsCard group="Graphics" name="Reading Guide" subtitle="Legend callout · end of executive summary" viewport="720x160" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading-guide callout — API proposal graphic</title>
+<!--
+metadata:
+  name: reading-guide-callout
+  category: callout
+  source-trigger: |
+    Use exactly once per document — at the END of the executive summary, immediately before the
+    body sections begin. Marks the legend that tells the reader "these green boxes mark places
+    where the doc addresses a quoted requirement". Same visual markup as branded-callout, but
+    serves the unique purpose of teaching the reader how to read the rest of the document.
+  proposal-sections:
+    - executive-summary-closer
+    - legend
+    - reading-guide
+  source-evidence-required:
+    - none from the source — this is structural document chrome that the automation should always
+      insert if there's at least one branded-callout in the rest of the document
+  insertion: |
+    Insert as the LAST element of the executive summary, after the differentiator cards and
+    before the first content section divider. Sets the convention for the rest of the proposal.
+  replaces-docx-image: |
+    No — the docx version of this is typically absent. This is additive chrome that gives the
+    rendered HTML proposal a recurring visual key the docx doesn't need (because the docx
+    reviewer reads it in the same way as the prose).
+  fallback: |
+    If the document does not contain any branded-callout instances elsewhere, omit this entirely.
+    A legend that explains a pattern that never appears is dead weight.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --navy-700: #18264B;
+  --green-50:  #F2FAEA;
+  --green-200: #BAE391;
+  --green-500: #78BC43;
+  --green-700: #4A8524;
+  --ink-100: #EEF0F5;
+  --ink-900: #11151E;
+
+  --space-1: 4px;
+  --space-4: 16px;
+  --space-5: 20px;
+
+  --radius-md: 10px;
+  --radius-sm: 6px;
+
+  --fs-sm: 13px;
+
+  --lh-relaxed: 1.7;
+  --tracking-widest: 0.16em;
+
+  --font-sans: 'Mulish', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.callout {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: var(--space-5);
+  background: var(--green-50);
+  border: 1px solid var(--green-200);
+  border-left: 3px solid var(--green-500);
+  border-radius: var(--radius-md);
+  margin: var(--space-5) 0;
+}
+.callout .callout-mark {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--green-500);
+  color: var(--api-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 1;
+}
+.callout .callout-body { flex: 1; }
+.callout .callout-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--green-700);
+  margin-bottom: var(--space-1);
+}
+.callout .callout-text {
+  font-family: var(--font-docs);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+  color: var(--navy-700);
+  margin: 0;
+}
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+<div style="max-width:794px; margin:0 auto; background:var(--api-white); padding:48px; border-radius:14px;">
+
+  <div class="callout">
+    <div class="callout-mark">+</div>
+    <div class="callout-body">
+      <div class="callout-label">Reading guide</div>
+      <p class="callout-text">Boxes like this one mark a source requirement or commitment. Each box flags where the rest of this document addresses it.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

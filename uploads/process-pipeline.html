@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process pipeline — API proposal graphic</title>
+<!--
+metadata:
+  name: process-pipeline
+  category: process
+  source-trigger: |
+    Use when the source describes a linear sequence of 3 to 6 sequential stages — discrete steps
+    that happen in order with no looping back. Distinct from horizontal-timeline (which is
+    date-bound) and closed-loop-cycle (which loops).
+  proposal-sections:
+    - process-overview
+    - workflow-description
+    - end-to-end-flow
+    - service-stages
+  source-evidence-required:
+    - 3 to 6 ordered stages
+    - stage number (01, 02, ...)
+    - stage name (1 to 3 words)
+    - short description per stage (1 to 2 lines)
+  insertion: |
+    Place after a paragraph introducing the process. Each cell shares borders to read as a single
+    connected pipeline rather than disconnected cards. Auto-rounds the first and last cells.
+  replaces-docx-image: |
+    Yes — typical replacement for a horizontal arrow flow chart with labelled boxes that the docx
+    renders as a flattened image. Keeps the same left-to-right reading order.
+  fallback: |
+    If 2 stages, use a simple two-col card row. If 7+ stages, switch to vertical-phase-track so
+    each stage has room to breathe.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --navy-700: #18264B;
+  --green-700: #4A8524;
+  --ink-100: #EEF0F5;
+  --ink-600: #5B6472;
+  --ink-900: #11151E;
+  --border-soft: #EEF0F5;
+
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-5: 20px;
+
+  --radius-md: 10px;
+
+  --fs-sm: 13px;
+
+  --lh-snug: 1.25;
+  --tracking-wide: 0.04em;
+
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.process-pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin: var(--space-5) 0;
+}
+.process-step {
+  border: 1px solid var(--border-soft);
+  border-right: none;
+  padding: var(--space-4) var(--space-4);
+  background: var(--api-white);
+  position: relative;
+}
+.process-step:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.process-step:last-child  { border-radius: 0 var(--radius-md) var(--radius-md) 0; border-right: 1px solid var(--border-soft); }
+.process-step .ps-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--green-700);
+  letter-spacing: var(--tracking-wide);
+  margin-bottom: var(--space-2);
+}
+.process-step .ps-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--navy-700);
+  margin-bottom: var(--space-2);
+  line-height: var(--lh-snug);
+}
+.process-step .ps-text {
+  font-family: var(--font-docs);
+  font-size: 11.5px;
+  color: var(--ink-600);
+  line-height: var(--lh-snug);
+  margin: 0;
+}
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+<div style="max-width:794px; margin:0 auto; background:var(--api-white); padding:48px; border-radius:14px;">
+
+  <div class="process-pipeline">
+    <div class="process-step">
+      <div class="ps-num">01</div>
+      <div class="ps-name">Stage one</div>
+      <p class="ps-text">Short description of what happens in this stage.</p>
+    </div>
+    <div class="process-step">
+      <div class="ps-num">02</div>
+      <div class="ps-name">Stage two</div>
+      <p class="ps-text">Short description of what happens in this stage.</p>
+    </div>
+    <div class="process-step">
+      <div class="ps-num">03</div>
+      <div class="ps-name">Stage three</div>
+      <p class="ps-text">Short description of what happens in this stage.</p>
+    </div>
+    <div class="process-step">
+      <div class="ps-num">04</div>
+      <div class="ps-name">Stage four</div>
+      <p class="ps-text">Short description of what happens in this stage.</p>
+    </div>
+    <div class="process-step">
+      <div class="ps-num">05</div>
+      <div class="ps-name">Stage five</div>
+      <p class="ps-text">Short description of what happens in this stage.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

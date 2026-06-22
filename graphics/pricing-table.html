@@ -1,0 +1,81 @@
+<!-- @dsCard group="Graphics" name="Pricing Table" subtitle="Line-item table · service component × basis × annual + total row" viewport="720x340" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing table — API proposal graphic</title>
+<!--
+metadata:
+  name: pricing-table
+  category: pricing
+  source-trigger: |
+    Use when the source has a deal-specific line-item cost breakdown — 3 to 7 named services or
+    components, each with a billing basis (flat, % of spend, per-unit, one-time) and an annual or
+    period cost, followed by a total. The most-used pricing component for commercial docs.
+  proposal-sections:
+    - pricing-detail
+    - commercial-summary
+    - addendum
+    - change-order
+  source-evidence-required:
+    - 3 to 7 line items, each with a name + basis + amount
+    - currency (typically USD)
+    - total figure for the period (Year 1, monthly, etc.)
+    - optional disclaimer footnote (validity, assumptions)
+  insertion: |
+    Place under a heading like "Year-1 pricing" or "Service components". Header row in ink-50 with
+    mono uppercase column labels. Body rows alternate-friendly with white background; navy total
+    row at the bottom with the figure in green-500. Atomic — never splits across pages.
+  replaces-docx-image: |
+    No — replaces a native docx table directly. Preserves tabular semantics so screen readers and
+    PDF accessibility work correctly.
+  fallback: |
+    For 1 to 2 line items, fall back to a single KPI tile + body paragraph. For 8+ line items,
+    consider grouping by category (header rows) or splitting into two stacked tables.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --api-white:#FFFFFF;
+  --navy-500:#273B6E;--navy-700:#18264B;--navy-900:#0B1428;
+  --green-500:#78BC43;
+  --ink-50:#F7F8FB;--ink-100:#EEF0F5;--ink-500:#7F7F7F;--ink-700:#3F4754;--ink-900:#11151E;
+  --border-soft:#EEF0F5;
+  --radius-lg:14px;
+  --font-display:'Mulish',ui-sans-serif,system-ui,sans-serif;
+  --font-docs:'Questrial',ui-sans-serif,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+.pricing-table{border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden;break-inside:avoid;background:var(--api-white)}
+.pt-head{display:grid;grid-template-columns:2fr 1fr 1fr;background:var(--ink-50);border-bottom:1px solid var(--border-soft);padding:14px 22px;font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-500)}
+.pt-head > div:nth-child(2),.pt-head > div:nth-child(3){text-align:right}
+.pt-row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:16px 22px;border-bottom:1px solid var(--ink-100);font-size:13.5px;align-items:center}
+.pt-row:last-of-type{border-bottom:0}
+.pt-row .pt-name{font-family:var(--font-docs);font-weight:600;color:var(--navy-700)}
+.pt-row .pt-name small{display:block;font-family:var(--font-docs);font-weight:400;font-size:11.5px;color:var(--ink-500);margin-top:2px}
+.pt-row .pt-basis{text-align:right;color:var(--ink-500);font-family:var(--font-mono);font-size:11.5px;letter-spacing:0.02em}
+.pt-row .pt-amount{text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--navy-700);font-size:14px;font-variant-numeric:tabular-nums}
+.pt-total{display:grid;grid-template-columns:2fr 1fr 1fr;padding:18px 22px;background:var(--navy-900);color:var(--api-white);align-items:center}
+.pt-total .pt-name{font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--api-white)}
+.pt-total .pt-amount{text-align:right;font-family:var(--font-mono);font-weight:800;font-size:16px;color:var(--green-500);font-variant-numeric:tabular-nums}
+.pt-disclaimer{margin-top:14px;font-family:var(--font-docs);font-size:11.5px;line-height:1.5;color:var(--ink-500)}
+</style>
+</head>
+<body style="margin:0;padding:48px;background:var(--ink-100);font-family:var(--font-docs);color:var(--ink-900);min-height:100vh;">
+<div style="max-width:794px;margin:0 auto;background:var(--api-white);padding:48px;border-radius:14px;">
+
+  <div class="pricing-table">
+    <div class="pt-head"><div>Service component</div><div>Basis</div><div>Annual</div></div>
+    <div class="pt-row"><div class="pt-name">Platform license (unlimited seats)</div><div class="pt-basis">Flat</div><div class="pt-amount">$180,000</div></div>
+    <div class="pt-row"><div class="pt-name">Managed sourcing service</div><div class="pt-basis">% of spend</div><div class="pt-amount">$240,000</div></div>
+    <div class="pt-row"><div class="pt-name">IROPS response &amp; 24/7 desk</div><div class="pt-basis">Flat</div><div class="pt-amount">$96,000</div></div>
+    <div class="pt-row"><div class="pt-name">Onboarding &amp; integration (one-time)</div><div class="pt-basis">One-time</div><div class="pt-amount">$45,000</div></div>
+    <div class="pt-total"><div class="pt-name">Total — Year 1</div><div></div><div class="pt-amount">$561,000</div></div>
+  </div>
+  <p class="pt-disclaimer">Figures are illustrative. Managed-sourcing fees are offset by negotiated rate savings, projected to exceed total program cost within the first contract year. Pricing valid for 60 days from issue date.</p>
+
+</div>
+</body>
+</html>

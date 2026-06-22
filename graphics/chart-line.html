@@ -1,0 +1,118 @@
+<!-- @dsCard group="Graphics" name="Chart — Line" subtitle="Time-series line chart · 2-3 series with optional area fill" viewport="720x340" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line chart — API proposal graphic</title>
+<!--
+metadata:
+  name: chart-line
+  category: chart
+  source-trigger: |
+    Use when the source has a continuous time-series — 2 to 3 series tracked over 6 to 12 periods
+    (weeks, months, quarters). Best for trends, growth, or before/after comparisons across time.
+    Distinct from chart-bar (categorical) and lookback-bar-chart (predictive paired bars).
+  proposal-sections:
+    - growth-trend
+    - cost-trend
+    - performance-over-time
+    - before-after-comparison
+  source-evidence-required:
+    - 2 to 3 series, each with the same set of x-axis points
+    - 6 to 12 periods (weeks, months, quarters)
+    - series labels (1 to 3 words each)
+    - chart title and y-axis unit
+  insertion: |
+    Place under a paragraph that introduces the trend. The primary series uses green-500 with a
+    soft area fill; secondary navy-500, tertiary ink-400 dashed. Legend underneath, mono small.
+  replaces-docx-image: |
+    Yes — direct replacement for a basic line chart the docx renders as a flattened image.
+  fallback: |
+    For categorical data (no time axis), use chart-bar. For predictive trends with a recommendation
+    threshold, use lookback-bar-chart. For a single point-in-time metric, use navy-stat-hero.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --api-white:#FFFFFF;
+  --navy-500:#273B6E;--navy-700:#18264B;
+  --green-500:#78BC43;--green-700:#4A8524;
+  --ink-100:#EEF0F5;--ink-400:#8C95A6;--ink-500:#7F7F7F;--ink-700:#3F4754;--ink-900:#11151E;
+  --border-soft:#EEF0F5;
+  --space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;
+  --radius-lg:14px;--radius-pill:9999px;
+  --font-display:'Mulish',ui-sans-serif,system-ui,sans-serif;
+  --font-docs:'Questrial',ui-sans-serif,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+.chart-line{background:var(--api-white);border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:var(--space-5)}
+.chart-line .ch-title{font-family:var(--font-display);font-size:14px;font-weight:800;color:var(--navy-700);letter-spacing:-0.01em;margin:0 0 4px}
+.chart-line .ch-sub{font-family:var(--font-mono);font-size:10px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-500);margin-bottom:var(--space-4)}
+.line-x-label{font-family:var(--font-mono);font-size:9px;fill:var(--ink-500);text-anchor:middle;letter-spacing:0.04em;text-transform:uppercase}
+.line-y-tick{font-family:var(--font-mono);font-size:8.5px;fill:var(--ink-500);text-anchor:end}
+.line-grid{stroke:var(--ink-100);stroke-width:1}
+.line-legend{display:flex;gap:var(--space-4);margin-top:var(--space-3);padding-top:var(--space-3);border-top:1px solid var(--border-soft);font-family:var(--font-mono);font-size:10px;color:var(--ink-500);letter-spacing:0.04em;text-transform:uppercase}
+.line-legend .swatch{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+</style>
+</head>
+<body style="margin:0;padding:48px;background:var(--ink-100);font-family:var(--font-docs);color:var(--ink-900);min-height:100vh;">
+<div style="max-width:794px;margin:0 auto;background:var(--api-white);padding:32px;border-radius:14px;">
+
+  <div class="chart-line">
+    <div class="ch-title">Cost per room-night · 12 months</div>
+    <div class="ch-sub">USD · monthly · since onboarding</div>
+    <svg viewBox="0 0 680 220" width="100%" aria-label="Line chart">
+      <defs>
+        <linearGradient id="lineFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#78BC43" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#78BC43" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <!-- grid + ticks -->
+      <line class="line-grid" x1="40" y1="20"  x2="680" y2="20"/>
+      <line class="line-grid" x1="40" y1="65"  x2="680" y2="65"/>
+      <line class="line-grid" x1="40" y1="110" x2="680" y2="110"/>
+      <line class="line-grid" x1="40" y1="155" x2="680" y2="155"/>
+      <line class="line-grid" x1="40" y1="180" x2="680" y2="180" stroke-width="1.5" stroke="#3F4754"/>
+      <text class="line-y-tick" x="36" y="24">$200</text>
+      <text class="line-y-tick" x="36" y="69">$170</text>
+      <text class="line-y-tick" x="36" y="114">$140</text>
+      <text class="line-y-tick" x="36" y="159">$110</text>
+      <text class="line-y-tick" x="36" y="183">$80</text>
+
+      <!-- baseline series (navy, dashed) -->
+      <path d="M70,40 L120,45 L170,42 L220,48 L270,46 L320,50 L370,52 L420,48 L470,52 L520,50 L570,55 L620,52"
+            fill="none" stroke="#273B6E" stroke-width="2" stroke-dasharray="4 3"/>
+
+      <!-- primary series (green) with area fill -->
+      <path d="M70,40 L120,55 L170,75 L220,90 L270,105 L320,115 L370,125 L420,135 L470,140 L520,150 L570,155 L620,158 L620,180 L70,180 Z"
+            fill="url(#lineFill)"/>
+      <path d="M70,40 L120,55 L170,75 L220,90 L270,105 L320,115 L370,125 L420,135 L470,140 L520,150 L570,155 L620,158"
+            fill="none" stroke="#78BC43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- dots on primary -->
+      <g fill="#78BC43">
+        <circle cx="70" cy="40" r="3"/><circle cx="120" cy="55" r="3"/><circle cx="170" cy="75" r="3"/>
+        <circle cx="220" cy="90" r="3"/><circle cx="270" cy="105" r="3"/><circle cx="320" cy="115" r="3"/>
+        <circle cx="370" cy="125" r="3"/><circle cx="420" cy="135" r="3"/><circle cx="470" cy="140" r="3"/>
+        <circle cx="520" cy="150" r="3"/><circle cx="570" cy="155" r="3"/><circle cx="620" cy="158" r="3"/>
+      </g>
+
+      <!-- x-axis labels -->
+      <text class="line-x-label" x="70"  y="200">Jul</text>
+      <text class="line-x-label" x="170" y="200">Sep</text>
+      <text class="line-x-label" x="270" y="200">Nov</text>
+      <text class="line-x-label" x="370" y="200">Jan</text>
+      <text class="line-x-label" x="470" y="200">Mar</text>
+      <text class="line-x-label" x="570" y="200">May</text>
+    </svg>
+    <div class="line-legend">
+      <span><span class="swatch" style="background:#78BC43"></span>Actual cost / night</span>
+      <span><span class="swatch" style="background:#273B6E"></span>Pre-API baseline</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

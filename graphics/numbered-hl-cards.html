@@ -1,0 +1,198 @@
+<!-- @dsCard group="Graphics" name="Numbered HL Cards" subtitle="Stacked cards · navy badge + heading + bullets" viewport="720x700" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbered highlight cards — API proposal graphic</title>
+<!--
+metadata:
+  name: numbered-hl-cards
+  category: cards
+  source-trigger: |
+    Use when the source presents a numbered set of differentiators, value propositions, or "why
+    choose us" categories — typically 3 to 6 themes, each with a heading and a bulleted list of
+    sub-points underneath. The numeric badge anchors the order.
+  proposal-sections:
+    - executive-summary
+    - differentiators
+    - why-api
+    - capabilities-overview
+    - feature-checklist
+  source-evidence-required:
+    - 3 to 6 themes
+    - each theme has a category heading (3 to 6 words)
+    - each theme has a bulleted list of 3 to 10 sub-points
+  insertion: |
+    Stack the cards vertically — one per row. Place after a framing paragraph like "Key features
+    that differentiate us". Each card is atomic (page-break-inside: avoid), so the paginator can
+    keep them whole.
+  replaces-docx-image: |
+    Sometimes — replaces a numbered icon grid or a "5 reasons why" infographic. More often the
+    docx renders this as Heading 3 + bulleted list, and this template lifts it into structured
+    cards.
+  fallback: |
+    If fewer than 3 themes, use a simpler 1- or 2-card layout. If themes lack bulleted sub-points,
+    drop the ul and rely on a single paragraph instead.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --api-white: #FFFFFF;
+  --navy-500: #273B6E;
+  --navy-700: #18264B;
+  --green-600: #61A331;
+  --ink-100: #EEF0F5;
+  --ink-700: #3F4754;
+  --ink-900: #11151E;
+  --border-soft: #EEF0F5;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+
+  --fs-sm: 13px;
+  --fs-md: 16px;
+
+  --lh-relaxed: 1.7;
+
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-docs: 'Questrial', ui-sans-serif, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.highlight-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+.hl-card {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--api-white);
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: var(--space-4);
+}
+.hl-card .hl-num {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--navy-500);
+  color: var(--api-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+}
+.hl-card .hl-head {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  color: var(--navy-700);
+  margin-bottom: var(--space-2);
+}
+.hl-card ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+}
+.hl-card ul ul {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-4);
+}
+.hl-card li {
+  font-family: var(--font-docs);
+  font-size: var(--fs-sm);
+  color: var(--ink-700);
+  margin-bottom: 4px;
+  line-height: var(--lh-relaxed);
+}
+.hl-card li::marker { color: var(--green-600); }
+</style>
+</head>
+<body style="margin:0; padding:48px; background:var(--ink-100); font-family:var(--font-docs); color:var(--ink-900); min-height:100vh;">
+<div style="max-width:794px; margin:0 auto; background:var(--api-white); padding:48px; border-radius:14px;">
+
+  <div class="highlight-grid">
+
+    <div class="hl-card">
+      <div class="hl-num">1</div>
+      <div>
+        <div class="hl-head">Theme one — short heading</div>
+        <ul>
+          <li>First sub-point illustrating the theme with a concrete capability.</li>
+          <li>Second sub-point with a different angle on the same theme.</li>
+          <li>Third sub-point — can include nested detail:
+            <ul>
+              <li>Nested detail line one.</li>
+              <li>Nested detail line two.</li>
+            </ul>
+          </li>
+          <li>Fourth sub-point closing out the theme.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hl-card">
+      <div class="hl-num">2</div>
+      <div>
+        <div class="hl-head">Theme two — short heading</div>
+        <ul>
+          <li>First sub-point illustrating the theme.</li>
+          <li>Second sub-point illustrating the theme.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hl-card">
+      <div class="hl-num">3</div>
+      <div>
+        <div class="hl-head">Theme three — short heading</div>
+        <ul>
+          <li>First sub-point illustrating the theme.</li>
+          <li>Second sub-point illustrating the theme.</li>
+          <li>Third sub-point illustrating the theme.</li>
+          <li>Fourth sub-point illustrating the theme.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hl-card">
+      <div class="hl-num">4</div>
+      <div>
+        <div class="hl-head">Theme four — short heading</div>
+        <ul>
+          <li>First sub-point illustrating the theme.</li>
+          <li>Second sub-point illustrating the theme.</li>
+          <li>Third sub-point illustrating the theme.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hl-card">
+      <div class="hl-num">5</div>
+      <div>
+        <div class="hl-head">Theme five — short heading</div>
+        <ul>
+          <li>First sub-point illustrating the theme.</li>
+          <li>Second sub-point illustrating the theme.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>
