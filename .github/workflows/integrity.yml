@@ -1,0 +1,59 @@
+name: design-system-integrity
+
+# Runs the checks that need NO browser: logo integrity across the whole tree,
+# token-filename consistency, and asset counts vs. the documented claims.
+# NOTE: scripts/export-template.js is intentionally NOT run here — it needs
+# headless Chromium (Playwright) and currently hardcodes a macOS Homebrew path,
+# so portable-export QA is a local/macOS step, not CI.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Logo integrity (whole tree)
+        run: node scripts/check-logo.js .
+
+      - name: Token filename consistency
+        run: |
+          test -f colors_and_type.css || { echo "MISSING: colors_and_type.css"; exit 1; }
+          # Only code that LOADS the token file matters; prose in .md/.yml may
+          # name the wrong form as a counter-example, so scan html/css/js only.
+          if grep -rIl --include='*.html' --include='*.htm' --include='*.css' \
+               --include='*.js' --exclude-dir=node_modules --exclude-dir=.git \
+               "colors-and-type.css" . ; then
+            echo "DRIFT: a loader references hyphenated 'colors-and-type.css'; token file is 'colors_and_type.css'"
+            exit 1
+          fi
+          echo "OK: token file present and every loader uses colors_and_type.css"
+
+      - name: Asset & component counts vs. claims
+        run: |
+          fail=0
+          check () { # name  actual  expected
+            if [ "$2" -ne "$3" ]; then
+              echo "COUNT MISMATCH: $1 = $2 (expected $3)"; fail=1
+            else
+              echo "OK: $1 = $2"
+            fi
+          }
+          graphics=$(ls -1 graphics/*.html | grep -v index.html | wc -l | tr -d ' ')
+          templates=$(ls -1d templates/*/ | wc -l | tr -d ' ')
+          products=$(ls -1 assets/products/*.svg | wc -l | tr -d ' ')
+          fonts=$(ls -1 assets/fonts/*.woff2 | wc -l | tr -d ' ')
+          check "graphics components" "$graphics" 39
+          check "templates" "$templates" 9
+          check "product SVGs (7 products x 3 variants)" "$products" 21
+          check "embedded fonts" "$fonts" 9
+          exit $fail

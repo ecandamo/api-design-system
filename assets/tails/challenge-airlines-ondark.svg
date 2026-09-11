@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80.48 81.15">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: -.01em;
+      }
+
+      .cls-2 {
+        font-family: Arial-ItalicMT, Arial;
+        font-size: 6.93px;
+      }
+
+      .cls-3 {
+        letter-spacing: .03em;
+      }
+
+      .cls-4 {
+        fill: #006ba5;
+      }
+
+      .cls-4, .cls-5 {
+        stroke-width: 0px;
+      }
+
+      .cls-6 {
+        fill: #ffffff;
+        font-style: italic;
+      }
+
+      .cls-7 {
+        stroke: #a7a9ac;
+        stroke-miterlimit: 10;
+        stroke-width: .25px;
+      }
+
+      .cls-7, .cls-5 {
+        fill: #fff;
+      }
+
+      .cls-8 {
+        font-family: Arial-BoldItalicMT, Arial;
+        font-size: 7.56px;
+        font-weight: 700;
+        letter-spacing: .02em;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path class="cls-7" d="M.2.13c9.44,20.67,18.87,41.33,28.31,62h51.69C48.64,28.3,25.43,3.56,24.19,2.51c-.89-.75-1.8-1.18-1.8-1.18-.16-.08-.85-.42-1.96-.67-.86-.19-1.64-.25-2.24-.27C12.19.31,6.19.22.2.13Z"/>
+        <g>
+          <path class="cls-4" d="M47.76,40.14v-2.66h-12.79v12.87c-7.25,0-13.13-5.92-13.13-13.21s5.88-13.21,13.13-13.21,13.13,5.92,13.13,13.21c0,1.03-.12,2.04-.34,3.01Z"/>
+          <rect class="cls-4" x="34.98" y="37.48" width="13.13" height="12.87"/>
+          <path class="cls-5" d="M27.18,29.43c6.98,2.68,13.95,5.37,20.93,8.05-4.38,0-8.75,0-13.13,0v12.87l-7.8-20.92Z"/>
+        </g>
+      </g>
+      <text class="cls-6" transform="translate(33.98 71.97)"><tspan class="cls-8"><tspan x="0" y="0">Challenge</tspan></tspan><tspan class="cls-2"><tspan class="cls-3" x="3.61" y="6.93" xml:space="preserve">  </tspan><tspan class="cls-1" x="7.84" y="6.93"> </tspan><tspan class="cls-3" x="9.69" y="6.93">Airlines</tspan></tspan></text>
+    </g>
+  </g>
+</svg>

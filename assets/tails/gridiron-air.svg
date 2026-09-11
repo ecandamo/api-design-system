@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80.48 77.24">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: -.01em;
+      }
+
+      .cls-2 {
+        fill: #ee2d2a;
+      }
+
+      .cls-2, .cls-3 {
+        stroke-width: 0px;
+      }
+
+      .cls-4 {
+        font-family: Arial-BoldItalicMT, Arial;
+        font-size: 5.12px;
+        font-style: italic;
+        font-weight: 700;
+      }
+
+      .cls-4, .cls-3 {
+        fill: #231f20;
+      }
+
+      .cls-5 {
+        letter-spacing: .03em;
+      }
+
+      .cls-6 {
+        fill: #fff;
+        stroke: #a7a9ac;
+        stroke-miterlimit: 10;
+        stroke-width: .25px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path class="cls-6" d="M.2.13c9.44,20.67,18.87,41.33,28.31,62h51.69C48.64,28.3,25.43,3.56,24.19,2.51c-.89-.75-1.8-1.18-1.8-1.18-.16-.08-.85-.42-1.96-.67-.86-.19-1.64-.25-2.24-.27C12.19.31,6.19.22.2.13Z"/>
+        <polygon class="cls-2" points="17.35 34.56 44.14 26.68 32.56 45.06 33.19 35.87 17.35 34.56"/>
+      </g>
+      <g>
+        <text class="cls-4" transform="translate(34.67 75.31)"><tspan class="cls-5" x="0" y="0">GRIDIRON</tspan><tspan class="cls-1" x="26.69" y="0"> </tspan><tspan class="cls-5" x="28.06" y="0">AIR</tspan></text>
+        <polygon class="cls-3" points="58.95 70.86 63.9 69.4 61.76 72.8 61.87 71.1 58.95 70.86"/>
+      </g>
+    </g>
+  </g>
+</svg>

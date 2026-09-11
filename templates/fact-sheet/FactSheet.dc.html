@@ -7,35 +7,33 @@
 </head>
 <body>
 <x-dc>
-<!-- @template name="Company Fact Sheet" description="Print-ready A4 corporate overview — at-a-glance facts, what we do, by-the-numbers, segments served, contact" -->
+<!-- @template name="Company Fact Sheet" description="Print-ready US Letter corporate overview — at-a-glance facts, what we do, by-the-numbers, segments served, contact" -->
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
   body { margin:0; background:#E7EAF0; font-family:'Mulish',sans-serif; }
   * { box-sizing:border-box; }
   @media print {
     body { background:#fff; }
     .fs-wrap { padding:0 !important; }
-    .sheet { box-shadow:none !important; }
-    @page { size:A4; margin:0; }
+    .sheet { box-shadow:none !important; break-inside:avoid; }
+    @page { size:letter; margin:0; }
   }
 </style>
 <script src="./ds-base.js"></script>
 </helmet>
 
 <div class="fs-wrap" style="display:flex;justify-content:center;padding:40px 20px;min-height:100vh;">
-  <div class="sheet" style="width:794px;min-height:1123px;background:#fff;box-shadow:0 12px 40px rgba(11,20,40,.18);display:flex;flex-direction:column;color:#18264B;">
+  <div class="sheet" style="width:816px;min-height:1056px;background:#fff;box-shadow:0 12px 40px rgba(11,20,40,.18);display:flex;flex-direction:column;color:#18264B;">
 
     <!-- HEADER -->
-    <div style="position:relative;overflow:hidden;background:#0B1428;color:#fff;padding:44px 56px;">
+    <div style="position:relative;overflow:hidden;background:#0B1428;color:#fff;padding:26px 56px;">
       <div style="position:absolute;top:-80px;right:-44px;font-size:320px;line-height:1;font-weight:300;color:#78BC43;opacity:.12;user-select:none;">+</div>
       <div style="display:flex;align-items:center;justify-content:space-between;position:relative;">
         <img src="../../assets/api-logo-white.svg" alt="API" style="height:34px;" />
         <span style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#78BC43;">Company Fact Sheet</span>
       </div>
-      <h1 style="margin:30px 0 0;font-size:34px;line-height:1.12;letter-spacing:-.02em;font-weight:800;max-width:540px;position:relative;">The operating system for crew accommodation</h1>
-      <p style="margin:12px 0 0;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.7);max-width:520px;position:relative;">API Global Solutions powers hotel sourcing, crew lodging, ground transport, and IROPS response for the world's leading travel operators.</p>
+      <h1 style="margin:18px 0 0;font-size:34px;line-height:1.12;letter-spacing:-.02em;font-weight:800;max-width:540px;position:relative;">The operating system for crew accommodation</h1>
+      <p style="margin:8px 0 0;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.7);max-width:520px;position:relative;">Accommodations Plus International powers hotel sourcing, crew lodging, ground transport, and IROPS response for the world's leading travel operators.</p>
     </div>
 
     <!-- AT A GLANCE -->
@@ -47,11 +45,11 @@
     </div>
 
     <!-- BODY -->
-    <div style="padding:40px 56px;flex:1;display:flex;flex-direction:column;gap:36px;">
+    <div style="padding:24px 56px;flex:1;display:flex;flex-direction:column;gap:20px;">
 
       <!-- WHAT WE DO -->
       <div>
-        <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;margin-bottom:14px;">What we do</div>
+        <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;margin-bottom:10px;">What we do</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
           <div style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#78BC43;font-size:20px;font-weight:300;line-height:1.2;flex-shrink:0;">+</span><div><b style="font-size:14px;color:#18264B;">Hotel sourcing</b><div style="font-size:12.5px;line-height:1.5;color:#5B6472;">12,000+ vetted properties with negotiated rates and contract management.</div></div></div>
           <div style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#78BC43;font-size:20px;font-weight:300;line-height:1.2;flex-shrink:0;">+</span><div><b style="font-size:14px;color:#18264B;">Crew lodging</b><div style="font-size:12.5px;line-height:1.5;color:#5B6472;">Automated rooming lists from schedule to confirmation to billing.</div></div></div>
@@ -62,18 +60,18 @@
 
       <!-- BY THE NUMBERS -->
       <div>
-        <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;margin-bottom:16px;">By the numbers</div>
+        <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;margin-bottom:10px;">By the numbers</div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#0B1428;border-radius:14px;overflow:hidden;">
-          <div style="padding:24px 22px;border-right:1px solid rgba(255,255,255,.08);"><div style="font-size:32px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1;font-variant-numeric:tabular-nums;">8M+</div><div style="margin-top:8px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);">room-nights booked / year</div></div>
-          <div style="padding:24px 22px;border-right:1px solid rgba(255,255,255,.08);"><div style="font-size:32px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1;font-variant-numeric:tabular-nums;">190+</div><div style="margin-top:8px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);">countries served</div></div>
-          <div style="padding:24px 22px;border-right:1px solid rgba(255,255,255,.08);"><div style="font-size:32px;font-weight:800;letter-spacing:-.03em;color:#78BC43;line-height:1;font-variant-numeric:tabular-nums;">12k+</div><div style="margin-top:8px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);">properties in network</div></div>
-          <div style="padding:24px 22px;"><div style="font-size:32px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1;font-variant-numeric:tabular-nums;">300+</div><div style="margin-top:8px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);">operator customers</div></div>
+          <div style="padding:16px 22px;border-right:1px solid rgba(255,255,255,.08);"><div style="font-size:32px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1;font-variant-numeric:tabular-nums;">8M+</div><div style="margin-top:8px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);">room-nights booked / year</div></div>
+          <div style="padding:16px 22px;border-right:1px solid rgba(255,255,255,.08);"><div style="font-size:32px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1;font-variant-numeric:tabular-nums;">190+</div><div style="margin-top:8px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);">countries served</div></div>
+          <div style="padding:16px 22px;border-right:1px solid rgba(255,255,255,.08);"><div style="font-size:32px;font-weight:800;letter-spacing:-.03em;color:#78BC43;line-height:1;font-variant-numeric:tabular-nums;">12k+</div><div style="margin-top:8px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);">properties in network</div></div>
+          <div style="padding:16px 22px;"><div style="font-size:32px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1;font-variant-numeric:tabular-nums;">300+</div><div style="margin-top:8px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);">operator customers</div></div>
         </div>
       </div>
 
       <!-- WHO WE SERVE -->
       <div>
-        <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;margin-bottom:14px;">Who we serve</div>
+        <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;margin-bottom:10px;">Who we serve</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <span style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:9999px;background:#EEF1F8;color:#273B6E;font-size:13.5px;font-weight:700;">Passenger airlines</span>
           <span style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:9999px;background:#EEF1F8;color:#273B6E;font-size:13.5px;font-weight:700;">Cargo carriers</span>
@@ -83,8 +81,11 @@
         </div>
       </div>
 
-      <!-- LEADERSHIP \u2014 swap each `[]` placeholder for real initials or replace the\n           initials div with <img class=\"tc-avatar\"> for a photo. Canonical sibling:\n           graphics/team-card-row.html (used in sales-room sidebar and case-study byline). -->\n      <div>
-        <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;margin-bottom:14px;">Leadership</div>
+      <!-- LEADERSHIP — swap each `[]` placeholder for real initials or replace the
+           initials div with <img class="tc-avatar"> for a photo. Canonical sibling:
+           graphics/team-card-row.html (used in sales-room sidebar and case-study byline). -->
+      <div>
+        <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A8524;margin-bottom:10px;">Leadership</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
           <div style="display:flex;align-items:center;gap:12px;"><div style="width:40px;height:40px;border-radius:9999px;background:#273B6E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;">[]</div><div><div style="font-size:13.5px;font-weight:700;color:#18264B;">[Name]</div><div style="font-size:11.5px;color:#8C95A6;">Chief Executive Officer</div></div></div>
           <div style="display:flex;align-items:center;gap:12px;"><div style="width:40px;height:40px;border-radius:9999px;background:#4A8524;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;">[]</div><div><div style="font-size:13.5px;font-weight:700;color:#18264B;">[Name]</div><div style="font-size:11.5px;color:#8C95A6;">Chief Operating Officer</div></div></div>
@@ -95,15 +96,15 @@
     </div>
 
     <!-- ALSO AVAILABLE in graphics/ to compose this fact sheet differently:
-         \u00b7 customer-logo-wall.html  \u2192 add a \"Trusted by\" carrier-logo row below the WHO WE SERVE pills
-         \u00b7 ops-center-card-row.html \u2192 swap the 4-cell at-a-glance for a 5-up locations card row
-         \u00b7 kpi-card-row.html (navy) \u2192 alternative By-the-numbers treatment with green-accent rail
-         \u00b7 testimonial-quote.html   \u2192 add a customer voice section between Leadership and Footer
-         \u00b7 closed-loop-cycle.html   \u2192 if the doc grows to 2 pages, the platform-overview diagram fits well -->
+         · customer-logo-wall.html  → add a "Trusted by" carrier-logo row below the WHO WE SERVE pills
+         · ops-center-card-row.html → swap the 4-cell at-a-glance for a 5-up locations card row
+         · kpi-card-row.html (navy) → alternative By-the-numbers treatment with green-accent rail
+         · testimonial-quote.html   → add a customer voice section between Leadership and Footer
+         · closed-loop-cycle.html   → if the doc grows to 2 pages, the platform-overview diagram fits well -->
 
     <!-- FOOTER -->
     <div style="background:#273B6E;color:#fff;padding:22px 56px;display:flex;align-items:center;justify-content:space-between;">
-      <span style="font-size:13px;font-weight:700;">API Global Solutions</span>
+      <span style="font-size:13px;font-weight:700;">Accommodations Plus International</span>
       <div style="display:flex;gap:24px;font-size:12.5px;color:rgba(255,255,255,.85);">
         <span><span style="color:#78BC43;font-weight:700;">Press&nbsp;&nbsp;</span>press@apiglobalsolutions.com</span>
         <span><span style="color:#78BC43;font-weight:700;">Web&nbsp;&nbsp;</span>apiglobalsolutions.com</span>

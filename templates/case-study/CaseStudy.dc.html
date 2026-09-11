@@ -7,11 +7,9 @@
 </head>
 <body>
 <x-dc>
-<!-- @template name="Case Study" description="Two-page A4 customer story — challenge, solution, results, pull quote, outcome metrics & CTA" -->
+<!-- @template name="Case Study" description="Two-page US Letter customer story — challenge, solution, results, pull quote, outcome metrics & CTA" -->
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
   body { margin:0; background:#E7EAF0; font-family:'Mulish',sans-serif; }
   * { box-sizing:border-box; }
   @media print {
@@ -19,7 +17,7 @@
     .cs-wrap { padding:0 !important; gap:0 !important; }
     .page { box-shadow:none !important; break-after:page; break-inside:avoid; }
     .page:last-of-type { break-after:auto; }
-    @page { size:A4; margin:0; }
+    @page { size:letter; margin:0; }
   }
 </style>
 <script src="./ds-base.js"></script>
@@ -28,7 +26,7 @@
 <div class="cs-wrap" style="display:flex;flex-direction:column;align-items:center;gap:28px;padding:40px 20px;min-height:100vh;color:#18264B;">
 
   <!-- ───────── PAGE 1 ───────── -->
-  <section class="page" data-screen-label="Page 1" style="width:794px;height:1123px;flex:none;position:relative;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(11,20,40,.18);display:flex;flex-direction:column;">
+  <section class="page" data-screen-label="Page 1" style="width:816px;min-height:1056px;flex:none;position:relative;background:#fff;box-shadow:0 12px 40px rgba(11,20,40,.18);display:flex;flex-direction:column;">
 
     <!-- HEADER BAND -->
     <div style="position:relative;overflow:hidden;background:#0B1428;color:#fff;padding:48px 56px 44px;">
@@ -76,7 +74,7 @@
   </section>
 
   <!-- ───────── PAGE 2 ───────── -->
-  <section class="page" data-screen-label="Page 2" style="width:794px;height:1123px;flex:none;position:relative;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(11,20,40,.18);display:flex;flex-direction:column;">
+  <section class="page" data-screen-label="Page 2" style="width:816px;min-height:1056px;flex:none;position:relative;background:#fff;box-shadow:0 12px 40px rgba(11,20,40,.18);display:flex;flex-direction:column;">
 
     <div style="padding:44px 56px 0;display:flex;align-items:center;justify-content:space-between;">
       <span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8C95A6;">Case study · [Carrier]</span>

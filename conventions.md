@@ -1,6 +1,6 @@
 # API Design System — Conventions
 
-Supplementary guidance for surfaces and edge-cases the core README doesn't cover. Read this alongside `README.md` and `SKILL.md`.
+Supplementary guidance for surfaces and edge-cases the core README doesn't cover. Read this alongside `GUIDELINES.md` and `SKILL.md`.
 
 ---
 
@@ -20,7 +20,7 @@ API's visual language is **geometry-first, photography-second.** The "+" motif, 
 
 - Generic stock photos (airport runways, smiling business people, abstract tech imagery) — these are AI-slop tropes; substitute geometry instead
 - Hero backgrounds on the marketing landing page — keep the navy + "+" motif
-- Inside the Ops Hub or any data-dense UI — photos compete with information
+- Inside the ACES or any data-dense UI — photos compete with information
 - Anywhere the brand can do the work with type and color
 
 ### Image specs
@@ -38,14 +38,14 @@ When co-branding with a client (sales room, joint case study), use the same "API
 
 ## 2. Print document conventions
 
-All print-oriented templates (`fact-sheet`, `case-study`, `sales-sheet`, `pricing`, `proposal`) share the same A4 chrome. Mirror this pattern in any new print template.
+All print-oriented templates (`fact-sheet`, `case-study`, `sales-sheet`, `pricing`, `proposal`) share the same US Letter chrome. Mirror this pattern in any new print template.
 
 ### Page size & chrome
 
 ```css
-@page { size: A4; margin: 0; }
+@page { size: letter; margin: 0; }
 .page {
-  width: 794px;           /* A4 portrait at 96dpi */
+  width: 816px;           /* US Letter portrait at 96dpi */
   min-height: 1123px;
   position: relative;
   overflow: hidden;
@@ -145,6 +145,15 @@ Then extend the font stacks:
 --font-sans: 'Mulish', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', ui-sans-serif, system-ui, sans-serif;
 ```
 
+> **Sanctioned exception to the self-hosted-fonts rule.** The design system's standing rule is
+> self-hosted woff2 only, no Google-Fonts CDN (offline-safe). CJK is the **single, deliberate
+> exception**: the Noto Sans CJK families are tens of MB each — too large to embed, and CJK output
+> is rare — so they load from the CDN on demand. The tradeoff is explicit: **a CJK deliverable is
+> NOT offline-portable** (it needs network for the font). This applies ONLY to CJK; never reintroduce
+> a Google-Fonts `@import`/`<link>` for the Latin brand fonts (Mulish, Questrial, JetBrains Mono) —
+> those are always self-hosted. `export-template.js` already leaves Google-Fonts links in place and
+> does not flag them, so a CJK export keeps this link intact by design.
+
 ### RTL preparation (Arabic, Hebrew)
 
 When an RTL output is needed:
@@ -167,10 +176,10 @@ What's product-specific:
 |---|---|---|---|
 | **ACES** | `aces-{color,white,navy}.svg` | Wordmark with green underline + | Core operations platform |
 | **ACES Rail** | `acesrail-{color,white,navy}.svg` | ACES wordmark + "Rail" — same underline | Rail-operator edition |
-| **Hotel Express** | `hotelexpress-{color,white,navy}.svg` | — | Hotel sourcing / booking |
-| **JetRFP** | `jetrfp-{color,white,navy}.svg` | — | RFP & rate negotiation |
-| **DPAX** | `dpax-{color,white,navy}.svg` | — | Disrupted-passenger / IROPS |
-| **MyCrewCare** | `mycrewcare-{color,white,navy}.svg` | — | Crew-facing care app |
+| **Hotel Express** | `hotelexpress-{color,white,navy}.svg` | — | Corporate and leisure travel |
+| **JetRFP** | `jetrfp-{color,white,navy}.svg` | — | Hotel sourcing & rate negotiation |
+| **DPAX** | `dpax-{color,white,navy}.svg` | — | Disrupted-passenger |
+| **MyCrewCare** | `mycrewcare-{color,white,navy}.svg` | — | Crew-facing mobile app |
 | **eInvoicing** | `einvoicing-{color,white,navy}.svg` | — | Billing & reconciliation |
 
 ### Rules

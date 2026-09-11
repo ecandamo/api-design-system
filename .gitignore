@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# macOS cruft
+.DS_Store
+._*
+__MACOSX/
+.Spotlight-V100
+.Trashes
+
+# Build / export output (portable HTML + PDFs are generated, not source)
+/dist/
+/out/
+/exports/
+*.export.html
+*.pdf
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs & temp
+*.log
+.cache/
+tmp/

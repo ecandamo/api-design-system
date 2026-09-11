@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Pricing Sheet" description="Print-ready US Letter pricing SHEET — a light 1-2 page leaflet: masthead, savings hero, line-item pricing table, feature breakdown, terms, and a contact-CTA footer. For a quick cost leaflet only. A full deal document with pricing + terms/assumptions/guarantee is a Commercial Proposal (its own template), NOT this. Never carries the technical product/solution description. Composes canonical components from graphics/ — same classes, same markup. -->
+<helmet>
+<style>
+
+  /* ============================================================
+     SHARED BRAND TOKENS — union of graphic-library files used here.
+     Mirror tokens whenever a graphic in graphics/ is added/updated.
+     ============================================================ */
+  :root {
+    --api-white:#FFFFFF; --api-navy:#273B6E;
+    --navy-50:#EEF1F8; --navy-200:#B3BFDC; --navy-500:#273B6E; --navy-700:#18264B; --navy-800:#121D3A; --navy-900:#0B1428;
+    --green-50:#F2FAEA; --green-200:#BAE391; --green-500:#78BC43; --green-600:#61A331; --green-700:#4A8524;
+    --ink-50:#F7F8FB; --ink-100:#EEF0F5; --ink-200:#D4D9E1; --ink-300:#B6BECB; --ink-400:#8C95A6; --ink-500:#7F7F7F; --ink-700:#3F4754; --ink-800:#262D39; --ink-900:#11151E;
+    --border-soft:#EEF0F5;
+
+    --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px;
+    --space-8:32px; --space-10:40px; --space-12:48px; --space-14:56px; --space-16:64px;
+
+    --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --radius-pill:9999px;
+
+    --fs-xs:11px; --fs-sm:13px; --fs-base:14.5px; --fs-md:16px; --fs-lg:18px; --fs-xl:22px; --fs-2xl:28px;
+
+    --lh-tight:1.1; --lh-snug:1.25; --lh-relaxed:1.7;
+    --tracking-tight:-0.02em; --tracking-wide:0.04em; --tracking-widest:0.16em;
+
+    --font-sans:'Mulish',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+    --font-display:'Mulish',ui-sans-serif,system-ui,sans-serif;
+    --font-docs:'Questrial',ui-sans-serif,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#E7EAF0;font-family:var(--font-docs);color:var(--ink-900);-webkit-font-smoothing:antialiased}
+  @media print{
+    body{background:#fff}
+    .pr-wrap{padding:0 !important;gap:0 !important}
+    .page{box-shadow:none !important;break-after:page;break-inside:avoid}
+    .page:last-of-type{break-after:auto}
+    @page{size:letter;margin:0}
+  }
+
+  /* ============================================================
+     PAGE FRAME — template chrome (not from any single graphic).
+     ============================================================ */
+  .pr-wrap{display:flex;flex-direction:column;align-items:center;gap:28px;padding:40px 20px;min-height:100vh}
+  .page{width:816px;min-height:1056px;flex:none;position:relative;background:#fff;box-shadow:0 12px 40px rgba(11,20,40,.18);display:flex;flex-direction:column}
+
+  /* Masthead — pricing-doc specific (deliberately NOT cover-page; pricing docs don't get a separate cover) */
+  .masthead{position:relative;overflow:hidden;background:var(--navy-900);color:var(--api-white);padding:20px 56px}
+  .masthead .plus-mark{position:absolute;top:-80px;right:-44px;font-size:320px;line-height:1;font-weight:300;color:var(--green-500);opacity:.12;user-select:none;pointer-events:none}
+  .masthead-top{display:flex;align-items:center;justify-content:space-between;position:relative}
+  .masthead-top img{height:32px}
+  .masthead-top .doc-kind{font-family:var(--font-sans);font-size:12px;font-weight:700;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--green-500)}
+  .masthead h1{margin:28px 0 0;font-family:var(--font-display);font-size:34px;line-height:1.12;letter-spacing:-.02em;font-weight:800;max-width:520px;position:relative;color:var(--api-white)}
+  .masthead p{margin:12px 0 0;font-family:var(--font-docs);font-size:14px;line-height:1.55;color:rgba(255,255,255,.7);max-width:500px;position:relative}
+
+  /* Page body + footer */
+  .page-body{padding:24px 56px;flex:1;display:flex;flex-direction:column;gap:var(--space-4)}
+  .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6);padding-bottom:var(--space-3);border-bottom:1px solid var(--border-soft)}
+  .page-header .crumb{font-family:var(--font-sans);font-size:10.5px;font-weight:700;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--ink-400)}
+  .page-header img{height:22px}
+  .page-footer{padding:0 56px var(--space-8);display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--ink-400)}
+
+  /* Common content type */
+  .eyebrow{font-family:var(--font-sans);font-size:var(--fs-xs);font-weight:800;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--green-700)}
+  h2.section-title{font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:800;letter-spacing:-.015em;color:var(--navy-700);margin:6px 0 0}
+  p.lead{font-family:var(--font-docs);font-size:var(--fs-md);line-height:var(--lh-relaxed);color:var(--ink-800);margin:8px 0 0;max-width:620px}
+
+  /* ============================================================
+     graphics/pricing-table.html
+     ============================================================ */
+  .pricing-table{border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden;break-inside:avoid;background:var(--api-white)}
+  .pt-head{display:grid;grid-template-columns:2fr 1fr 1fr;background:var(--ink-50);border-bottom:1px solid var(--border-soft);padding:14px 22px;font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-500)}
+  .pt-head > div:nth-child(2),.pt-head > div:nth-child(3){text-align:right}
+  .pt-row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:16px 22px;border-bottom:1px solid var(--ink-100);font-size:13.5px;align-items:center}
+  .pt-row:last-of-type{border-bottom:0}
+  .pt-row .pt-name{font-family:var(--font-docs);font-weight:600;color:var(--navy-700)}
+  .pt-row .pt-name small{display:block;font-family:var(--font-docs);font-weight:400;font-size:11.5px;color:var(--ink-500);margin-top:2px}
+  .pt-row .pt-basis{text-align:right;color:var(--ink-500);font-family:var(--font-mono);font-size:11.5px;letter-spacing:0.02em}
+  .pt-row .pt-amount{text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--navy-700);font-size:14px;font-variant-numeric:tabular-nums}
+  .pt-total{display:grid;grid-template-columns:2fr 1fr 1fr;padding:18px 22px;background:var(--navy-900);color:var(--api-white);align-items:center}
+  .pt-total .pt-name{font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--api-white)}
+  .pt-total .pt-amount{text-align:right;font-family:var(--font-mono);font-weight:800;font-size:16px;color:var(--green-500);font-variant-numeric:tabular-nums}
+  .pt-disclaimer{margin-top:14px;font-family:var(--font-docs);font-size:11.5px;line-height:1.5;color:var(--ink-500)}
+
+  /* ============================================================
+     graphics/savings-hero.html
+     ============================================================ */
+  .savings-hero{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:0;background:var(--api-white);border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden;break-inside:avoid}
+  .sh-cell{padding:22px 24px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--border-soft)}
+  .sh-cell:last-child{border-right:0}
+  .sh-cell .sh-label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-500)}
+  .sh-cell .sh-value{font-family:var(--font-display);font-weight:800;letter-spacing:-0.025em;line-height:1;font-variant-numeric:tabular-nums}
+  .sh-cell .sh-meta{font-family:var(--font-docs);font-size:11.5px;color:var(--ink-500);margin-top:4px;line-height:1.4}
+  .sh-before .sh-value{font-size:28px;color:var(--ink-400);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--ink-300)}
+  .sh-after .sh-value{font-size:32px;color:var(--navy-700)}
+  .sh-saving{background:var(--green-50)}
+  .sh-saving .sh-label{color:var(--green-700)}
+  .sh-saving .sh-value{font-size:44px;color:var(--green-700)}
+  .sh-saving .sh-meta{color:var(--green-700)}
+
+  /* ============================================================
+     graphics/payment-schedule.html
+     (CSS mirrored for canonical fidelity; this template doesn't
+     use the markup by default — agents can drop it in.)
+     ============================================================ */
+  .payment-schedule{border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden;break-inside:avoid;background:var(--api-white)}
+  .ps-head{display:grid;grid-template-columns:2fr 1fr 1fr;background:var(--ink-50);border-bottom:1px solid var(--border-soft);padding:12px 22px;font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-500)}
+  .ps-head > div:nth-child(2){text-align:center}
+  .ps-head > div:nth-child(3){text-align:right}
+  .ps-row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--ink-100);align-items:center}
+  .ps-row:last-of-type{border-bottom:0}
+  .ps-milestone .ps-name{font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--navy-700);letter-spacing:-0.01em}
+  .ps-milestone .ps-sub{font-family:var(--font-docs);font-size:11.5px;color:var(--ink-500);margin-top:2px}
+  .ps-date{text-align:center;font-family:var(--font-mono);font-size:12.5px;color:var(--navy-700);font-weight:600}
+  .ps-amount{text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--navy-700);font-size:14px;font-variant-numeric:tabular-nums}
+  .ps-total{display:grid;grid-template-columns:2fr 1fr 1fr;padding:16px 22px;background:var(--navy-900);color:var(--api-white);align-items:center}
+  .ps-total .ps-name{font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--api-white)}
+  .ps-total .ps-amount{text-align:right;font-family:var(--font-mono);font-weight:800;font-size:16px;color:var(--green-500);font-variant-numeric:tabular-nums}
+
+  /* ============================================================
+     graphics/volume-tier-table.html  (CSS mirrored for canonical fidelity)
+     ============================================================ */
+  .volume-tier-table{border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden;break-inside:avoid;background:var(--api-white)}
+  .vt-head{display:grid;grid-template-columns:1.4fr 1fr 1fr;background:var(--ink-50);border-bottom:1px solid var(--border-soft);padding:12px 22px;font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-500)}
+  .vt-head > div:nth-child(2){text-align:center}
+  .vt-head > div:nth-child(3){text-align:right}
+  .vt-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--ink-100);align-items:center}
+  .vt-row:last-of-type{border-bottom:0}
+  .vt-band{font-family:var(--font-display);font-weight:600;font-size:14px;color:var(--navy-700);letter-spacing:-0.01em}
+  .vt-band small{display:block;font-family:var(--font-docs);font-size:11.5px;font-weight:400;color:var(--ink-500);margin-top:2px;letter-spacing:0}
+  .vt-rate{text-align:center;font-family:var(--font-mono);font-weight:700;color:var(--navy-700);font-size:14px;font-variant-numeric:tabular-nums}
+  .vt-cost{text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--navy-700);font-size:14px;font-variant-numeric:tabular-nums}
+  .vt-row.is-active{background:var(--green-50)}
+  .vt-row.is-active .vt-band,.vt-row.is-active .vt-rate,.vt-row.is-active .vt-cost{color:var(--green-700)}
+  .vt-pill{display:inline-block;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:0.06em;background:var(--green-500);color:var(--navy-900);padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:2px;text-transform:uppercase}
+
+  /* ============================================================
+     Feature-breakdown comparison (page-2 specific) — uses a 5-col
+     grid with checkmarks. Distinct from graphics/branded-table.html
+     because the cells are status marks not data; kept inline to this
+     template until / unless this pattern gets canonicalised.
+     ============================================================ */
+  .feature-grid{border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden}
+  .fg-head,.fg-row{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center}
+  .fg-head{background:var(--ink-50);border-bottom:1px solid var(--border-soft);padding:12px 22px;font-family:var(--font-display);font-size:9.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-500)}
+  .fg-head > div:nth-child(n+2){text-align:center}
+  .fg-row{padding:12px 22px;font-size:12.5px;border-bottom:1px solid var(--ink-100)}
+  .fg-row:last-of-type{border-bottom:0}
+  .fg-row .fg-cap{font-family:var(--font-docs);font-weight:600;color:var(--navy-700)}
+  .fg-row .fg-mark{text-align:center;font-family:var(--font-display);font-weight:800;font-size:14px}
+  .fg-row .fg-mark.yes{color:var(--green-500)}
+  .fg-row .fg-mark.no{color:var(--ink-300)}
+
+  /* Terms list */
+  .terms-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .terms-list .item{display:flex;gap:12px;font-family:var(--font-docs);font-size:12.5px;line-height:1.5;color:var(--ink-700)}
+  .terms-list .item .num{font-family:var(--font-mono);color:var(--ink-400);flex-shrink:0}
+
+  /* Contact footer (pricing-doc CTA) */
+  .contact-footer{background:var(--navy-500);color:var(--api-white);padding:24px 56px;display:flex;align-items:center;justify-content:space-between}
+  .contact-footer .lead-text .title{font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:-0.01em}
+  .contact-footer .lead-text .sub{font-family:var(--font-docs);font-size:12.5px;color:rgba(255,255,255,.65);margin-top:2px}
+  .contact-footer .contacts{display:flex;gap:24px;font-family:var(--font-docs);font-size:12.5px;color:rgba(255,255,255,.85)}
+  .contact-footer .contacts em{font-style:normal;color:var(--green-500);font-weight:700;margin-right:6px}
+</style>
+<script src="./ds-base.js"></script>
+</helmet>
+
+<div class="pr-wrap">
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 1 · COMMERCIAL SUMMARY + PRICING DETAIL
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page" data-screen-label="Page 1 · Pricing">
+
+    <!-- Masthead -->
+    <div class="masthead">
+      <span class="plus-mark">+</span>
+      <div class="masthead-top">
+        <img src="../../assets/api-logo-white.svg" alt="API" />
+        <span class="doc-kind">Pricing &amp; Packages</span>
+      </div>
+      <h1>Service pricing for [Client Name]</h1>
+      <p>A line-item breakdown of services and indicative fees — prepared on [Date] and valid for 60 days.</p>
+    </div>
+
+    <div class="page-body">
+      <div>
+        <div class="eyebrow">Commercial summary</div>
+        <h2 class="section-title">What this deal looks like</h2>
+        <p class="lead">[Client Name] currently spends an estimated $[X] / year on crew accommodation. The proposed program reduces that by [Y]% while consolidating sourcing, lodging, IROPS, and onboarding into one contract.</p>
+      </div>
+
+      <!-- graphics/savings-hero.html -->
+      <div class="savings-hero">
+        <div class="sh-cell sh-before">
+          <div class="sh-label">Before · current spend</div>
+          <div class="sh-value">$820,000</div>
+          <div class="sh-meta">Year 1 · indicative baseline</div>
+        </div>
+        <div class="sh-cell sh-after">
+          <div class="sh-label">With API · Year 1</div>
+          <div class="sh-value">$561,000</div>
+          <div class="sh-meta">All services included</div>
+        </div>
+        <div class="sh-cell sh-saving">
+          <div class="sh-label">You save</div>
+          <div class="sh-value">32%</div>
+          <div class="sh-meta">≈ $259,000 Year 1 · funds program in Year 1</div>
+        </div>
+      </div>
+
+      <!-- ALSO AVAILABLE in graphics/ for the commercial-summary lead:
+           · navy-stat-hero.html  → spotlight ONE figure (e.g. just the savings %)
+           · kpi-card-row.html    → 3-4 supporting KPIs (room-nights, hubs, cost/night)
+           · chart-donut.html     → cost composition (where the program spend goes) -->
+
+      <!-- graphics/pricing-table.html -->
+      <div>
+        <div class="eyebrow">Service components</div>
+        <h2 class="section-title" style="font-size:22px;margin-bottom:14px;">What you pay for</h2>
+        <div class="pricing-table">
+          <div class="pt-head"><div>Service component</div><div>Basis</div><div>Annual</div></div>
+          <div class="pt-row"><div class="pt-name">Platform license (unlimited seats)</div><div class="pt-basis">Flat</div><div class="pt-amount">$180,000</div></div>
+          <div class="pt-row"><div class="pt-name">Managed sourcing service</div><div class="pt-basis">% of spend</div><div class="pt-amount">$240,000</div></div>
+          <div class="pt-row"><div class="pt-name">IROPS response &amp; 24/7 desk</div><div class="pt-basis">Flat</div><div class="pt-amount">$96,000</div></div>
+          <div class="pt-row"><div class="pt-name">Onboarding &amp; integration (one-time)</div><div class="pt-basis">One-time</div><div class="pt-amount">$45,000</div></div>
+          <div class="pt-total"><div class="pt-name">Total — Year 1</div><div></div><div class="pt-amount">$561,000</div></div>
+        </div>
+        <p class="pt-disclaimer">Figures are illustrative. Managed-sourcing fees are offset by negotiated rate savings, projected to exceed total program cost within the first contract year. Pricing valid for 60 days from issue date.</p>
+      </div>
+
+      <!-- ALSO AVAILABLE in graphics/ for alternative pricing shapes:
+           · volume-tier-table.html → consumption / per-room-night with volume bands
+           · module-card-row.html   → bundled modules with bullet inclusions (when 2-4 packages)
+           · branded-table.html     → multi-column comparison (e.g. options A/B/C side-by-side) -->
+    </div>
+
+    <div class="page-footer">
+      <span>Pricing · [Client Name]</span>
+      <span>01 / 02</span>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 2 · WHAT'S INCLUDED + TERMS + CONTACT
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page" data-screen-label="Page 2 · Inclusions + Terms">
+    <div class="page-body">
+      <div class="page-header">
+        <span class="crumb">Pricing · [Client Name]</span>
+        <img src="../../assets/api-logo-navy.svg" alt="API" />
+      </div>
+
+      <div>
+        <div class="eyebrow">What each component delivers</div>
+        <h2 class="section-title">Feature breakdown by service</h2>
+      </div>
+
+      <div class="feature-grid">
+        <div class="fg-head"><div>Capability</div><div>Platform</div><div>Managed sourcing</div><div>IROPS desk</div><div>Onboarding</div></div>
+        <div class="fg-row"><div class="fg-cap">ACES · unlimited seats</div><div class="fg-mark yes">+</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div></div>
+        <div class="fg-row"><div class="fg-cap">Rooming list automation</div><div class="fg-mark yes">+</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div></div>
+        <div class="fg-row"><div class="fg-cap">Billing &amp; reconciliation</div><div class="fg-mark yes">+</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div></div>
+        <div class="fg-row"><div class="fg-cap">12,000+ property network</div><div class="fg-mark yes">+</div><div class="fg-mark yes">+</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div></div>
+        <div class="fg-row"><div class="fg-cap">Rate negotiation &amp; RFP</div><div class="fg-mark no">—</div><div class="fg-mark yes">+</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div></div>
+        <div class="fg-row"><div class="fg-cap">Contract management</div><div class="fg-mark no">—</div><div class="fg-mark yes">+</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div></div>
+        <div class="fg-row"><div class="fg-cap">IROPS relocation suggestions</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div><div class="fg-mark yes">+</div><div class="fg-mark no">—</div></div>
+        <div class="fg-row"><div class="fg-cap">24/7 live ops support</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div><div class="fg-mark yes">+</div><div class="fg-mark no">—</div></div>
+        <div class="fg-row"><div class="fg-cap">Schedule &amp; hub integration</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div><div class="fg-mark yes">+</div></div>
+        <div class="fg-row"><div class="fg-cap">Team training &amp; enablement</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div><div class="fg-mark no">—</div><div class="fg-mark yes">+</div></div>
+      </div>
+
+      <!-- ALSO AVAILABLE in graphics/ for additional pricing patterns:
+           · payment-schedule.html → invoice milestones (date × milestone × amount + total)
+           · chart-bar.html        → TCO comparison Y1 / Y2 / Y3 cost projection
+           · chart-line.html       → cost per room-night over time
+           · branded-table.html    → SLA grid, contract-term matrix, deliverables table
+           · numbered-hl-cards.html → "Why this pricing model" themed differentiators (3-6 themes)
+           For large multi-page deals: compose with cover-page + visual-contents (TOC)
+           + section-divider, exactly the same way the Technical Proposal scales. -->
+
+      <div>
+        <div class="eyebrow">Terms</div>
+        <div class="terms-list">
+          <div class="item"><span class="num">1.</span>Managed-sourcing fees are a percentage of accommodation spend, offset by negotiated savings that typically exceed the fee within year one.</div>
+          <div class="item"><span class="num">2.</span>Onboarding is a one-time fee covering schedule integration, hub setup, and supplier migration; full go-live in 90 days.</div>
+          <div class="item"><span class="num">3.</span>The IROPS service includes a 99.9% platform uptime SLA and a 15-minute response target.</div>
+          <div class="item"><span class="num">4.</span>Figures are illustrative and tailored to your network; pricing is valid for 60 days from the date of issue.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-footer">
+      <div class="lead-text">
+        <div class="title">Want a plan modeled on your routes?</div>
+        <div class="sub">We'll size the right plan and the savings.</div>
+      </div>
+      <div class="contacts">
+        <span><em>Email</em>sales@apiglobalsolutions.com</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+</body>
+</html>

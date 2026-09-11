@@ -11,7 +11,7 @@ metadata:
   category: mockup
   source-trigger: |
     Use whenever the source needs to show ONE desktop UI screenshot — typically a dashboard, an
-    Ops Hub screen, a report view, or any non-mobile product surface. Fills the gap left by
+    ACES screen, a report view, or any non-mobile product surface. Fills the gap left by
     phone-mockup-row (which is mobile-only) and avoids inline screenshot images that go stale.
   proposal-sections:
     - solution-overview
@@ -20,7 +20,7 @@ metadata:
     - reporting-screen
     - any product sub-section that wants to show a real screen
   source-evidence-required:
-    - one product / screen name (e.g. "Ops Hub · Crew lodging")
+    - one product / screen name (e.g. "ACES · Crew lodging")
     - one short caption (1 to 2 sentences) describing what the screen does
     - optional corner badge (e.g. "Live · v3.2", "Beta", "Coming Q3")
     - the actual screenshot image (drag into the placeholder)
@@ -39,7 +39,7 @@ metadata:
     page) or fall back to phone-mockup-row if they happen to be mobile.
 -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Fonts (Mulish, Questrial, JetBrains Mono) come from the design system's colors_and_type.css (self-hosted @font-face); no CDN import. */
 
 :root {
   --api-white: #FFFFFF;
@@ -218,7 +218,7 @@ body {
 <div class="screenshot-card">
   <div class="chrome">
     <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-    <div class="url-pill">opshub.apiglobalsolutions.com/lodging</div>
+    <div class="url-pill">www.apiglobalsolutions.com</div>
     <span class="badge">Live · v3.2</span>
   </div>
   <div class="frame">
@@ -229,7 +229,7 @@ body {
     </div>
   </div>
   <div class="caption">
-    <p class="caption-text"><strong>Ops Hub · Crew lodging.</strong> Real-time rooming list across all hubs, with status, IROPS triggers, and one-click reconciliation.</p>
+    <p class="caption-text"><strong>ACES · Crew lodging.</strong> Real-time rooming list across all hubs, with status, IROPS triggers, and one-click reconciliation.</p>
   </div>
 </div>
 

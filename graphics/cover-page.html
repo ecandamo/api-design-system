@@ -19,12 +19,12 @@ metadata:
     - proposal title (max ~6 words)
     - subtitle / one-line scope (optional)
     - prepared-for organisation name
-    - prepared-by organisation name (defaults to API Global Solutions)
+    - prepared-by organisation name (defaults to Accommodations Plus International)
     - issue date
   insertion: |
     Always the first .page in the document. Full-bleed navy — sits outside the white inner wrapper
-    used by content pages. The Proposal.dc.html scaffold already includes a cover slot; this is the
-    visual reference for what fills it.
+    used by content pages. The proposal scaffolds (TechnicalProposal.dc.html / CommercialProposal.dc.html)
+    already include a cover slot; this is the visual reference for what fills it.
   replaces-docx-image: |
     Yes — the typical docx cover slide (often a photo background with overlay text) becomes this
     navy + plus-sign motif. Source photos are dropped intentionally; the brand uses geometry and
@@ -34,7 +34,7 @@ metadata:
     If a long title (8+ words) is supplied, reduce the h1 font-size from 76px to 60px.
 -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Fonts (Mulish, Questrial, JetBrains Mono) come from the design system's colors_and_type.css (self-hosted @font-face); no CDN import. */
 
 :root {
   --api-white: #FFFFFF;
@@ -217,7 +217,7 @@ html, body { margin: 0; padding: 0; }
     <div>
       <div class="meta-label">Prepared by</div>
       <div class="meta-value">Accommodations Plus International</div>
-      <div class="meta-sub">API Global Solutions</div>
+      <div class="meta-sub">Accommodations Plus International</div>
     </div>
     <div>
       <div class="meta-label">Issued</div>

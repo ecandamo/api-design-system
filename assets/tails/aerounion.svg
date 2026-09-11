@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80.48 76.79">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #e82130;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-width: 0px;
+      }
+
+      .cls-3 {
+        letter-spacing: -.03em;
+      }
+
+      .cls-4 {
+        letter-spacing: -.09em;
+      }
+
+      .cls-5 {
+        stroke-width: .21px;
+      }
+
+      .cls-5, .cls-6 {
+        stroke: #e82130;
+      }
+
+      .cls-5, .cls-6, .cls-7 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-5, .cls-7, .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-8 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-9 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-6 {
+        stroke-width: .5px;
+      }
+
+      .cls-6, .cls-10 {
+        fill: none;
+      }
+
+      .cls-11 {
+        fill: #231f20;
+        font-family: Sailec-Light, Sailec;
+        font-size: 7.69px;
+        font-weight: 300;
+      }
+
+      .cls-7 {
+        stroke: #a7a9ac;
+        stroke-width: .25px;
+      }
+
+      .cls-10 {
+        stroke: #231f20;
+        stroke-linecap: square;
+        stroke-linejoin: round;
+        stroke-width: .52px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path class="cls-7" d="M.2.13c9.44,20.67,18.87,41.33,28.31,62h51.69C48.64,28.3,25.43,3.56,24.19,2.51c-.89-.75-1.8-1.18-1.8-1.18-.16-.08-.85-.42-1.96-.67-.86-.19-1.64-.25-2.24-.27C12.19.31,6.19.22.2.13Z"/>
+        <g>
+          <ellipse class="cls-1" cx="30.08" cy="30.57" rx="11.3" ry="11.37"/>
+          <path class="cls-2" d="M23.22,21.53c-.02,6.01-.04,12.02-.06,18.04l3.7,1.9v-21.8c-1.21.62-2.43,1.24-3.64,1.87Z"/>
+          <path class="cls-2" d="M37.55,22.01c.01,5.68.03,11.36.04,17.04-1.23.74-2.47,1.48-3.7,2.22,0-7.14-.01-14.27-.02-21.41l3.68,2.15Z"/>
+          <path class="cls-5" d="M37.6,32.04c-.08.98-.5,1.48-.69,1.67-.72.73-1.86.8-2.76.85-.23.01-.42.01-.55.01h-6.13v-3.87c3.43,0,4.84,0,5.1,0,0,0,0,0,0,0h0c.69,0,1.02-.3,1.02-.3.33-.3.33-.77.33-.88,0-3.2,0-6.41,0-9.61,1.21.7,2.42,1.4,3.63,2.11.01,3.34.03,6.69.04,10.03Z"/>
+          <path class="cls-5" d="M23.16,28.94c.08-.98.5-1.48.69-1.67.72-.73,1.86-.8,2.76-.85.23-.01.42-.01.55-.01h6.13v3.87c-3.43,0-4.84,0-5.1,0,0,0,0,0,0,0h0c-.68,0-1.02.3-1.02.3-.34.3-.35.77-.34.88.02,3.33.04,6.67.05,10-1.23-.63-2.46-1.27-3.69-1.9,0-3.54-.01-7.09-.02-10.63Z"/>
+          <ellipse class="cls-6" cx="30.08" cy="30.56" rx="11.3" ry="11.37"/>
+        </g>
+      </g>
+      <g>
+        <path class="cls-10" d="M36.24,74.62v-4.25c.04-.16.16-.61.59-.97.53-.45,1.14-.44,1.33-.43,1.07.04,1.69.95,1.76,1.05v4.72"/>
+        <line class="cls-10" x1="37.7" y1="72.73" x2="36.24" y2="72.73"/>
+        <text class="cls-11" transform="translate(40.89 74.73)"><tspan class="cls-8" x="0" y="0">e</tspan><tspan class="cls-3" x="4.33" y="0">r</tspan><tspan class="cls-9" x="6.56" y="0">o</tspan><tspan class="cls-4" x="11.2" y="0">Union</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

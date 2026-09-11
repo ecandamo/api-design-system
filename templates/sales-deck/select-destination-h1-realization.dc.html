@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="SD H1 2026 Realization" description="Internal Finance review — Select Destination H1 2026 revenue realization" -->
+<helmet>
+<script src="./ds-base.js"></script>
+<style>
+  body { margin: 0; background: #E7EAF0; }
+  * { box-sizing: border-box; }
+  .deck { display:flex; flex-direction:column; align-items:center; gap:28px; padding:40px 20px; min-height:100vh; font-family:'Mulish',sans-serif; }
+  .slide { width:1280px; height:720px; flex:none; position:relative; overflow:hidden; border-radius:4px; }
+  .lgt { background:#FFFFFF; box-shadow:0 12px 40px rgba(11,20,40,.12); }
+  .nvy { background:#0B1428; box-shadow:0 12px 40px rgba(11,20,40,.28); }
+  .eyebrow { font-size:13px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#4A8524; }
+  .eyebrow.on-dark { color:#78BC43; }
+  h2.hd { margin:8px 0 0; font-size:40px; font-weight:800; letter-spacing:-.02em; color:#18264B; line-height:1.08; }
+  .mono { font-family:'JetBrains Mono',monospace; }
+  table.t { width:100%; border-collapse:collapse; font-family:'Questrial',sans-serif; }
+  table.t th { text-align:left; padding:9px 12px; background:#F7F8FB; font-family:'Mulish',sans-serif; font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#7F7F7F; border-bottom:1px solid #EEF0F5; }
+  table.t th.r, table.t td.r { text-align:right; font-family:'JetBrains Mono',monospace; }
+  table.t td { padding:8px 12px; font-size:13.5px; color:#3F4754; border-bottom:1px solid #EEF0F5; line-height:1.35; }
+  table.t td.lbl { font-family:'Mulish',sans-serif; font-weight:800; color:#18264B; background:#EEF1F8; }
+  table.t tr.tot td { font-weight:800; color:#18264B; background:#F2FAEA; border-top:2px solid #78BC43; }
+  table.t tr.tot td.r { color:#4A8524; }
+</style>
+</helmet>
+
+<div class="deck">
+
+  <!-- ══════════════ COVER ══════════════ -->
+  <section data-screen-label="Cover" class="slide nvy">
+    <div style="position:absolute;top:-120px;right:-80px;font-size:680px;line-height:1;font-weight:300;color:#78BC43;opacity:.10;user-select:none;">+</div>
+    <img src="../../assets/api-logo-white.svg" alt="API" style="position:absolute;top:56px;left:64px;height:38px;" />
+    <div style="position:absolute;left:64px;bottom:150px;max-width:940px;">
+      <div style="font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#78BC43;margin-bottom:22px;">Finance Review · H1 2026 · Internal</div>
+      <h1 style="margin:0;font-size:64px;line-height:1.06;letter-spacing:-.02em;font-weight:800;color:#FFFFFF;">Select Destination —<br>H1 2026 revenue realization</h1>
+      <p style="margin:22px 0 0;font-size:22px;line-height:1.5;color:rgba(255,255,255,.72);max-width:760px;">Planned vs. invoiced vs. collected commission, and the two adjustments that change how you read both lines.</p>
+    </div>
+    <div style="position:absolute;left:64px;bottom:52px;display:flex;align-items:center;gap:16px;font-size:13px;color:rgba(255,255,255,.55);">
+      <span style="font-weight:700;color:rgba(255,255,255,.85);">Accommodations Plus International</span>
+      <span style="width:4px;height:4px;border-radius:9999px;background:#78BC43;"></span>
+      <span>380 contracts · commission USD · Jan 1 – Jun 30, 2026</span>
+    </div>
+    <div data-notes="1" style="display:none" aria-hidden="true">Source: revenue_waterfall_h1_2026.py. 380 contracts matched on Account ID + Hotel ID, commission USD only, window Jan 1 – Jun 30 2026. Inputs: Salesforce CLs (plan), Enzo's monthly actuals (invoiced), Maria's collections report (collected). Caveats carried into every number: window fixed Jan 1 – Jun 30 2026, plan pro-rated by inclusive day count (~0.3% above planned_vs_actuals.py); invoiced = billed to hotels, not cash collected; payments carry no invoice ID so collections cannot be tied to specific invoices; the six zero-collection accounts are included and flagged, never excluded; "On Plan" / "Fully Collected" = within 5% or $5,000 absolute.</div>
+  </section>
+
+  <!-- ══════════════ SLIDE 1 · THE WATERFALL ══════════════ -->
+  <section data-screen-label="01 Waterfall" class="slide lgt" style="padding:56px 68px;display:flex;flex-direction:column;">
+    <div>
+      <div class="eyebrow">The full picture</div>
+      <h2 class="hd" style="max-width:1050px;">We realize about half of planned commission in cash</h2>
+      <p style="margin:12px 0 0;font-size:18px;line-height:1.45;color:#5B6472;max-width:1040px;">The gap to plan is real — but three-quarters of it opens up <strong style="color:#18264B;">before we invoice</strong>, not in collections.</p>
+    </div>
+    <div style="flex:1;display:flex;gap:44px;align-items:center;margin-top:8px;">
+      <!-- waterfall bar chart -->
+      <div style="flex:1.15;">
+        <svg viewBox="0 0 620 340" width="100%" aria-label="Commission waterfall: planned, invoiced, collected">
+          <line x1="20" y1="290" x2="600" y2="290" stroke="#3F4754" stroke-width="1.5"/>
+          <!-- Planned -->
+          <rect x="70"  y="70"  width="120" height="220" rx="3" fill="#273B6E"/>
+          <text x="130" y="58"  text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="#18264B">$5,043,804</text>
+          <text x="130" y="312" text-anchor="middle" class="mono" font-size="12" fill="#3F4754" letter-spacing=".04em">PLANNED</text>
+          <text x="130" y="328" text-anchor="middle" class="mono" font-size="10.5" fill="#7F7F7F">pro-rated · baseline</text>
+          <!-- Invoiced -->
+          <rect x="260" y="153" width="120" height="137" rx="3" fill="#3D579A"/>
+          <text x="320" y="141" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="#18264B">$3,141,031</text>
+          <text x="320" y="312" text-anchor="middle" class="mono" font-size="12" fill="#3F4754" letter-spacing=".04em">INVOICED</text>
+          <text x="320" y="328" text-anchor="middle" class="mono" font-size="10.5" fill="#4A8524">62.3% of plan</text>
+          <!-- Collected -->
+          <rect x="450" y="184" width="120" height="106" rx="3" fill="#78BC43"/>
+          <text x="510" y="172" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="#18264B">$2,445,846</text>
+          <text x="510" y="312" text-anchor="middle" class="mono" font-size="12" fill="#3F4754" letter-spacing=".04em">COLLECTED</text>
+          <text x="510" y="328" text-anchor="middle" class="mono" font-size="10.5" fill="#4A8524">48.5% of plan · 77.9% of invoiced</text>
+          <!-- leak connectors -->
+          <line x1="190" y1="70"  x2="260" y2="70"  stroke="#B6BECB" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="380" y1="153" x2="450" y2="153" stroke="#B6BECB" stroke-width="1.2" stroke-dasharray="4 3"/>
+        </svg>
+      </div>
+      <!-- right: variance + leak split -->
+      <div style="flex:.85;display:flex;flex-direction:column;gap:16px;">
+        <div style="border:1px solid #EEF0F5;border-radius:14px;padding:20px 22px;background:#F7F8FB;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7F7F7F;">Total variance to plan</div>
+          <div class="mono" style="font-size:38px;font-weight:700;color:#18264B;letter-spacing:-.02em;margin-top:4px;">$2,597,958</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1px;background:#EEF0F5;border:1px solid #EEF0F5;border-radius:14px;overflow:hidden;">
+          <div style="background:#FFFFFF;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;">
+            <div><div style="font-size:15px;font-weight:800;color:#18264B;">Plan → Invoiced</div><div class="mono" style="font-size:13px;color:#5B6472;margin-top:2px;">$1,902,773</div></div>
+            <div class="mono" style="font-size:30px;font-weight:700;color:#273B6E;">73%</div>
+          </div>
+          <div style="background:#FFFFFF;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;">
+            <div><div style="font-size:15px;font-weight:800;color:#18264B;">Invoiced → Collected</div><div class="mono" style="font-size:13px;color:#5B6472;margin-top:2px;">$695,185</div></div>
+            <div class="mono" style="font-size:30px;font-weight:700;color:#9AA3B2;">27%</div>
+          </div>
+        </div>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#3F4754;">This is a <strong style="color:#18264B;">commercial-execution and invoicing-timeliness</strong> gap — not a collections problem. Two adjustments change both lines: invoicing lag (slide 03) and one $1.19M open question (slide 02).</p>
+      </div>
+    </div>
+    <div data-notes="1" style="display:none" aria-hidden="true">This is the only slide with the full waterfall — everything after it explains one of the two leaks.</div>
+  </section>
+
+  <!-- ══════════════ SLIDE 2 · $1.19M INVOICED, $0 COLLECTED ══════════════ -->
+  <section data-screen-label="02 Zero-collection" class="slide lgt" style="padding:52px 68px;display:flex;flex-direction:column;">
+    <div>
+      <div class="eyebrow">Finding 1</div>
+      <h2 class="hd">$1.19M invoiced, nothing collected — and we can't tell why</h2>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin:16px 0 6px;flex-wrap:wrap;">
+      <span style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7F7F7F;margin-right:6px;">Six accounts, $0 collected</span>
+      <img src="../../assets/tails/british-airways.svg" style="height:26px;opacity:.85;" alt="British Airways">
+      <img src="../../assets/tails/iberia.svg" style="height:26px;opacity:.85;" alt="Iberia">
+      <img src="../../assets/tails/nca.svg" style="height:26px;opacity:.85;" alt="NCA">
+      <img src="../../assets/tails/airbaltic.svg" style="height:26px;opacity:.85;" alt="airBaltic">
+      <img src="../../assets/tails/ita-airways.svg" style="height:26px;opacity:.85;" alt="ITA Airways">
+      <img src="../../assets/tails/redstar-aviation.svg" style="height:26px;opacity:.85;" alt="Redstar Aviation">
+    </div>
+    <div style="flex:1;display:flex;gap:36px;margin-top:6px;">
+      <div style="flex:1.05;display:flex;flex-direction:column;justify-content:center;">
+        <table class="t">
+          <thead><tr><th>Account</th><th class="r">Contracts</th><th class="r">Invoiced</th><th class="r">Collected</th></tr></thead>
+          <tbody>
+            <tr><td class="lbl">British Airways</td><td class="r">41</td><td class="r">$962,320</td><td class="r">$0</td></tr>
+            <tr><td class="lbl">Iberia</td><td class="r">19</td><td class="r">$117,395</td><td class="r">$0</td></tr>
+            <tr><td class="lbl">NCA — Nippon Cargo</td><td class="r">14</td><td class="r">$66,263</td><td class="r">$0</td></tr>
+            <tr><td class="lbl">airBaltic</td><td class="r">1</td><td class="r">$22,729</td><td class="r">$0</td></tr>
+            <tr><td class="lbl">ITA Airways</td><td class="r">2</td><td class="r">$16,647</td><td class="r">$0</td></tr>
+            <tr><td class="lbl">Redstar Aviation</td><td class="r">1</td><td class="r">$442</td><td class="r">$0</td></tr>
+            <tr class="tot"><td class="lbl">Total</td><td class="r">78</td><td class="r">$1,185,796</td><td class="r">$0</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:12px 0 0;font-size:14px;line-height:1.5;color:#3F4754;">British Airways alone is <strong style="color:#18264B;">30.6%</strong> of everything Select Destination invoiced in the half.</p>
+      </div>
+      <div style="flex:.95;display:flex;flex-direction:column;gap:12px;justify-content:center;">
+        <div style="border:1px solid #EEF0F5;border-radius:12px;padding:14px 18px;background:#F7F8FB;">
+          <div style="font-size:14px;font-weight:800;color:#273B6E;">Reading A · GTA handoff</div>
+          <p style="margin:4px 0 0;font-size:13px;line-height:1.45;color:#5B6472;">Collections sit outside Maria's ledger. Supported by the clean $0 across all 41 BA properties — genuine non-payment is usually uneven.</p>
+        </div>
+        <div style="border:1px solid #EEF0F5;border-radius:12px;padding:14px 18px;background:#F7F8FB;">
+          <div style="font-size:14px;font-weight:800;color:#273B6E;">Reading B · genuinely unpaid</div>
+          <p style="margin:4px 0 0;font-size:13px;line-height:1.45;color:#5B6472;">A $1.19M receivable. Against a completed handover: BA kept being invoiced every month through June. <strong style="color:#18264B;">Not adjusted in either direction.</strong></p>
+        </div>
+        <div style="border:1px solid #EEF0F5;border-radius:12px;padding:14px 18px;background:#FFFFFF;display:flex;gap:16px;align-items:center;">
+          <div class="mono" style="font-size:30px;font-weight:700;color:#4A8524;line-height:1;">$173K</div>
+          <p style="margin:0;font-size:12.5px;line-height:1.4;color:#5B6472;">outstanding across 48 contracts once these six are excluded — and timing doesn't explain it (invoicing month 3.0 vs 2.7). <strong style="color:#18264B;">The rest of the book is healthy.</strong></p>
+        </div>
+        <div style="border-left:4px solid #273B6E;background:#EEF1F8;border-radius:0 12px 12px 0;padding:12px 18px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#273B6E;">Ask for Finance</div>
+          <p style="margin:4px 0 0;font-size:13px;line-height:1.45;color:#18264B;">Confirm where these six settle. One answer moves the collected/invoiced read across <strong>77.9%–125.1%</strong> — up to 47 points.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 3 · 62.3% OVERSTATES THE SHORTFALL ══════════════ -->
+  <section data-screen-label="03 Invoicing lag" class="slide lgt" style="padding:56px 68px;display:flex;flex-direction:column;">
+    <div>
+      <div class="eyebrow">Finding 2</div>
+      <h2 class="hd">62.3% of plan overstates the shortfall</h2>
+      <p style="margin:12px 0 0;font-size:18px;line-height:1.45;color:#5B6472;max-width:1050px;">Invoicing volume collapses through the half — but it's a data cut-off, not a business collapse.</p>
+    </div>
+    <div style="flex:1;display:flex;gap:44px;align-items:center;margin-top:6px;">
+      <div style="flex:1.2;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div class="mono" style="font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#7F7F7F;">Invoiced by service month · contracts invoiced</div>
+          <div style="display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:22px;border-top:2px dashed #78BC43;"></span><span class="mono" style="font-size:10.5px;color:#4A8524;font-weight:700;">Jan–Apr run rate · $627,191/mo</span></div>
+        </div>
+        <svg viewBox="0 0 680 300" width="100%" aria-label="Invoiced commission by service month">
+          <line x1="30" y1="250" x2="670" y2="250" stroke="#3F4754" stroke-width="1.5"/>
+          <!-- run-rate line: 627,191 -> y = 250 - (627191/665141*200) = 250-188.6 = 61.4 -->
+          <line x1="30" y1="61" x2="640" y2="61" stroke="#78BC43" stroke-width="1.4" stroke-dasharray="6 4"/>
+          <!-- bars: width 78, scale 200/665141 -->
+          <g>
+            <rect x="52"  y="50"  width="78" height="200" rx="3" fill="#B6BECB"/>
+            <text x="91"  y="42" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#18264B">$665,141</text>
+            <text x="91"  y="270" text-anchor="middle" class="mono" font-size="11" fill="#3F4754">JAN</text>
+            <text x="91"  y="286" text-anchor="middle" class="mono" font-size="10" fill="#7F7F7F">203</text>
+          </g>
+          <g>
+            <rect x="152" y="62"  width="78" height="188" rx="3" fill="#B6BECB"/>
+            <text x="191" y="54" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#18264B">$624,194</text>
+            <text x="191" y="270" text-anchor="middle" class="mono" font-size="11" fill="#3F4754">FEB</text>
+            <text x="191" y="286" text-anchor="middle" class="mono" font-size="10" fill="#7F7F7F">194</text>
+          </g>
+          <g>
+            <rect x="252" y="54"  width="78" height="196" rx="3" fill="#B6BECB"/>
+            <text x="291" y="46" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#18264B">$650,224</text>
+            <text x="291" y="270" text-anchor="middle" class="mono" font-size="11" fill="#3F4754">MAR</text>
+            <text x="291" y="286" text-anchor="middle" class="mono" font-size="10" fill="#7F7F7F">183</text>
+          </g>
+          <g>
+            <rect x="352" y="79"  width="78" height="171" rx="3" fill="#B6BECB"/>
+            <text x="391" y="71" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#18264B">$569,206</text>
+            <text x="391" y="270" text-anchor="middle" class="mono" font-size="11" fill="#3F4754">APR</text>
+            <text x="391" y="286" text-anchor="middle" class="mono" font-size="10" fill="#7F7F7F">174</text>
+          </g>
+          <g>
+            <rect x="452" y="100" width="78" height="150" rx="3" fill="#273B6E"/>
+            <text x="491" y="92" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#18264B">$497,259</text>
+            <text x="491" y="270" text-anchor="middle" class="mono" font-size="11" fill="#273B6E" font-weight="700">MAY</text>
+            <text x="491" y="286" text-anchor="middle" class="mono" font-size="10" fill="#273B6E" font-weight="700">125</text>
+          </g>
+          <g>
+            <rect x="552" y="209" width="78" height="41" rx="3" fill="#273B6E"/>
+            <text x="591" y="201" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#18264B">$135,007</text>
+            <text x="591" y="270" text-anchor="middle" class="mono" font-size="11" fill="#273B6E" font-weight="700">JUN</text>
+            <text x="591" y="286" text-anchor="middle" class="mono" font-size="10" fill="#273B6E" font-weight="700">47</text>
+          </g>
+        </svg>
+      </div>
+      <div style="flex:.8;display:flex;flex-direction:column;gap:14px;">
+        <div style="border:1px solid #EEF0F5;border-radius:12px;padding:16px 20px;background:#F7F8FB;">
+          <div style="font-size:14px;font-weight:800;color:#273B6E;margin-bottom:4px;">Invoicing is understated by ~$622K</div>
+          <p style="margin:0;font-size:13px;line-height:1.5;color:#5B6472;">Of 135 contracts invoiced in April but not June, <strong style="color:#18264B;">82 still hold a live contract line past Jun 30</strong> ($396,993 in April alone). Adjusted, invoicing lands nearer <strong style="color:#18264B;">75% of plan</strong>, not 62.3%.</p>
+        </div>
+        <div style="border:1px solid #EEF0F5;border-radius:12px;padding:16px 20px;background:#F7F8FB;">
+          <div style="font-size:14px;font-weight:800;color:#273B6E;margin-bottom:4px;">Collected isn't a settlement rate</div>
+          <p style="margin:0;font-size:13px;line-height:1.5;color:#5B6472;">~$720,448 of H1 cash settles invoices raised <em>before</em> January; $200,237 arrived on contracts with no in-window invoice. Per-contract rates over 100% are timing, not over-collection.</p>
+        </div>
+        <div style="border-left:4px solid #78BC43;background:#F2FAEA;border-radius:0 12px 12px 0;padding:12px 20px;">
+          <p style="margin:0;font-size:13px;line-height:1.45;color:#18264B;"><strong>Recommendation:</strong> re-run the comparison on a later invoice cut-off before treating 62.3% as the planning baseline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 4 · WHERE THE PLAN GAP SITS ══════════════ -->
+  <section data-screen-label="04 Plan gap" class="slide lgt" style="padding:52px 68px;display:flex;flex-direction:column;">
+    <div>
+      <div class="eyebrow">Finding 3</div>
+      <h2 class="hd">Where the plan gap actually sits</h2>
+      <p style="margin:10px 0 0;font-size:17px;line-height:1.4;color:#5B6472;max-width:1050px;">The Plan → Invoiced leak is concentrated — and the plan itself is imprecise.</p>
+    </div>
+    <div style="flex:1;display:flex;gap:36px;margin-top:14px;align-items:center;">
+      <div style="flex:1.15;">
+        <table class="t">
+          <thead><tr><th>Execution status</th><th class="r">Ct.</th><th class="r">Planned</th><th class="r">Invoiced</th><th>Read</th></tr></thead>
+          <tbody>
+            <tr><td class="lbl">No Activity</td><td class="r">71</td><td class="r">$1,230,585</td><td class="r">$0</td><td style="color:#B0431E;font-weight:700;">Largest single component of the gap</td></tr>
+            <tr><td class="lbl">Under Plan</td><td class="r">51</td><td class="r">$2,317,776</td><td class="r">$1,197,979</td><td>$1.12M short on contracts that did deliver</td></tr>
+            <tr><td class="lbl">On Plan</td><td class="r">90</td><td class="r">$1,035,225</td><td class="r">$959,369</td><td>Working as intended</td></tr>
+            <tr><td class="lbl">Over Plan</td><td class="r">9</td><td class="r">$460,218</td><td class="r">$549,542</td><td>—</td></tr>
+            <tr><td class="lbl">Unplanned Rev.</td><td class="r">76</td><td class="r">$0</td><td class="r">$434,141</td><td>Invoiced with no CL for that account + property</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:.85;display:flex;flex-direction:column;gap:11px;">
+        <div style="display:grid;grid-template-columns:36px 1fr;gap:14px;border:1px solid #EEF0F5;border-radius:12px;padding:14px 16px;">
+          <div style="width:36px;height:36px;border-radius:6px;background:#273B6E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">1</div>
+          <div><div style="font-size:14px;font-weight:800;color:#18264B;">CL status doesn't predict realization</div><p style="margin:3px 0 0;font-size:12.5px;line-height:1.4;color:#5B6472;">Executed 60.9%, Expired 61.1% — indistinguishable. Draft is only $347,499 of $5.04M. Plan is counted regardless of status.</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:36px 1fr;gap:14px;border:1px solid #EEF0F5;border-radius:12px;padding:14px 16px;">
+          <div style="width:36px;height:36px;border-radius:6px;background:#273B6E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">2</div>
+          <div><div style="font-size:14px;font-weight:800;color:#18264B;">Plan accuracy is weak</div><p style="margin:3px 0 0;font-size:12.5px;line-height:1.4;color:#5B6472;">Median absolute variance 31.9% across 150 contracts. Only 9 land within ±5%; 49 miss by over ±50%.</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:36px 1fr;gap:14px;border:1px solid #EEF0F5;border-radius:12px;padding:14px 16px;">
+          <div style="width:36px;height:36px;border-radius:6px;background:#273B6E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">3</div>
+          <div><div style="font-size:14px;font-weight:800;color:#18264B;">$434,141 invoiced with no plan on file</div><p style="margin:3px 0 0;font-size:12.5px;line-height:1.4;color:#5B6472;">Across 76 contracts — 75 of which appear in the plan at other properties. Largest: BA / Marriott Torrance Redondo Beach ($98,576).</p></div>
+        </div>
+      </div>
+    </div>
+    <div data-notes="1" style="display:none" aria-hidden="true">Largest under-plan contracts: Silversea / W Santiago (-$72,413); British Airways / Westin Las Vegas (-$71,505); Ethiopian / Sheraton Parco de' Medici Rome (-$69,235); El Al / Westhouse New York (-$65,997); Iberia / Camino Real Polanco (-$59,487). Unplanned revenue also includes four Norwegian Cruise Line properties.</div>
+  </section>
+
+  <!-- ══════════════ SLIDE 5 · CONCLUSIONS + WHAT WE NEED ══════════════ -->
+  <section data-screen-label="05 Conclusions" class="slide lgt" style="padding:52px 68px;display:flex;flex-direction:column;justify-content:space-between;">
+    <div>
+      <div class="eyebrow">Conclusions</div>
+      <h2 class="hd">Four takeaways, and what we need</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div style="border:1px solid #EEF0F5;border-radius:12px;padding:14px 18px;background:#F7F8FB;"><div style="font-size:14.5px;font-weight:800;color:#273B6E;">1 · Collections are not the problem</div><p style="margin:3px 0 0;font-size:13px;line-height:1.4;color:#5B6472;">Strip the six unexplained accounts and $173,435 is outstanding on a $3.14M book. The rest collects normally.</p></div>
+      <div style="border:1px solid #EEF0F5;border-radius:12px;padding:14px 18px;background:#F7F8FB;"><div style="font-size:14.5px;font-weight:800;color:#273B6E;">2 · 73% of the gap opens pre-invoice</div><p style="margin:3px 0 0;font-size:13px;line-height:1.4;color:#5B6472;">71 zero-activity contracts ($1.23M) plus 51 under-plan ($1.12M short) account for essentially all of it.</p></div>
+      <div style="border:1px solid #EEF0F5;border-radius:12px;padding:14px 18px;background:#F7F8FB;"><div style="font-size:14.5px;font-weight:800;color:#273B6E;">3 · Both headline % are understated</div><p style="margin:3px 0 0;font-size:13px;line-height:1.4;color:#5B6472;">Invoicing is nearer 75% of plan than 62.3%; collected/invoiced sits somewhere in 77.9%–125.1%.</p></div>
+      <div style="border:1px solid #EEF0F5;border-radius:12px;padding:14px 18px;background:#F7F8FB;"><div style="font-size:14.5px;font-weight:800;color:#273B6E;">4 · The plan is directional, not a forecast</div><p style="margin:3px 0 0;font-size:13px;line-height:1.4;color:#5B6472;">Median absolute variance 31.9%, and CL status carries no predictive signal. Not a contract-level commitment as it stands.</p></div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7F7F7F;margin-bottom:6px;">Two open questions we cannot answer from our data</div>
+      <table class="t">
+        <thead><tr><th>Question</th><th style="width:130px;">Owner</th><th class="r" style="width:170px;">Value at stake</th></tr></thead>
+        <tbody>
+          <tr><td>Where are the six zero-collection accounts settled — GTA, or unpaid?</td><td style="font-weight:700;color:#18264B;">Finance</td><td class="r" style="font-weight:800;color:#18264B;">$1,185,796</td></tr>
+          <tr><td>How much of the May–June shortfall is invoicing still to be raised?</td><td style="font-weight:700;color:#18264B;">Finance / Enzo</td><td class="r" style="font-weight:800;color:#18264B;">~$622,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-notes="1" style="display:none" aria-hidden="true">Proposed next steps: (1) Finance confirms the settlement path for British Airways, Iberia, NCA, airBaltic, ITA and Redstar. (2) Re-run this comparison once a later invoice cut-off is available — the model is scripted and reproducible. (3) SD reviews the 71 zero-activity contracts: dead, delayed, or unbilled? (4) Reconcile the 76 unplanned-revenue contracts back into Salesforce so plan and invoicing sit on the same key. Reconciliation item for the record: $9,713 collected across 7 rows is booked to AeroUnion, which appears in neither our contract data nor the invoiced actuals; all 7 relate to Nuvo Suites, held in Salesforce under Avianca Cargo Mexico (contract 00158591, expired 3/31/26). Amounts do not line up cleanly, so it is left unmatched — and included in all totals.</div>
+  </section>
+
+  <!-- ══════════════ CLOSE ══════════════ -->
+  <section data-screen-label="Close" class="slide" style="background:#273B6E;box-shadow:0 12px 40px rgba(11,20,40,.2);padding:72px;display:flex;flex-direction:column;justify-content:center;">
+    <div style="position:absolute;bottom:-200px;right:-100px;font-size:640px;line-height:1;font-weight:300;color:#FFFFFF;opacity:.07;user-select:none;">+</div>
+    <img src="../../assets/api-logo-white.svg" alt="API" style="height:40px;width:auto;align-self:flex-start;margin-bottom:40px;" />
+    <h2 style="margin:0;font-size:60px;line-height:1.06;letter-spacing:-.02em;font-weight:800;color:#FFFFFF;max-width:1000px;">Two answers move the read.</h2>
+    <p style="margin:20px 0 0;font-size:21px;line-height:1.5;color:rgba(255,255,255,.75);max-width:840px;">Confirm where the six zero-collection accounts settle, and how much May–June invoicing is still to be raised. Together they cover <strong style="color:#fff;">~$1.8M</strong> of the picture.</p>
+    <div style="margin-top:40px;display:flex;gap:56px;">
+      <div><div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#78BC43;margin-bottom:6px;">Reproducible</div><div style="font-size:15px;color:rgba(255,255,255,.85);max-width:340px;line-height:1.5;">The model is scripted — re-run on a later invoice cut-off the moment one is available.</div></div>
+      <div><div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#78BC43;margin-bottom:6px;">Prepared by</div><div style="font-size:15px;color:rgba(255,255,255,.85);line-height:1.5;">Sales Operations · Analytics &amp; Reporting<br>revenue_waterfall_h1_2026.py</div></div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 76.33">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #4693c5;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #aac6e3;
+      }
+
+      .cls-7 {
+        fill: none;
+        stroke: #ffffff;
+        stroke-miterlimit: 10;
+        stroke-width: .53px;
+      }
+
+      .cls-8 {
+        fill: #ffffff;
+        font-family: Galvji-Bold, Galvji;
+        font-size: 2.6px;
+        font-weight: 700;
+        letter-spacing: .02em;
+      }
+
+      .cls-3 {
+        fill: #69a1cd;
+      }
+
+      .cls-4 {
+        fill: #8eb6da;
+      }
+
+      .cls-5 {
+        fill: #1384bc;
+      }
+
+      .cls-6 {
+        fill: #292663;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path class="cls-6" d="M0,0c9.44,20.67,18.87,41.33,28.31,62h51.69C48.45,28.17,25.23,3.43,23.99,2.39c-.89-.75-1.8-1.18-1.8-1.18-.16-.08-.85-.42-1.96-.67-.86-.19-1.64-.25-2.24-.27C11.99.18,6,.09,0,0Z"/>
+        <path id="path5251" class="cls-2" d="M49.42,33.28h0l-5.48-5.58v5.58h5.48Z"/>
+        <path id="path5261" class="cls-2" d="M22.03,27.69h0l5.48,5.58,5.48-5.58h-10.95Z"/>
+        <path id="path5271" class="cls-4" d="M27.51,52.82h0l2.74-2.79h-2.74v2.79Z"/>
+        <path id="path5281" class="cls-4" d="M43.94,27.69h0l-5.48,5.58h5.48v-5.58Z"/>
+        <path id="path5291" class="cls-4" d="M27.51,33.28h0l5.48,5.58v-11.17l-5.48,5.58Z"/>
+        <path id="path5301" class="cls-3" d="M32.99,44.45h0l-5.48,5.58h5.48v-5.58Z"/>
+        <path id="path5311" class="cls-3" d="M38.46,33.28h0l5.48,5.58v-5.58h-5.48Z"/>
+        <path id="path5321" class="cls-3" d="M38.46,33.28h0l-5.48-5.58v11.17l5.48-5.58Z"/>
+        <path id="path5331" class="cls-5" d="M43.94,38.86h-10.95l5.48,5.58,5.48-5.58Z"/>
+        <path id="path5341" class="cls-1" d="M43.94,38.86h0l-5.48-5.58-5.48,5.58h10.95Z"/>
+        <path id="path5351" class="cls-1" d="M32.99,38.86h0v11.17l5.48-5.58-5.48-5.58Z"/>
+      </g>
+      <g>
+        <g>
+          <path class="cls-7" d="M42.75,70.35v2.05h4.28c.09,0,.35-.01.63-.15.12-.06.46-.24.59-.63.02-.06.09-.3.01-.55-.13-.41-.61-.71-1.21-.72h-4.3Z"/>
+          <path class="cls-7" d="M42.75,68.3v2.05h4.28c.09,0,.35-.01.63-.15.12-.06.46-.24.59-.63.02-.06.09-.3.01-.55-.13-.41-.61-.71-1.21-.72h-4.3Z"/>
+          <path class="cls-7" d="M50.5,70.35v2.05h4.28c.09,0,.35-.01.63-.15.12-.06.46-.24.59-.63.02-.06.09-.3.01-.55-.13-.41-.61-.71-1.21-.72h-4.3Z"/>
+          <path class="cls-7" d="M50.5,68.3v2.05h4.28c.09,0,.35-.01.63-.15.12-.06.46-.24.59-.63.02-.06.09-.3.01-.55-.13-.41-.61-.71-1.21-.72h-4.3Z"/>
+          <path class="cls-7" d="M58.26,72.41v-3.6c.03-.08.09-.25.26-.39.08-.07.26-.22.51-.19.26.03.41.25.43.28l3.11,3.7c.07.06.22.18.45.21.09.01.39.05.58-.17.14-.16.13-.35.13-.41v-3.6"/>
+        </g>
+        <text class="cls-8" transform="translate(42.44 75.61)"><tspan x="0" y="0">Airlines Nordic</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

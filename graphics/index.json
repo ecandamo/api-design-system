@@ -4,15 +4,17 @@
     "name": "cover-page",
     "category": "cover",
     "source-trigger": "Use as the first page of any commercial or technical proposal where the source document has a title page with prepared-for / prepared-by / issued metadata. Triggered whenever the input doc starts with a cover or title page (even a plain title line at the top of a docx).",
-    "proposal-sections": ["cover"],
+    "proposal-sections": [
+      "cover"
+    ],
     "source-evidence-required": [
       "proposal title (max ~6 words)",
       "subtitle / one-line scope (optional)",
       "prepared-for organisation name",
-      "prepared-by organisation name (defaults to API Global Solutions)",
+      "prepared-by organisation name (defaults to Accommodations Plus International)",
       "issue date"
     ],
-    "insertion": "Always the first .page in the document. Full-bleed navy — sits outside the white inner wrapper used by content pages. The Proposal.dc.html scaffold already includes a cover slot; this is the visual reference for what fills it.",
+    "insertion": "Always the first .page in the document. Full-bleed navy — sits outside the white inner wrapper used by content pages. The proposal scaffolds (TechnicalProposal.dc.html / CommercialProposal.dc.html) already include a cover slot; this is the visual reference for what fills it.",
     "replaces-docx-image": "Yes — the typical docx cover slide (often a photo background with overlay text) becomes this navy + plus-sign motif. Source photos are dropped intentionally; the brand uses geometry and typography instead of imagery.",
     "fallback": "If no metadata is available, drop the 3-column meta row and keep only eyebrow + h1 + subtitle. If a long title (8+ words) is supplied, reduce the h1 font-size from 76px to 60px."
   },
@@ -21,7 +23,9 @@
     "name": "visual-contents",
     "category": "navigation",
     "source-trigger": "Use whenever the source document is long enough to warrant a Table of Contents — 3 or more distinct top-level sections. Replaces the bare numbered list a docx typically renders.",
-    "proposal-sections": ["contents"],
+    "proposal-sections": [
+      "contents"
+    ],
     "source-evidence-required": [
       "3 to 7 top-level sections",
       "title for each section",
@@ -38,7 +42,12 @@
     "name": "section-divider",
     "category": "navigation",
     "source-trigger": "Use whenever the source document starts a new major section (Heading 1 in docx, or H1 in markdown). Acts as a visual breath between sections and re-anchors the reader.",
-    "proposal-sections": ["executive-summary", "corporate-overview", "implementation", "any top-level section opener"],
+    "proposal-sections": [
+      "executive-summary",
+      "corporate-overview",
+      "implementation",
+      "any top-level section opener"
+    ],
     "source-evidence-required": [
       "section number (01–99)",
       "section name (heading)",
@@ -54,7 +63,13 @@
     "name": "kpi-card-row",
     "category": "stats",
     "source-trigger": "Use when the source has 3 to 8 numerical stats with units (e.g. \"$5.1B annual transactions\", \"100+ airlines\", \"250K crew supported\") scattered in prose paragraphs that would scan better as visual tiles. The single strongest trigger in the whole library — almost every proposal body has at least one occurrence.",
-    "proposal-sections": ["executive-summary", "corporate-overview", "transactional-overview", "implementation-results", "any section containing scattered headline numbers"],
+    "proposal-sections": [
+      "executive-summary",
+      "corporate-overview",
+      "transactional-overview",
+      "implementation-results",
+      "any section containing scattered headline numbers"
+    ],
     "source-evidence-required": [
       "3 to 8 stats with units (M, B, %, K, /yr, /mo)",
       "short label for each (3 to 8 words)",
@@ -69,7 +84,12 @@
     "name": "kpi-strip",
     "category": "stats",
     "source-trigger": "Use when 4 stats want a tighter, single-line treatment than full kpi-card-row. Best for a short context strip — usually placed underneath a heading or after a hero stat to broaden it out, with smaller numerals and tighter visual weight.",
-    "proposal-sections": ["corporate-overview", "client-list", "sourcing-overview", "any sub-section where stats are supporting evidence rather than the headline"],
+    "proposal-sections": [
+      "corporate-overview",
+      "client-list",
+      "sourcing-overview",
+      "any sub-section where stats are supporting evidence rather than the headline"
+    ],
     "source-evidence-required": [
       "exactly 4 stats",
       "very short label per stat (1 to 4 words)"
@@ -83,7 +103,12 @@
     "name": "ops-center-card-row",
     "category": "cards",
     "source-trigger": "Use when the source lists a set of physical locations, offices, hubs, or operations centers — typically 4 to 6 named cities each with a country, optional status badge (24/7, primary, secondary). Generalises beyond ops-centers to any \"where we are present\" list.",
-    "proposal-sections": ["locations", "operations-overview", "global-presence", "support-coverage"],
+    "proposal-sections": [
+      "locations",
+      "operations-overview",
+      "global-presence",
+      "support-coverage"
+    ],
     "source-evidence-required": [
       "3 to 6 locations",
       "city name + country/region per location",
@@ -99,7 +124,12 @@
     "name": "question-card-grid",
     "category": "cards",
     "source-trigger": "Use when the source poses 3 to 6 rhetorical questions to frame a problem before introducing the solution. Common in narrative sections that start with \"How does Operations know if...\" or \"Why is X so hard?\". The italic question framing creates pause before the answer arrives.",
-    "proposal-sections": ["executive-summary", "problem-framing", "challenge-overview", "why-this-matters"],
+    "proposal-sections": [
+      "executive-summary",
+      "problem-framing",
+      "challenge-overview",
+      "why-this-matters"
+    ],
     "source-evidence-required": [
       "3 to 6 rhetorical questions",
       "short category eyebrow per question (2 to 4 words)",
@@ -114,7 +144,13 @@
     "name": "numbered-hl-cards",
     "category": "cards",
     "source-trigger": "Use when the source presents a numbered set of differentiators, value propositions, or \"why choose us\" categories — typically 3 to 6 themes, each with a heading and a bulleted list of sub-points underneath. The numeric badge anchors the order.",
-    "proposal-sections": ["executive-summary", "differentiators", "why-api", "capabilities-overview", "feature-checklist"],
+    "proposal-sections": [
+      "executive-summary",
+      "differentiators",
+      "why-api",
+      "capabilities-overview",
+      "feature-checklist"
+    ],
     "source-evidence-required": [
       "3 to 6 themes",
       "each theme has a category heading (3 to 6 words)",
@@ -129,7 +165,12 @@
     "name": "process-pipeline",
     "category": "process",
     "source-trigger": "Use when the source describes a linear sequence of 3 to 6 sequential stages — discrete steps that happen in order with no looping back. Distinct from horizontal-timeline (which is date-bound) and closed-loop-cycle (which loops).",
-    "proposal-sections": ["process-overview", "workflow-description", "end-to-end-flow", "service-stages"],
+    "proposal-sections": [
+      "process-overview",
+      "workflow-description",
+      "end-to-end-flow",
+      "service-stages"
+    ],
     "source-evidence-required": [
       "3 to 6 ordered stages",
       "stage number (01, 02, ...)",
@@ -145,7 +186,12 @@
     "name": "closed-loop-cycle",
     "category": "diagram",
     "source-trigger": "Use when the source describes a cyclical end-to-end process — typically 4 to 6 stages that feed into each other in a loop, where the output of the last stage becomes the input of the first. Distinct from process-pipeline (linear) and vertical-phase-track (time-bound).",
-    "proposal-sections": ["solution-overview", "closed-loop-process", "end-to-end-cycle", "integrated-platform"],
+    "proposal-sections": [
+      "solution-overview",
+      "closed-loop-process",
+      "end-to-end-cycle",
+      "integrated-platform"
+    ],
     "source-evidence-required": [
       "exactly 6 stages (use 4 or 5 with adjusted SVG positions if fewer)",
       "one stage name per node (1 to 3 words)",
@@ -161,7 +207,12 @@
     "name": "tiered-cards",
     "category": "cards",
     "source-trigger": "Use when the source describes a tiered or layered concept where order matters — typically 3 tiers (Bronze / Silver / Gold, Tier 1 / 2 / 3, Rate / Terms / Amenities, etc.). The staggered indentation visually conveys hierarchy or funnel-narrowing.",
-    "proposal-sections": ["negotiation-framework", "service-tiers", "pricing-tiers", "methodology-layers"],
+    "proposal-sections": [
+      "negotiation-framework",
+      "service-tiers",
+      "pricing-tiers",
+      "methodology-layers"
+    ],
     "source-evidence-required": [
       "exactly 3 tiers (template is tuned for 3 — 2 or 4 require manual indent recalculation)",
       "tier label (Tier 01, 02, 03)",
@@ -177,7 +228,12 @@
     "name": "branded-table",
     "category": "table",
     "source-trigger": "Use whenever the source has a true tabular comparison — rows label distinct entities (stages, products, regions) and columns describe their attributes. Different from a stat row (use kpi-strip) or a list of features (use numbered-hl-cards).",
-    "proposal-sections": ["capability-matrix", "stage-by-capability-table", "service-comparison", "sla-grid"],
+    "proposal-sections": [
+      "capability-matrix",
+      "stage-by-capability-table",
+      "service-comparison",
+      "sla-grid"
+    ],
     "source-evidence-required": [
       "3 to 8 rows",
       "2 to 5 columns (first column reads as row label, navy-tinted)",
@@ -193,7 +249,12 @@
     "name": "two-track-cards",
     "category": "cards",
     "source-trigger": "Use when the source describes two parallel workstreams, tracks, or modules that run alongside each other — typically labelled TRACK 01 / TRACK 02 or MODULE A / MODULE B. Communicates \"both at once\" rather than \"either / or\".",
-    "proposal-sections": ["implementation-approach", "parallel-workstreams", "module-overview", "two-phase-strategy"],
+    "proposal-sections": [
+      "implementation-approach",
+      "parallel-workstreams",
+      "module-overview",
+      "two-phase-strategy"
+    ],
     "source-evidence-required": [
       "exactly 2 parallel tracks or modules",
       "short tag for each (TRACK 01, MODULE A, etc.)",
@@ -209,7 +270,12 @@
     "name": "vertical-phase-track",
     "category": "timeline",
     "source-trigger": "Use when the source describes a multi-month implementation, rollout, or programme with 4 to 7 sequential phases — each tied to a duration (M 0-1, M 1-8, weeks 1-4) and a categorical track label (Plan, Sourcing, Tech, Go-live). The vertical rail handles longer descriptions better than horizontal-timeline.",
-    "proposal-sections": ["implementation-plan", "onboarding-roadmap", "programme-phases", "delivery-track"],
+    "proposal-sections": [
+      "implementation-plan",
+      "onboarding-roadmap",
+      "programme-phases",
+      "delivery-track"
+    ],
     "source-evidence-required": [
       "4 to 7 phases",
       "duration tag per phase (M 0-1, Weeks 1-4, Q1, etc.)",
@@ -226,7 +292,12 @@
     "name": "horizontal-timeline",
     "category": "timeline",
     "source-trigger": "Use when the source describes a fixed-calendar sequence of 3 to 5 events tied to specific dates (annual cycle, EBA calendar, regulatory deadlines). Different from vertical-phase-track (multi-month rollout) — this is for short, date-anchored sequences across one year or less.",
-    "proposal-sections": ["annual-cycle", "review-calendar", "regulatory-timeline", "milestone-schedule"],
+    "proposal-sections": [
+      "annual-cycle",
+      "review-calendar",
+      "regulatory-timeline",
+      "milestone-schedule"
+    ],
     "source-evidence-required": [
       "3 to 5 dated steps",
       "date or date-range per step (e.g. \"18 Jun – 31 Jul\", \"15 Aug\")",
@@ -242,7 +313,12 @@
     "name": "phone-mockup-row",
     "category": "mockup",
     "source-trigger": "Use when the source describes a mobile app and shows or describes 3 screens — typical \"mobile-enabled platform\" sections. Recreates the device frame + screen content in SVG so the visual reads as a real phone UI without needing photographic device frames or app screenshots.",
-    "proposal-sections": ["mobile-app", "crew-app-overview", "self-service-platform", "traveller-experience"],
+    "proposal-sections": [
+      "mobile-app",
+      "crew-app-overview",
+      "self-service-platform",
+      "traveller-experience"
+    ],
     "source-evidence-required": [
       "exactly 3 mobile screens to depict",
       "screen title per mockup (e.g. \"Hotel Rating\", \"Feedback\", \"Notification\")",
@@ -258,7 +334,12 @@
     "name": "module-card-row",
     "category": "cards",
     "source-trigger": "Use when the source describes 2 to 4 discrete service modules, packages, or offering tiers that the customer can pick from — each with a code-like tag (MODULE A, ENTERPRISE, CONCUR), a name, an intro paragraph, and a bulleted list of inclusions. The monospace tag chip on navy gives the cards a \"product SKU\" feel.",
-    "proposal-sections": ["service-modules", "module-a-b-c", "product-packages", "bundle-offerings"],
+    "proposal-sections": [
+      "service-modules",
+      "module-a-b-c",
+      "product-packages",
+      "bundle-offerings"
+    ],
     "source-evidence-required": [
       "2 to 4 modules",
       "short tag per module (MODULE A, TIER 1, etc.)",
@@ -275,7 +356,13 @@
     "name": "branded-callout",
     "category": "callout",
     "source-trigger": "Use to highlight a single quoted client requirement or scope item lifted from the source — typically an RFP requirement number with the verbatim ask. The green left-rail and plus-square mark this as a load-bearing client ask the proposal explicitly addresses. RESERVED for client requirements only — never use for our own commitments, SLAs, or claims (those use navy-tinted cards or KPI rows instead).",
-    "proposal-sections": ["rfp-requirements", "scope-items", "commitments", "sla-claims", "any section where a quoted requirement needs visible acknowledgment"],
+    "proposal-sections": [
+      "rfp-requirements",
+      "scope-items",
+      "commitments",
+      "sla-claims",
+      "any section where a quoted requirement needs visible acknowledgment"
+    ],
     "source-evidence-required": [
       "one short identifier or label (e.g. \"Requirement 03\")",
       "one verbatim quote or paraphrase (1 to 4 sentences)"
@@ -289,7 +376,11 @@
     "name": "reading-guide-callout",
     "category": "callout",
     "source-trigger": "Use exactly once per document — at the END of the executive summary, immediately before the body sections begin. Marks the legend that tells the reader \"these green boxes mark places where the doc addresses a quoted requirement\". Same visual markup as branded-callout, but serves the unique purpose of teaching the reader how to read the rest of the document.",
-    "proposal-sections": ["executive-summary-closer", "legend", "reading-guide"],
+    "proposal-sections": [
+      "executive-summary-closer",
+      "legend",
+      "reading-guide"
+    ],
     "source-evidence-required": [
       "none from the source — this is structural document chrome that the automation should always insert if there's at least one branded-callout in the rest of the document"
     ],
@@ -302,7 +393,13 @@
     "name": "product-header",
     "category": "header",
     "source-trigger": "Use whenever a sub-section is dedicated to a single named API product (JetRFP, ACES, MyCrewCare, HotelExpress) or a third-party platform the proposal calls out by name (Concur). The product logo on the right anchors the section visually so readers always know which product they're reading about.",
-    "proposal-sections": ["jetrfp-sourcing", "aces-technology", "mycrewcare-app", "hotelexpress-duty-travel", "any product-scoped sub-section"],
+    "proposal-sections": [
+      "jetrfp-sourcing",
+      "aces-technology",
+      "mycrewcare-app",
+      "hotelexpress-duty-travel",
+      "any product-scoped sub-section"
+    ],
     "source-evidence-required": [
       "sub-section heading (H2 or H3)",
       "one product name with a known logo asset in design-system/assets/products/"
@@ -316,7 +413,12 @@
     "name": "navy-stat-hero",
     "category": "stats",
     "source-trigger": "Use to spotlight a SINGLE headline number with surrounding context — typically a savings %, coverage %, or volume figure that deserves more visual weight than a kpi-card-row cell. Pair the big green numeral with a 1- to 2-sentence body that explains how the number was earned.",
-    "proposal-sections": ["savings-claim", "track-record", "case-study-headline", "results-summary"],
+    "proposal-sections": [
+      "savings-claim",
+      "track-record",
+      "case-study-headline",
+      "results-summary"
+    ],
     "source-evidence-required": [
       "one headline figure with unit (e.g. \"7-12%\", \"$5.1B\", \"98%\")",
       "short label under the figure (3 to 6 words)",
@@ -331,7 +433,12 @@
     "name": "lookback-bar-chart",
     "category": "diagram",
     "source-trigger": "Use when the source describes a \"lookback\" or \"trend → recommendation\" concept — typically a predictive feature that observes historical patterns (planned vs. actual) and triggers an auto-action at a recommendation threshold. The vertical dashed marker separates \"observed\" from \"recommended\" periods.",
-    "proposal-sections": ["flexroom-predictive-blocking", "trend-recommendation-features", "look-back-look-forward", "any predictive-trigger explainer"],
+    "proposal-sections": [
+      "flexroom-predictive-blocking",
+      "trend-recommendation-features",
+      "look-back-look-forward",
+      "any predictive-trigger explainer"
+    ],
     "source-evidence-required": [
       "a paired-series concept (planned vs. actual, contracted vs. invoiced, etc.)",
       "a \"trigger / recommendation\" point in time the system acts on",
@@ -340,14 +447,21 @@
     "insertion": "Hero-sized SVG (~220px tall) placed mid-section as the visual proof of a predictive feature. Bars are inline SVG with brand-token colors hard-coded (SVG fill attributes can't use CSS vars reliably).",
     "replaces-docx-image": "Yes — typical replacement for a screenshot of the actual feature dashboard or a chart rendered in PowerPoint. The SVG is on-brand, vector-clean, and editable.",
     "fallback": "If the concept doesn't have a clear \"trigger\" moment, use a simple branded-table comparing planned vs. actual instead."
+  },
   {
     "file": "screenshot-card.html",
     "name": "screenshot-card",
     "category": "mockup",
-    "source-trigger": "Use whenever the source needs to show ONE desktop UI screenshot — typically a dashboard, an Ops Hub screen, a report view, or any non-mobile product surface. Fills the gap left by phone-mockup-row (which is mobile-only) and avoids inline screenshot images that go stale.",
-    "proposal-sections": ["solution-overview", "product-walkthrough", "dashboard-overview", "reporting-screen", "any product sub-section that wants to show a real screen"],
+    "source-trigger": "Use whenever the source needs to show ONE desktop UI screenshot — typically a dashboard, an ACES screen, a report view, or any non-mobile product surface. Fills the gap left by phone-mockup-row (which is mobile-only) and avoids inline screenshot images that go stale.",
+    "proposal-sections": [
+      "solution-overview",
+      "product-walkthrough",
+      "dashboard-overview",
+      "reporting-screen",
+      "any product sub-section that wants to show a real screen"
+    ],
     "source-evidence-required": [
-      "one product / screen name (e.g. \"Ops Hub · Crew lodging\")",
+      "one product / screen name (e.g. \"ACES · Crew lodging\")",
       "one short caption (1 to 2 sentences) describing what the screen does",
       "optional corner badge (e.g. \"Live · v3.2\", \"Beta\", \"Coming Q3\")",
       "the actual screenshot image (drag into the placeholder)"
@@ -361,7 +475,13 @@
     "name": "split-layout",
     "category": "layout",
     "source-trigger": "Use whenever the source has a paired concept — a visual on one side and prose on the other. Common patterns: diagram + explanation, screenshot + bullet list, stat + supporting text. Fills the gap left by all the full-width components.",
-    "proposal-sections": ["solution-overview", "feature-explainer", "product-walkthrough", "methodology-section", "any section that pairs one visual with one piece of prose"],
+    "proposal-sections": [
+      "solution-overview",
+      "feature-explainer",
+      "product-walkthrough",
+      "methodology-section",
+      "any section that pairs one visual with one piece of prose"
+    ],
     "source-evidence-required": [
       "one heading (3 to 8 words)",
       "one short body paragraph (1 to 3 sentences)",
@@ -371,12 +491,18 @@
     "insertion": "Place after a paragraph that sets up the pairing. Default split is 5fr / 7fr (prose / visual) with the visual on the right; swap the order with .reverse. The visual slot is unstyled by default — drop in any other component (closed-loop-cycle, screenshot-card, an SVG, an image). Never use this for two equal blocks of prose; that's not a split. Atomic on the page.",
     "replaces-docx-image": "Sometimes — replaces a docx 2-column table where one cell holds an image and the other holds text. More often this is net-new structural chrome that lifts a paragraph + image pair into a deliberate split layout.",
     "fallback": "If no visual is ready, drop a .visual-placeholder in the slot — the layout still works. If the prose is short (no bullets), let the visual dominate by switching the split to 4fr / 8fr. Collapses to stacked single-column on narrow widths."
+  },
   {
     "file": "chart-bar.html",
     "name": "chart-bar",
     "category": "chart",
-    "source-trigger": "Use when the source has 5 to 8 discrete categorical values to compare \u2014 typically a \"by region\", \"by quarter\", \"by product\" breakdown. Single highlighted bar in green-500; others in ink-300. Distinct from kpi-card-row and lookback-bar-chart.",
-    "proposal-sections": ["results-by-region", "quarterly-performance", "cost-breakdown", "any categorical comparison"],
+    "source-trigger": "Use when the source has 5 to 8 discrete categorical values to compare — typically a \"by region\", \"by quarter\", \"by product\" breakdown. Single highlighted bar in green-500; others in ink-300. Distinct from kpi-card-row and lookback-bar-chart.",
+    "proposal-sections": [
+      "results-by-region",
+      "quarterly-performance",
+      "cost-breakdown",
+      "any categorical comparison"
+    ],
     "source-evidence-required": [
       "5 to 8 categories with one numerical value each",
       "one category to highlight (rendered in green-500)",
@@ -384,15 +510,20 @@
       "y-axis label / unit"
     ],
     "insertion": "Place under a paragraph that frames the comparison. Bars share a common scale. Highlight bar in green-500, default bars in ink-300. Axis labels in mono small.",
-    "replaces-docx-image": "Yes \u2014 direct replacement for a basic bar chart the docx renders as a flattened image.",
+    "replaces-docx-image": "Yes — direct replacement for a basic bar chart the docx renders as a flattened image.",
     "fallback": "For 2 to 4 categories switch to kpi-card-row. For trend over time use chart-line. For share of whole use chart-donut."
   },
   {
     "file": "chart-line.html",
     "name": "chart-line",
     "category": "chart",
-    "source-trigger": "Use when the source has a continuous time-series \u2014 2 to 3 series tracked over 6 to 12 periods. Best for trends, growth, or before/after comparisons across time.",
-    "proposal-sections": ["growth-trend", "cost-trend", "performance-over-time", "before-after-comparison"],
+    "source-trigger": "Use when the source has a continuous time-series — 2 to 3 series tracked over 6 to 12 periods. Best for trends, growth, or before/after comparisons across time.",
+    "proposal-sections": [
+      "growth-trend",
+      "cost-trend",
+      "performance-over-time",
+      "before-after-comparison"
+    ],
     "source-evidence-required": [
       "2 to 3 series with the same set of x-axis points",
       "6 to 12 periods (weeks, months, quarters)",
@@ -400,15 +531,20 @@
       "chart title and y-axis unit"
     ],
     "insertion": "Primary series in green-500 with soft area fill; secondary navy-500; tertiary ink-400 dashed. Legend underneath, mono small.",
-    "replaces-docx-image": "Yes \u2014 direct replacement for a basic line chart the docx renders as a flattened image.",
+    "replaces-docx-image": "Yes — direct replacement for a basic line chart the docx renders as a flattened image.",
     "fallback": "For categorical data use chart-bar. For predictive trends with a threshold use lookback-bar-chart. For a single point-in-time use navy-stat-hero."
   },
   {
     "file": "chart-donut.html",
     "name": "chart-donut",
     "category": "chart",
-    "source-trigger": "Use when the source needs to communicate a share-of-whole breakdown \u2014 4 to 6 segments adding to a total. Common for cost composition, revenue mix, region mix.",
-    "proposal-sections": ["cost-breakdown", "revenue-mix", "portfolio-composition", "any share of total"],
+    "source-trigger": "Use when the source needs to communicate a share-of-whole breakdown — 4 to 6 segments adding to a total. Common for cost composition, revenue mix, region mix.",
+    "proposal-sections": [
+      "cost-breakdown",
+      "revenue-mix",
+      "portfolio-composition",
+      "any share of total"
+    ],
     "source-evidence-required": [
       "4 to 6 segments adding to 100% (or to a meaningful total)",
       "segment labels (1 to 3 words)",
@@ -416,30 +552,40 @@
       "chart title and optional unit"
     ],
     "insertion": "Largest segment in green-500, second navy-500, others ink-tinted. Legend on the right with values. Center number anchored mid-donut.",
-    "replaces-docx-image": "Yes \u2014 direct replacement for a basic pie/donut the docx renders as a flattened image.",
+    "replaces-docx-image": "Yes — direct replacement for a basic pie/donut the docx renders as a flattened image.",
     "fallback": "For categorical comparison without share semantics use chart-bar. For 2-3 segments a 2-up KPI tile + explanation reads cleaner."
+  },
   {
     "file": "pricing-table.html",
     "name": "pricing-table",
     "category": "pricing",
-    "source-trigger": "Use when the source has a deal-specific line-item cost breakdown \u2014 3 to 7 named services or components, each with a billing basis (flat, % of spend, per-unit, one-time) and an annual or period cost, followed by a total. The most-used pricing component for commercial docs.",
-    "proposal-sections": ["pricing-detail", "commercial-summary", "addendum", "change-order"],
+    "source-trigger": "Use when the source has a deal-specific line-item cost breakdown — 3 to 7 named services or components, each with a billing basis (flat, % of spend, per-unit, one-time) and an annual or period cost, followed by a total. The most-used pricing component for commercial docs.",
+    "proposal-sections": [
+      "pricing-detail",
+      "commercial-summary",
+      "addendum",
+      "change-order"
+    ],
     "source-evidence-required": [
       "3 to 7 line items, each with a name + basis + amount",
       "currency (typically USD)",
       "total figure for the period (Year 1, monthly, etc.)",
       "optional disclaimer footnote"
     ],
-    "insertion": "Header row in ink-50 with mono uppercase column labels. White body rows; navy total row at the bottom with the figure in green-500. Atomic \u2014 never splits across pages.",
-    "replaces-docx-image": "No \u2014 replaces a native docx table directly.",
-    "fallback": "For 1\u20132 line items fall back to a single KPI tile. For 8+, group by category (header rows) or split into two stacked tables."
+    "insertion": "Header row in ink-50 with mono uppercase column labels. White body rows; navy total row at the bottom with the figure in green-500. Atomic — never splits across pages.",
+    "replaces-docx-image": "No — replaces a native docx table directly.",
+    "fallback": "For 1–2 line items fall back to a single KPI tile. For 8+, group by category (header rows) or split into two stacked tables."
   },
   {
     "file": "savings-hero.html",
     "name": "savings-hero",
     "category": "pricing",
-    "source-trigger": "Use when the source needs to communicate the SAVINGS STORY \u2014 Before / With API / Savings three-up. Use once per pricing document. Distinct from navy-stat-hero (one number) and kpi-card-row (independent stats).",
-    "proposal-sections": ["commercial-summary", "savings-claim", "executive-pricing-summary"],
+    "source-trigger": "Use when the source needs to communicate the SAVINGS STORY — Before / With API / Savings three-up. Use once per pricing document. Distinct from navy-stat-hero (one number) and kpi-card-row (independent stats).",
+    "proposal-sections": [
+      "commercial-summary",
+      "savings-claim",
+      "executive-pricing-summary"
+    ],
     "source-evidence-required": [
       "Before / current spend figure",
       "With API / projected spend figure",
@@ -447,30 +593,40 @@
       "optional assumptions footnote"
     ],
     "insertion": "Hero block near the top of a pricing doc. Cells in ink-400 strike-through (Before), navy-700 bold (With API), green-700 largest (Savings).",
-    "replaces-docx-image": "Yes \u2014 typical replacement for a savings infographic the docx renders as a flattened image.",
+    "replaces-docx-image": "Yes — typical replacement for a savings infographic the docx renders as a flattened image.",
     "fallback": "If only ONE figure tells the story, use navy-stat-hero. If 4+ comparison numbers, use kpi-card-row."
   },
   {
     "file": "payment-schedule.html",
     "name": "payment-schedule",
     "category": "pricing",
-    "source-trigger": "Use when the source has a deal-specific invoice schedule \u2014 3 to 8 milestones each with a date, description, and amount. Different from pricing-table (\"what you pay for\"); this is \"when you pay it.\"",
-    "proposal-sections": ["payment-schedule", "billing-milestones", "invoice-cadence", "cash-flow"],
+    "source-trigger": "Use when the source has a deal-specific invoice schedule — 3 to 8 milestones each with a date, description, and amount. Different from pricing-table (\"what you pay for\"); this is \"when you pay it.\"",
+    "proposal-sections": [
+      "payment-schedule",
+      "billing-milestones",
+      "invoice-cadence",
+      "cash-flow"
+    ],
     "source-evidence-required": [
       "3 to 8 milestones with name + sub-label + date + amount",
       "total figure for the period",
       "currency"
     ],
     "insertion": "Place under a heading like \"Payment schedule\" or \"Invoice milestones\". Dates in mono, amounts right-aligned. Navy total row with green-500 figure.",
-    "replaces-docx-image": "No \u2014 replaces a native docx table or calendar graphic.",
+    "replaces-docx-image": "No — replaces a native docx table or calendar graphic.",
     "fallback": "For 2 milestones, fall back to two-track-cards. For 12+ rows, group by quarter."
   },
   {
     "file": "volume-tier-table.html",
     "name": "volume-tier-table",
     "category": "pricing",
-    "source-trigger": "Use when the source has consumption-style pricing \u2014 3 to 5 volume bands where the per-unit rate drops as volume rises. Common for room-nights, transactions, or seats. The customer's band is highlighted with .is-active + a \"YOUR TIER\" pill.",
-    "proposal-sections": ["volume-pricing", "consumption-rates", "per-unit-economics", "banded-rate-card"],
+    "source-trigger": "Use when the source has consumption-style pricing — 3 to 5 volume bands where the per-unit rate drops as volume rises. Common for room-nights, transactions, or seats. The customer's band is highlighted with .is-active + a \"YOUR TIER\" pill.",
+    "proposal-sections": [
+      "volume-pricing",
+      "consumption-rates",
+      "per-unit-economics",
+      "banded-rate-card"
+    ],
     "source-evidence-required": [
       "3 to 5 volume bands with thresholds",
       "per-unit rate per band",
@@ -478,39 +634,70 @@
       "which band is highlighted"
     ],
     "insertion": "Place under a heading like \"Volume rate card\". Active row in green-50 + green-700 text with a green pill.",
-    "replaces-docx-image": "No \u2014 replaces a native docx table directly.",
+    "replaces-docx-image": "No — replaces a native docx table directly.",
     "fallback": "For 2 bands, kpi-card-row with two rates. For 6+, chart-bar with per-band rates."
+  },
   {
     "file": "testimonial-quote.html",
     "name": "testimonial-quote",
     "category": "social-proof",
     "source-trigger": "Use when the source has ONE high-impact customer quote (1 to 3 sentences) with attribution. Marketing pages, case studies, proposals, sales sheets, and sales rooms.",
-    "proposal-sections": ["social-proof", "case-study", "executive-summary", "marketing-hero"],
-    "source-evidence-required": ["one quote (1-3 sentences, verbatim)", "author name + role + company (any 2 of 3 minimum)", "optional company logo", "optional avatar (dashed slot if absent)"],
+    "proposal-sections": [
+      "social-proof",
+      "case-study",
+      "executive-summary",
+      "marketing-hero"
+    ],
+    "source-evidence-required": [
+      "one quote (1-3 sentences, verbatim)",
+      "author name + role + company (any 2 of 3 minimum)",
+      "optional company logo",
+      "optional avatar (dashed slot if absent)"
+    ],
     "insertion": "Single-card layout, large green + mark, italic quote in navy-700, attribution with avatar slot + name + role + company.",
-    "replaces-docx-image": "No \u2014 replaces a block-quote or styled paragraph.",
+    "replaces-docx-image": "No — replaces a block-quote or styled paragraph.",
     "fallback": "For 3+ short quotes, switch to a 2x2 grid of logo-mini-quote (build-on-demand). For one-liner without attribution, use a navy callout block."
   },
   {
     "file": "customer-logo-wall.html",
     "name": "customer-logo-wall",
     "category": "social-proof",
-    "source-trigger": "Use whenever \"Trusted by\" or \"Customers\" needs 5 to 8 logos at uniform height. Most-reused across marketing-site, sales-sheet, sales-room, and proposal hero.",
-    "proposal-sections": ["trust-bar", "customer-list", "social-proof", "marketing-hero"],
-    "source-evidence-required": ["5 to 8 customer logo assets (mono/wordmark)", "eyebrow label"],
-    "insertion": "Under a hero block or above a CTA. Logos at uniform 24-28px height in ink-tinted gray. Dashed slot per logo until assets are dropped in.",
-    "replaces-docx-image": "No \u2014 replaces an inline row of logo images.",
-    "fallback": "For 3-4 logos use compact flex; for 9+ use a 2-row grid."
+    "source-trigger": "Use whenever a \"Trusted by\" / \"Customers\" section shows customer logos at uniform height. Two treatments: LIGHT (grayscale wordmarks on white, 5-8 logos) and NAVY (full-color airline tail-fins on navy, scales to a full 6-8 column grid of many carriers). Most-reused social-proof pattern.",
+    "proposal-sections": [
+      "trust-bar",
+      "customer-list",
+      "social-proof",
+      "marketing-hero"
+    ],
+    "source-evidence-required": [
+      "customer tails in ../../assets/tails/ (99 airline/rail/cruise/cargo tails available)",
+      "eyebrow label (e.g. \"Trusted by leading carriers\")"
+    ],
+    "insertion": "LIGHT: white section, ~28px grayscale logos, use <slug>.svg (black name). NAVY: full-bleed navy band, use <slug>-ondark.svg (airline name already recolored white). Every tail ships as BOTH <slug>.svg (light bg) and <slug>-ondark.svg (navy bg).",
+    "replaces-docx-image": "No — replaces an inline row/grid of customer logo images with real brand tails.",
+    "fallback": "For 3-4 logos use a compact flex row; for a large roster use the navy grid and let it wrap."
   },
   {
     "file": "team-card-row.html",
     "name": "team-card-row",
     "category": "cards",
-    "source-trigger": "Use when the source names a 3-5 person team \u2014 \"Your account team\", \"About the authors\", steering committee. Sales-room, case-study byline, proposal acceptance.",
-    "proposal-sections": ["account-team", "authors", "steering", "implementation-team", "your-team"],
-    "source-evidence-required": ["3 to 5 people", "name + role per person", "optional contact (email)", "optional company/location", "optional photo (initials by default)"],
+    "source-trigger": "Use when the source names a 3-5 person team — \"Your account team\", \"About the authors\", steering committee. Sales-room, case-study byline, proposal acceptance.",
+    "proposal-sections": [
+      "account-team",
+      "authors",
+      "steering",
+      "implementation-team",
+      "your-team"
+    ],
+    "source-evidence-required": [
+      "3 to 5 people",
+      "name + role per person",
+      "optional contact (email)",
+      "optional company/location",
+      "optional photo (initials by default)"
+    ],
     "insertion": "3-up grid by default. Alternating navy/green/ink initials circles. Swap to <img class=\"tc-avatar\"> for real photos.",
-    "replaces-docx-image": "Sometimes \u2014 replaces a row of photo cards.",
+    "replaces-docx-image": "Sometimes — replaces a row of photo cards.",
     "fallback": "1-2 people: single-card with bigger avatar. 6+: vertical list."
   },
   {
@@ -518,32 +705,60 @@
     "name": "cta-banner",
     "category": "cta",
     "source-trigger": "Use to close a marketing page, sales sheet, sales-room, sales-deck, or proposal acceptance with ONE primary CTA. Reused across multiple templates.",
-    "proposal-sections": ["closing", "cta", "footer-action", "end-of-section"],
-    "source-evidence-required": ["bold headline (3-8 words)", "optional supporting sentence", "primary action label + URL", "optional secondary action"],
+    "proposal-sections": [
+      "closing",
+      "cta",
+      "footer-action",
+      "end-of-section"
+    ],
+    "source-evidence-required": [
+      "bold headline (3-8 words)",
+      "optional supporting sentence",
+      "primary action label + URL",
+      "optional secondary action"
+    ],
     "insertion": "End of section or document. Two variants: .navy (default) and .green (high-impact). Always one primary action; secondary optional outline button.",
-    "replaces-docx-image": "No \u2014 replaces an inline CTA block.",
+    "replaces-docx-image": "No — replaces an inline CTA block.",
     "fallback": "For multi-step CTAs (3+ next-step links) use numbered-hl-cards."
   },
   {
     "file": "big-quote-slide.html",
     "name": "big-quote-slide",
     "category": "deck",
-    "source-trigger": "Use as a 16:9 slide-shaped section opener or emotional pivot \u2014 a giant statement on navy or green. No attribution (unlike testimonial-quote).",
-    "proposal-sections": ["section-opener", "deck-pivot", "manifesto", "problem-statement"],
-    "source-evidence-required": ["statement (8-20 words)", "optional eyebrow", "background variant (navy/green)"],
+    "source-trigger": "Use as a 16:9 slide-shaped section opener or emotional pivot — a giant statement on navy or green. No attribution (unlike testimonial-quote).",
+    "proposal-sections": [
+      "section-opener",
+      "deck-pivot",
+      "manifesto",
+      "problem-statement"
+    ],
+    "source-evidence-required": [
+      "statement (8-20 words)",
+      "optional eyebrow",
+      "background variant (navy/green)"
+    ],
     "insertion": "16:9 slide envelope. Big + watermark in corner. One statement per slide.",
-    "replaces-docx-image": "Yes \u2014 replaces a slide title or section break.",
+    "replaces-docx-image": "Yes — replaces a slide title or section break.",
     "fallback": "For a quote with attribution use testimonial-quote. For a stat slide use navy-stat-hero."
   },
   {
     "file": "before-after-pair.html",
     "name": "before-after-pair",
     "category": "cards",
-    "source-trigger": "Use to communicate a QUALITATIVE before/after \u2014 two parallel labelled states with bullet list each. Distinct from savings-hero (numerical). Case study, marketing site, sales deck.",
-    "proposal-sections": ["results", "transformation", "before-after", "customer-story"],
-    "source-evidence-required": ["2 parallel state labels (Without/With)", "heading per state", "3-5 bullets per state"],
-    "insertion": "Before card ink-tinted with red rail; after card navy with green rail. Visually asymmetric \u2014 better state reads second.",
-    "replaces-docx-image": "Sometimes \u2014 replaces an inline old-vs-new comparison.",
+    "source-trigger": "Use to communicate a QUALITATIVE before/after — two parallel labelled states with bullet list each. Distinct from savings-hero (numerical). Case study, marketing site, sales deck.",
+    "proposal-sections": [
+      "results",
+      "transformation",
+      "before-after",
+      "customer-story"
+    ],
+    "source-evidence-required": [
+      "2 parallel state labels (Without/With)",
+      "heading per state",
+      "3-5 bullets per state"
+    ],
+    "insertion": "Before card ink-tinted with red rail; after card navy with green rail. Visually asymmetric — better state reads second.",
+    "replaces-docx-image": "Sometimes — replaces an inline old-vs-new comparison.",
     "fallback": "For 3+ states use process-pipeline or vertical-phase-track. For numerical before/after use savings-hero."
   },
   {
@@ -551,21 +766,40 @@
     "name": "stat-with-context",
     "category": "stats",
     "source-trigger": "Use when ONE stat needs ~3 sentences of explanation. Bigger than kpi-card, lighter than navy-stat-hero, more focused than numbered-hl-cards.",
-    "proposal-sections": ["results-context", "single-claim", "case-study-evidence"],
-    "source-evidence-required": ["stat with unit", "stat label (3-6 words)", "2-4 sentence paragraph"],
+    "proposal-sections": [
+      "results-context",
+      "single-claim",
+      "case-study-evidence"
+    ],
+    "source-evidence-required": [
+      "stat with unit",
+      "stat label (3-6 words)",
+      "2-4 sentence paragraph"
+    ],
     "insertion": "2-column grid: stat (1fr) on left in green-700; prose (1.6fr) on right.",
-    "replaces-docx-image": "No \u2014 replaces an inline stat callout.",
+    "replaces-docx-image": "No — replaces an inline stat callout.",
     "fallback": "3+ stats sharing context: kpi-card-row with a lead. One stat + sentence: navy-stat-hero."
   },
   {
     "file": "org-chart.html",
     "name": "org-chart",
     "category": "diagram",
-    "source-trigger": "Use when the source describes a TEAM HIERARCHY or governance structure \u2014 deal team with reporting lines, steering/working/operational committees. Most common in proposal \"Engagement model\" or \"Governance\" sub-sections.",
-    "proposal-sections": ["governance", "engagement-model", "deal-team", "escalation", "organisation"],
-    "source-evidence-required": ["3-4 hierarchy levels", "1-4 boxes per level", "name + role per box", "optional dashed lines for matrix/advisory"],
+    "source-trigger": "Use when the source describes a TEAM HIERARCHY or governance structure — deal team with reporting lines, steering/working/operational committees. Most common in proposal \"Engagement model\" or \"Governance\" sub-sections.",
+    "proposal-sections": [
+      "governance",
+      "engagement-model",
+      "deal-team",
+      "escalation",
+      "organisation"
+    ],
+    "source-evidence-required": [
+      "3-4 hierarchy levels",
+      "1-4 boxes per level",
+      "name + role per box",
+      "optional dashed lines for matrix/advisory"
+    ],
     "insertion": "Inline SVG. Top tier navy-900, middle navy-500, bottom white-with-border. Connectors in green-500.",
-    "replaces-docx-image": "Yes \u2014 direct replacement for an org chart docx flattens to image.",
+    "replaces-docx-image": "Yes — direct replacement for an org chart docx flattens to image.",
     "fallback": "Single-tier team: use team-card-row. 4+ levels: vertical-phase-track or true Gantt."
   }
 ]

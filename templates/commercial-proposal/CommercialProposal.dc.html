@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Commercial Proposal" description="Multi-page US Letter COMMERCIAL proposal — cover, TOC, section dividers, commercial summary, pricing detail, savings guarantee, assumptions & terms. A full deal document that carries PRICING (references the pricing graphics) and is light on technical detail (points to the Technical Proposal for depth). NOT a Pricing Sheet (that is a light 1-2 page leaflet). NO contact-CTA marketing footer — a commercial proposal ends on its terms/acceptance. Composes canonical components from the root-level graphics/ folder (same classes, markup, CSS — graphics is the source of truth)." -->
+<helmet>
+<style>
+
+  /* ============================================================
+     SHARED BRAND TOKENS — union of all graphic-library files.
+     If a graphic in graphics/ adds a new token, mirror it here.
+     ============================================================ */
+  :root {
+    --api-white:#FFFFFF; --api-navy:#273B6E;
+    --navy-50:#EEF1F8; --navy-200:#B3BFDC; --navy-500:#273B6E; --navy-700:#18264B; --navy-800:#121D3A; --navy-900:#0B1428;
+    --green-50:#F2FAEA; --green-200:#BAE391; --green-500:#78BC43; --green-600:#61A331; --green-700:#4A8524;
+    --ink-50:#F7F8FB; --ink-100:#EEF0F5; --ink-400:#8C95A6; --ink-500:#7F7F7F; --ink-700:#3F4754; --ink-800:#262D39; --ink-900:#11151E;
+    --border-soft:#EEF0F5;
+
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px;
+    --space-8:32px; --space-10:40px; --space-12:48px; --space-14:56px; --space-16:64px; --space-20:80px;
+
+    --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --radius-pill:9999px;
+
+    --fs-xs:11px; --fs-sm:13px; --fs-base:14.5px; --fs-md:16px; --fs-lg:18px; --fs-xl:22px; --fs-2xl:28px; --fs-3xl:36px;
+
+    --lh-tight:1.1; --lh-snug:1.25; --lh-relaxed:1.7;
+    --tracking-tight:-0.02em; --tracking-wide:0.04em; --tracking-widest:0.16em;
+
+    --font-sans:'Mulish',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+    --font-display:'Mulish',ui-sans-serif,system-ui,sans-serif;
+    --font-docs:'Questrial',ui-sans-serif,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#E7EAF0;font-family:var(--font-docs);color:var(--ink-900);-webkit-font-smoothing:antialiased}
+  @media print{
+    body{background:#fff}
+    .doc-wrap{padding:0 !important;gap:0 !important}
+    .page{box-shadow:none !important;break-after:page;break-inside:avoid}
+    .page:last-of-type{break-after:auto}
+    @page{size:letter;margin:0}
+  }
+
+  /* ============================================================
+     PAGE FRAME — template chrome (not from any single graphic).
+     Provides the US Letter stage; cover/divider variants override the bg.
+     ============================================================ */
+  .doc-wrap{display:flex;flex-direction:column;align-items:center;gap:28px;padding:40px 20px;min-height:100vh}
+  .page{
+    width:816px;min-height:1056px;flex:none;
+    position:relative;
+    background:#fff;
+    box-shadow:0 12px 40px rgba(11,20,40,.18);
+    display:flex;flex-direction:column;
+  }
+  .page-inner{padding:var(--space-12) var(--space-16);flex:1;display:flex;flex-direction:column}
+  .page-footer{padding:0 var(--space-16) var(--space-8);display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ink-400);font-family:var(--font-mono)}
+
+  /* ============================================================
+     COMMON CONTENT-PAGE HEADER + SECTION EYEBROW
+     (Lifted verbatim from visual-contents.html — used on every
+     content page so the TOC, exec summary, solutions, and
+     implementation pages all share the same header pattern.)
+     ============================================================ */
+  .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-10);padding-bottom:var(--space-3);border-bottom:1px solid var(--border-soft)}
+  .page-header .eyebrow{font-family:var(--font-sans);font-size:10.5px;font-weight:700;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--ink-400)}
+  .page-header .logo{height:22px}
+  .section-eyebrow{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4)}
+  .section-eyebrow .num-chip{font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--api-white);background:var(--green-600);padding:3px 9px;border-radius:6px;letter-spacing:0.04em}
+  .section-eyebrow .label{font-family:var(--font-sans);font-size:var(--fs-xs);font-weight:800;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--green-700)}
+  .page h1{font-family:var(--font-display);color:var(--navy-700);font-size:var(--fs-3xl);line-height:var(--lh-tight);letter-spacing:var(--tracking-tight);font-weight:800;margin:0}
+  .page .lead{font-family:var(--font-docs);font-size:var(--fs-md);line-height:var(--lh-relaxed);color:var(--ink-800);margin:var(--space-3) 0 0}
+
+  /* ============================================================
+     ../../graphics/cover-page.html
+     ============================================================ */
+  .page.cover{background:var(--navy-900);color:var(--api-white);padding:var(--space-20) var(--space-16);overflow:hidden}
+  .page.cover::before{content:"+";position:absolute;bottom:-200px;right:-110px;font-size:620px;line-height:1;font-weight:300;color:var(--green-500);opacity:.10;user-select:none;pointer-events:none}
+  .page.cover::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:22px 22px;opacity:.6;pointer-events:none}
+  .page.cover > *{position:relative;z-index:1}
+  .page.cover .api-logo{height:38px;align-self:flex-start}
+  .brand-lockup{display:flex;align-items:center;gap:var(--space-4);align-self:flex-start}
+  .brand-plus{font-family:var(--font-display);font-size:32px;font-weight:300;color:var(--green-500);line-height:1}
+  .co-brand-slot{height:38px;width:108px;border:1px dashed rgba(255,255,255,0.45);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+  .cover-spacer{flex:1;min-height:var(--space-20)}
+  .eyebrow-cover{font-family:var(--font-sans);font-size:12px;font-weight:800;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--green-500);margin-bottom:var(--space-6);display:flex;align-items:center;gap:var(--space-3)}
+  .eyebrow-cover::before{content:"";display:inline-block;width:32px;height:1px;background:var(--green-500)}
+  .page.cover h1{margin:0;font-family:var(--font-display);font-size:76px;line-height:var(--lh-tight);letter-spacing:var(--tracking-tight);font-weight:800;color:var(--api-white);max-width:600px}
+  .cover-subtitle{margin-top:var(--space-6);font-family:var(--font-display);font-size:var(--fs-xl);line-height:var(--lh-snug);color:rgba(255,255,255,.78);font-weight:400;max-width:520px}
+  .cover-meta{margin-top:var(--space-16);padding-top:var(--space-8);border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-6)}
+  .cover-meta .meta-label{font-size:10.5px;font-weight:800;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:var(--space-2)}
+  .cover-meta .meta-value{font-size:var(--fs-md);font-weight:700;color:var(--api-white)}
+  .cover-meta .meta-sub{font-size:var(--fs-sm);color:rgba(255,255,255,.6);margin-top:var(--space-1);font-family:var(--font-mono)}
+
+  /* ============================================================
+     ../../graphics/visual-contents.html  (TOC)
+     ============================================================ */
+  .page.toc h1{font-size:var(--fs-3xl)}  /* scoped — graphic uses bare h1 */
+  .toc-grid{display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-5)}
+  .toc-row{display:grid;grid-template-columns:56px 1fr 100px 50px;gap:var(--space-4);padding:var(--space-3) var(--space-4);border:1px solid var(--border-soft);border-radius:var(--radius-lg);background:var(--api-white);align-items:center;position:relative}
+  .toc-row .toc-num{font-family:var(--font-display);font-size:36px;line-height:1;font-weight:200;color:var(--navy-200);font-variant-numeric:tabular-nums;letter-spacing:var(--tracking-tight);text-align:center}
+  .toc-row .toc-mid .toc-title{font-family:var(--font-display);font-size:var(--fs-md);font-weight:800;color:var(--navy-700);letter-spacing:var(--tracking-tight);margin:0 0 2px;line-height:var(--lh-tight)}
+  .toc-row .toc-mid .toc-blurb{font-family:var(--font-docs);font-size:11.5px;color:var(--ink-700);margin:0 0 var(--space-2);line-height:var(--lh-snug)}
+  .toc-row .toc-subs{display:flex;flex-wrap:wrap;gap:3px 4px}
+  .toc-row .toc-subs span{font-family:var(--font-mono);font-size:9px;font-weight:600;color:var(--ink-500);background:var(--ink-50);padding:1px 6px;border-radius:var(--radius-pill);letter-spacing:0.02em}
+  .toc-row .toc-count{text-align:center;border-left:1px solid var(--border-soft);padding-left:var(--space-2)}
+  .toc-row .toc-count .num{font-family:var(--font-display);font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:var(--tracking-tight);font-size:var(--fs-xl);color:var(--navy-700);line-height:1}
+  .toc-row .toc-count .label{font-size:8.5px;font-weight:800;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--ink-400);margin-top:2px}
+  .toc-row .toc-page{text-align:center;background:var(--navy-900);color:var(--api-white);border-radius:var(--radius-md);padding:6px 0;font-family:var(--font-display);font-weight:800}
+  .toc-row .toc-page .label{font-size:8px;font-weight:800;letter-spacing:var(--tracking-widest);color:rgba(255,255,255,.5);display:block;text-transform:uppercase}
+  .toc-row .toc-page .pg{font-family:var(--font-mono);font-size:var(--fs-base);color:var(--green-500);font-weight:700}
+
+  /* ============================================================
+     ../../graphics/section-divider.html
+     ============================================================ */
+  .page.section-divider{background:var(--navy-900);color:var(--api-white);padding:var(--space-20) var(--space-16);overflow:hidden}
+  .page.section-divider::before{content:"+";position:absolute;top:50%;right:-120px;transform:translateY(-50%);font-size:720px;line-height:1;font-weight:300;color:var(--green-500);opacity:.08;user-select:none;pointer-events:none}
+  .page.section-divider > *{position:relative;z-index:1}
+  .page.section-divider .sd-eyebrow{font-family:var(--font-sans);font-size:var(--fs-xs);font-weight:800;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--green-500);margin-bottom:var(--space-6)}
+  .page.section-divider .sd-number{font-family:var(--font-display);font-size:200px;line-height:1;font-weight:200;color:rgba(255,255,255,.10);letter-spacing:-0.04em;margin:0 0 var(--space-2)}
+  .page.section-divider h1{font-family:var(--font-display);font-size:56px;line-height:var(--lh-tight);letter-spacing:var(--tracking-tight);font-weight:800;color:var(--api-white);margin:0 0 var(--space-5);max-width:580px}
+  .page.section-divider .sd-intro{font-family:var(--font-display);font-size:var(--fs-lg);line-height:var(--lh-relaxed);color:rgba(255,255,255,.78);max-width:500px;font-weight:400;margin:0}
+  .page.section-divider .sd-spacer{flex:1}
+  .page.section-divider .sd-meta{display:flex;gap:var(--space-10);padding-top:var(--space-8);border-top:1px solid rgba(255,255,255,.14);margin-top:var(--space-12)}
+  .page.section-divider .sd-meta-block .label{font-size:10px;font-weight:800;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:var(--space-2)}
+  .page.section-divider .sd-meta-block .value{font-family:var(--font-mono);font-size:var(--fs-sm);color:rgba(255,255,255,.85)}
+
+  /* ============================================================
+     ../../graphics/kpi-card-row.html
+     ============================================================ */
+  .kpi-grid{display:grid;gap:var(--space-3)}
+  .kpi-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .kpi-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .kpi-grid.cols-4{grid-template-columns:repeat(4,1fr)}
+  .kpi{border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:var(--space-5);background:var(--api-white);position:relative;overflow:hidden}
+  .kpi.tint{background:var(--ink-50)}
+  .kpi.navy{background:var(--navy-900);color:var(--api-white);border-color:var(--navy-800)}
+  .kpi.green-accent::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--green-500)}
+  .kpi .kpi-num{font-family:var(--font-display);font-size:var(--fs-3xl);font-weight:800;line-height:1;letter-spacing:var(--tracking-tight);color:var(--navy-500);font-variant-numeric:tabular-nums}
+  .kpi.navy .kpi-num{color:var(--green-500)}
+  .kpi .kpi-num .sm-unit{font-size:var(--fs-lg);font-weight:700;color:var(--ink-500);margin-left:2px}
+  .kpi.navy .kpi-num .sm-unit{color:rgba(255,255,255,.6)}
+  .kpi .kpi-label{margin-top:var(--space-3);font-size:var(--fs-sm);font-weight:600;color:var(--ink-700);line-height:var(--lh-snug)}
+  .kpi.navy .kpi-label{color:rgba(255,255,255,.78)}
+
+  /* ============================================================
+     ../../graphics/numbered-hl-cards.html
+     ============================================================ */
+  .highlight-grid{display:grid;grid-template-columns:1fr;gap:var(--space-3)}
+  .hl-card{border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:var(--space-5);background:var(--api-white);display:grid;grid-template-columns:36px 1fr;gap:var(--space-4);break-inside:avoid}
+  .hl-card .hl-num{width:36px;height:36px;border-radius:var(--radius-sm);background:var(--navy-500);color:var(--api-white);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:var(--fs-md);font-variant-numeric:tabular-nums}
+  .hl-card .hl-head{font-family:var(--font-display);font-size:var(--fs-md);font-weight:800;color:var(--navy-700);margin-bottom:var(--space-2)}
+  .hl-card ul{margin:var(--space-2) 0 0;padding-left:var(--space-4)}
+  .hl-card ul ul{margin:var(--space-1) 0 0;padding-left:var(--space-4)}
+  .hl-card li{font-family:var(--font-docs);font-size:var(--fs-sm);color:var(--ink-700);margin-bottom:4px;line-height:var(--lh-relaxed)}
+  .hl-card li::marker{color:var(--green-600)}
+
+  /* ============================================================
+     ../../graphics/branded-callout.html + reading-guide-callout.html
+     (Same markup — branded for client requirements, reading-guide
+     for the document legend. RESERVED for client requirements per
+     the standing rule.)
+     ============================================================ */
+  .callout{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-5);background:var(--green-50);border:1px solid var(--green-200);border-left:3px solid var(--green-500);border-radius:var(--radius-md);margin:var(--space-5) 0;break-inside:avoid}
+  .callout .callout-mark{flex-shrink:0;width:28px;height:28px;border-radius:var(--radius-sm);background:var(--green-500);color:var(--api-white);display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:300;font-size:28px;line-height:1}
+  .callout .callout-body{flex:1}
+  .callout .callout-label{font-family:var(--font-sans);font-size:10px;font-weight:800;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--green-700);margin-bottom:var(--space-1)}
+  .callout .callout-text{font-family:var(--font-docs);font-size:var(--fs-sm);line-height:var(--lh-relaxed);color:var(--navy-700);margin:0}
+
+  /* ============================================================
+     ../../graphics/closed-loop-cycle.html
+     ============================================================ */
+  .cycle-frame{display:flex;justify-content:center;margin:var(--space-5) 0;padding:24px 0}
+  .cycle{position:relative;width:340px;height:340px}
+  .cycle .ring{position:absolute;inset:0;border:1px dashed var(--ink-200);border-radius:var(--radius-pill)}
+  .cycle .hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:var(--radius-pill);background:var(--navy-900);color:var(--api-white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center}
+  .cycle .hub .h-eyebrow{font-family:var(--font-mono);font-size:9px;letter-spacing:0.16em;color:var(--green-500);text-transform:uppercase;line-height:1}
+  .cycle .hub img{height:20px;width:auto;display:block}
+  .cycle .hub .logo-slot{height:24px;width:76px;border:1px dashed rgba(255,255,255,0.45);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.6)}
+  .cycle .hub .h-label{font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:-0.01em;line-height:1}
+  .cycle .node{position:absolute;width:118px;padding:8px 10px;border-radius:var(--radius-md);background:var(--api-white);border:1px solid var(--border-soft);text-align:center;box-shadow:0 1px 2px rgba(39,59,110,0.06)}
+  .cycle .node .n-name{font-family:var(--font-display);font-size:12px;font-weight:800;color:var(--navy-700);line-height:1.15}
+  .cycle .node .n-sub{font-size:10px;color:var(--ink-500);margin-top:2px;font-family:var(--font-mono);line-height:1.2}
+  .cycle .n1{top:-4px;left:50%;transform:translateX(-50%)}
+  .cycle .n2{top:62px;right:-26px}
+  .cycle .n3{bottom:62px;right:-26px}
+  .cycle .n4{bottom:-4px;left:50%;transform:translateX(-50%)}
+  .cycle .n5{bottom:62px;left:-26px}
+  .cycle .n6{top:62px;left:-26px}
+
+  /* ============================================================
+     ../../graphics/product-header.html  (scoped — graphic uses bare h2/h3)
+     ============================================================ */
+  .product-header{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);margin-top:var(--space-8);margin-bottom:0;padding-bottom:var(--space-2);border-bottom:1px solid var(--border-soft)}
+  .product-header h2,.product-header h3{font-family:var(--font-display);color:var(--navy-700);margin:0;flex:1}
+  .product-header h2{font-size:var(--fs-2xl);line-height:var(--lh-tight);letter-spacing:var(--tracking-tight);font-weight:800}
+  .product-header h3{font-size:var(--fs-xl);line-height:var(--lh-snug);font-weight:700}
+  .product-header img{flex-shrink:0;height:28px;width:auto}
+  .product-header:has(h2) img{height:38px}
+
+  /* ============================================================
+     ../../graphics/vertical-phase-track.html
+     ============================================================ */
+  .phase-track{position:relative;margin:var(--space-5) 0;padding-left:var(--space-6)}
+  .phase-rail{position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--navy-500) 0%,var(--green-500) 100%);border-radius:2px}
+  .phase-card{position:relative;border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:var(--space-3) var(--space-4);background:var(--api-white);margin:0 0 var(--space-3) var(--space-5);display:flex;align-items:center;gap:var(--space-4);break-inside:avoid}
+  .phase-card .phase-body{flex:1;min-width:0}
+  .phase-card::before{content:"";position:absolute;left:-32px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:var(--api-white);border:3px solid var(--green-500);box-shadow:0 0 0 2px var(--api-white);z-index:1}
+  .phase-card:first-of-type::before{border-color:var(--navy-500)}
+  .phase-card:last-of-type::before{border-color:var(--green-500);background:var(--green-500)}
+  .phase-tag{font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:700;color:var(--api-white);background:var(--navy-900);padding:4px 8px;border-radius:var(--radius-sm);text-align:center;letter-spacing:0.04em}
+  .phase-name{font-family:var(--font-display);font-size:var(--fs-md);font-weight:800;color:var(--navy-700);letter-spacing:var(--tracking-tight)}
+  .phase-text{font-family:var(--font-docs);margin:4px 0 0;font-size:11.5px;line-height:var(--lh-snug);color:var(--ink-700)}
+  .phase-tracks{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+  .trk{font-family:var(--font-sans);font-size:9px;font-weight:800;letter-spacing:var(--tracking-widest);text-transform:uppercase;padding:3px 8px;border-radius:var(--radius-pill)}
+  .trk.t-navy{background:var(--navy-50);color:var(--navy-700)}
+  .trk.t-green{background:var(--green-50);color:var(--green-700)}
+  .trk.t-blue{background:var(--ink-100);color:var(--navy-700)}
+
+  /* ============================================================
+     ../../graphics/two-track-cards.html
+     ============================================================ */
+  .two-col-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-3)}
+  .card{border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:var(--space-5);background:var(--api-white)}
+  .card.navy{background:var(--navy-900);color:var(--api-white);border-color:var(--navy-800)}
+  .card.navy h4{color:var(--api-white)}
+  .card.navy p{color:rgba(255,255,255,.78);margin:0}
+  .track-tag{font-family:var(--font-mono);font-size:10.5px;font-weight:700;background:var(--green-500);color:var(--navy-900);padding:4px 10px;border-radius:var(--radius-sm);letter-spacing:var(--tracking-wide);display:inline-block;margin-bottom:var(--space-3)}
+  .card h4{font-family:var(--font-display);font-size:var(--fs-lg);line-height:var(--lh-snug);font-weight:700;margin:0 0 var(--space-2)}
+  .card p{font-family:var(--font-docs);font-size:var(--fs-md);line-height:1.55}
+
+  /* ============================================================
+     ../../graphics/org-chart.html
+     ============================================================ */
+  .org-chart{break-inside:avoid;background:var(--api-white);padding:8px 0}
+  .org-chart svg{display:block;width:100%;height:auto}
+  .oc-box-fill-navy{fill:var(--navy-900)}
+  .oc-box-fill-mid{fill:var(--navy-500)}
+  .oc-box-fill-light{fill:var(--api-white);stroke:var(--border-soft);stroke-width:1.5}
+  .oc-name{font-family:'Mulish',sans-serif;font-size:11.5px;font-weight:800;fill:var(--api-white);text-anchor:middle;letter-spacing:-0.01em}
+  .oc-name.dark{fill:var(--navy-700)}
+  .oc-role{font-family:'Questrial',sans-serif;font-size:9.5px;fill:rgba(255,255,255,.75);text-anchor:middle}
+  .oc-role.dark{fill:var(--ink-500)}
+  .oc-line{stroke:var(--green-500);stroke-width:1.5;fill:none}
+  .oc-line.dashed{stroke-dasharray:4 3}
+
+
+  /* Page-numbered sections may use auto-margin-top to push the
+     reading-guide / SLA cards to the bottom of their page. */
+  .push-bottom{margin-top:auto !important}
+
+  /* ============================================================
+     PRICING GRAPHICS — spliced from graphics/ (pricing category),
+     verbatim from the Pricing Sheet template. A commercial proposal
+     references these; a technical proposal never does.
+     ============================================================ */
+  /* ============================================================
+     graphics/pricing-table.html
+     ============================================================ */
+  .pricing-table{border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden;break-inside:avoid;background:var(--api-white)}
+  .pt-head{display:grid;grid-template-columns:2fr 1fr 1fr;background:var(--ink-50);border-bottom:1px solid var(--border-soft);padding:14px 22px;font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-500)}
+  .pt-head > div:nth-child(2),.pt-head > div:nth-child(3){text-align:right}
+  .pt-row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:16px 22px;border-bottom:1px solid var(--ink-100);font-size:13.5px;align-items:center}
+  .pt-row:last-of-type{border-bottom:0}
+  .pt-row .pt-name{font-family:var(--font-docs);font-weight:600;color:var(--navy-700)}
+  .pt-row .pt-name small{display:block;font-family:var(--font-docs);font-weight:400;font-size:11.5px;color:var(--ink-500);margin-top:2px}
+  .pt-row .pt-basis{text-align:right;color:var(--ink-500);font-family:var(--font-mono);font-size:11.5px;letter-spacing:0.02em}
+  .pt-row .pt-amount{text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--navy-700);font-size:14px;font-variant-numeric:tabular-nums}
+  .pt-total{display:grid;grid-template-columns:2fr 1fr 1fr;padding:18px 22px;background:var(--navy-900);color:var(--api-white);align-items:center}
+  .pt-total .pt-name{font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--api-white)}
+  .pt-total .pt-amount{text-align:right;font-family:var(--font-mono);font-weight:800;font-size:16px;color:var(--green-500);font-variant-numeric:tabular-nums}
+  .pt-disclaimer{margin-top:14px;font-family:var(--font-docs);font-size:11.5px;line-height:1.5;color:var(--ink-500)}
+
+  /* ============================================================
+     graphics/savings-hero.html
+     ============================================================ */
+  .savings-hero{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:0;background:var(--api-white);border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden;break-inside:avoid}
+  .sh-cell{padding:22px 24px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--border-soft)}
+  .sh-cell:last-child{border-right:0}
+  .sh-cell .sh-label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-500)}
+  .sh-cell .sh-value{font-family:var(--font-display);font-weight:800;letter-spacing:-0.025em;line-height:1;font-variant-numeric:tabular-nums}
+  .sh-cell .sh-meta{font-family:var(--font-docs);font-size:11.5px;color:var(--ink-500);margin-top:4px;line-height:1.4}
+  .sh-before .sh-value{font-size:28px;color:var(--ink-400);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--ink-300)}
+  .sh-after .sh-value{font-size:32px;color:var(--navy-700)}
+  .sh-saving{background:var(--green-50)}
+  .sh-saving .sh-label{color:var(--green-700)}
+  .sh-saving .sh-value{font-size:44px;color:var(--green-700)}
+  .sh-saving .sh-meta{color:var(--green-700)}
+
+  /* ============================================================
+     graphics/payment-schedule.html
+     (CSS mirrored for canonical fidelity; this template doesn't
+     use the markup by default — agents can drop it in.)
+     ============================================================ */
+  .payment-schedule{border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden;break-inside:avoid;background:var(--api-white)}
+  .ps-head{display:grid;grid-template-columns:2fr 1fr 1fr;background:var(--ink-50);border-bottom:1px solid var(--border-soft);padding:12px 22px;font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-500)}
+  .ps-head > div:nth-child(2){text-align:center}
+  .ps-head > div:nth-child(3){text-align:right}
+  .ps-row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--ink-100);align-items:center}
+  .ps-row:last-of-type{border-bottom:0}
+  .ps-milestone .ps-name{font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--navy-700);letter-spacing:-0.01em}
+  .ps-milestone .ps-sub{font-family:var(--font-docs);font-size:11.5px;color:var(--ink-500);margin-top:2px}
+  .ps-date{text-align:center;font-family:var(--font-mono);font-size:12.5px;color:var(--navy-700);font-weight:600}
+  .ps-amount{text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--navy-700);font-size:14px;font-variant-numeric:tabular-nums}
+  .ps-total{display:grid;grid-template-columns:2fr 1fr 1fr;padding:16px 22px;background:var(--navy-900);color:var(--api-white);align-items:center}
+  .ps-total .ps-name{font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--api-white)}
+  .ps-total .ps-amount{text-align:right;font-family:var(--font-mono);font-weight:800;font-size:16px;color:var(--green-500);font-variant-numeric:tabular-nums}
+
+  /* ============================================================
+     graphics/volume-tier-table.html  (CSS mirrored for canonical fidelity)
+     ============================================================ */
+  .volume-tier-table{border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden;break-inside:avoid;background:var(--api-white)}
+  .vt-head{display:grid;grid-template-columns:1.4fr 1fr 1fr;background:var(--ink-50);border-bottom:1px solid var(--border-soft);padding:12px 22px;font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-500)}
+  .vt-head > div:nth-child(2){text-align:center}
+  .vt-head > div:nth-child(3){text-align:right}
+  .vt-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--ink-100);align-items:center}
+  .vt-row:last-of-type{border-bottom:0}
+  .vt-band{font-family:var(--font-display);font-weight:600;font-size:14px;color:var(--navy-700);letter-spacing:-0.01em}
+  .vt-band small{display:block;font-family:var(--font-docs);font-size:11.5px;font-weight:400;color:var(--ink-500);margin-top:2px;letter-spacing:0}
+  .vt-rate{text-align:center;font-family:var(--font-mono);font-weight:700;color:var(--navy-700);font-size:14px;font-variant-numeric:tabular-nums}
+  .vt-cost{text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--navy-700);font-size:14px;font-variant-numeric:tabular-nums}
+  .vt-row.is-active{background:var(--green-50)}
+  .vt-row.is-active .vt-band,.vt-row.is-active .vt-rate,.vt-row.is-active .vt-cost{color:var(--green-700)}
+  .vt-pill{display:inline-block;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:0.06em;background:var(--green-500);color:var(--navy-900);padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:2px;text-transform:uppercase}
+
+  /* ============================================================
+     Feature-breakdown comparison (page-2 specific) — uses a 5-col
+     grid with checkmarks. Distinct from graphics/branded-table.html
+     because the cells are status marks not data; kept inline to this
+     template until / unless this pattern gets canonicalised.
+     ============================================================ */
+  .feature-grid{border:1px solid var(--border-soft);border-radius:var(--radius-lg);overflow:hidden}
+  .fg-head,.fg-row{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;align-items:center}
+  .fg-head{background:var(--ink-50);border-bottom:1px solid var(--border-soft);padding:12px 22px;font-family:var(--font-display);font-size:9.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-500)}
+  .fg-head > div:nth-child(n+2){text-align:center}
+  .fg-row{padding:12px 22px;font-size:12.5px;border-bottom:1px solid var(--ink-100)}
+  .fg-row:last-of-type{border-bottom:0}
+  .fg-row .fg-cap{font-family:var(--font-docs);font-weight:600;color:var(--navy-700)}
+  .fg-row .fg-mark{text-align:center;font-family:var(--font-display);font-weight:800;font-size:14px}
+  .fg-row .fg-mark.yes{color:var(--green-500)}
+  .fg-row .fg-mark.no{color:var(--ink-300)}
+
+  /* Terms list */
+  .terms-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .terms-list .item{display:flex;gap:12px;font-family:var(--font-docs);font-size:12.5px;line-height:1.5;color:var(--ink-700)}
+  .terms-list .item .num{font-family:var(--font-mono);color:var(--ink-400);flex-shrink:0}
+</style>
+<script src="./ds-base.js"></script>
+</helmet>
+
+<div class="doc-wrap">
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 1 · COVER  (../../graphics/cover-page.html)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page cover" data-screen-label="Cover">
+    <img class="api-logo" src="../../assets/api-logo-white.svg" alt="API" />
+    <div class="cover-spacer"></div>
+    <div class="eyebrow-cover">Commercial Proposal</div>
+    <h1>Crew accommodation commercial terms for [Client Name]</h1>
+    <div class="cover-subtitle">Program pricing, savings guarantee, and commercial terms — built on the ACES platform. Technical solution detail lives in the accompanying Technical Proposal.</div>
+    <div class="cover-meta">
+      <div>
+        <div class="meta-label">Prepared for</div>
+        <div class="meta-value">[Client Name]</div>
+        <div class="meta-sub">[Contact · Title]</div>
+      </div>
+      <div>
+        <div class="meta-label">Prepared by</div>
+        <div class="meta-value">Accommodations Plus International</div>
+        <div class="meta-sub">operating as API Global Solutions</div>
+      </div>
+      <div>
+        <div class="meta-label">Issued</div>
+        <div class="meta-value">[Date]</div>
+        <div class="meta-sub">Valid [N] days · Confidential</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 2 · CONTENTS  (../../graphics/visual-contents.html)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page toc" data-screen-label="Contents">
+    <div class="page-inner">
+      <div class="page-header">
+        <span class="eyebrow">Commercial Proposal · [Client Name]</span>
+        <img class="logo" src="../../assets/api-logo-navy.svg" alt="API" />
+      </div>
+      <div class="section-eyebrow">
+        <span class="num-chip">00</span>
+        <span class="label">Contents</span>
+      </div>
+      <h1>What's inside this document</h1>
+      <p class="lead" style="max-width:580px;">Pricing only — the technical solution is detailed in the accompanying Technical Proposal. Four sections: the commercial summary, the pricing detail, the savings guarantee, and the assumptions &amp; terms.</p>
+
+      <div class="toc-grid">
+        <div class="toc-row">
+          <div class="toc-num">01</div>
+          <div class="toc-mid">
+            <div class="toc-title">Commercial summary</div>
+            <p class="toc-blurb">The program at a glance — fees, model, and the headline savings position.</p>
+            <div class="toc-subs"><span>1.1 Program</span><span>1.2 Fees</span></div>
+          </div>
+          <div class="toc-count"><div class="num">2</div><div class="label">Sub-sections</div></div>
+          <div class="toc-page"><span class="label">Page</span><span class="pg">4</span></div>
+        </div>
+        <div class="toc-row">
+          <div class="toc-num">02</div>
+          <div class="toc-mid">
+            <div class="toc-title">Pricing detail</div>
+            <p class="toc-blurb">Line-item fees by component, basis, and period, plus what each tier includes.</p>
+            <div class="toc-subs"><span>2.1 Fee schedule</span><span>2.2 Inclusions</span></div>
+          </div>
+          <div class="toc-count"><div class="num">2</div><div class="label">Sub-sections</div></div>
+          <div class="toc-page"><span class="label">Page</span><span class="pg">6</span></div>
+        </div>
+        <div class="toc-row">
+          <div class="toc-num">03</div>
+          <div class="toc-mid">
+            <div class="toc-title">Savings guarantee</div>
+            <p class="toc-blurb">The guaranteed savings position and the remedy if the target is missed.</p>
+            <div class="toc-subs"><span>3.1 Guarantee</span><span>3.2 Remedy</span></div>
+          </div>
+          <div class="toc-count"><div class="num">2</div><div class="label">Sub-sections</div></div>
+          <div class="toc-page"><span class="label">Page</span><span class="pg">8</span></div>
+        </div>
+        <div class="toc-row">
+          <div class="toc-num">04</div>
+          <div class="toc-mid">
+            <div class="toc-title">Assumptions &amp; terms</div>
+            <p class="toc-blurb">Pricing assumptions, the commercial model, and acceptance.</p>
+            <div class="toc-subs"><span>4.1 Assumptions</span><span>4.2 Model</span><span>4.3 Acceptance</span></div>
+          </div>
+          <div class="toc-count"><div class="num">3</div><div class="label">Sub-sections</div></div>
+          <div class="toc-page"><span class="label">Page</span><span class="pg">10</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer"><span>Commercial Proposal</span><span>01 / 11</span></div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 3 · §01 DIVIDER
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page section-divider" data-screen-label="01 Divider">
+    <div class="sd-eyebrow">Section · One of Four</div>
+    <div class="sd-number">01</div>
+    <h1>Commercial summary</h1>
+    <p class="sd-intro">The program at a glance for [Client Name] — the commercial model and the headline savings position.</p>
+    <div class="sd-spacer"></div>
+    <div class="sd-meta">
+      <div class="sd-meta-block"><div class="label">Model</div><div class="value">Commission + technology</div></div>
+      <div class="sd-meta-block"><div class="label">Term</div><div class="value">[N]-year agreement</div></div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 4 · 1.1 PROGRAM + 1.2 FEE SNAPSHOT
+       (navy-stat-hero for the guarantee %, kpi-card-row for the fee snapshot)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page" data-screen-label="01 Commercial summary">
+    <div class="page-inner">
+      <div class="page-header">
+        <span class="eyebrow">01 · Commercial summary</span>
+        <img class="logo" src="../../assets/api-logo-navy.svg" alt="API" />
+      </div>
+      <div class="section-eyebrow">
+        <span class="num-chip">1.1</span>
+        <span class="label">The program</span>
+      </div>
+      <h1>What this deal looks like</h1>
+      <p class="lead">API manages [Client Name]'s crew accommodation end to end — sourcing, lodging, IROPS, billing — on a commission-based commercial model with an optional technology package. The figures below summarise the commercial position; the technical solution is detailed in the accompanying Technical Proposal.</p>
+
+      <!-- graphics/kpi-card-row.html — fee snapshot (values are placeholders) -->
+      <div class="kpi-grid cols-3" style="margin-top:var(--space-6);">
+        <div class="kpi green-accent">
+          <div class="kpi-num">$[X]<span class="sm-unit"> setup</span></div>
+          <div class="kpi-label">One-time technology setup</div>
+        </div>
+        <div class="kpi green-accent">
+          <div class="kpi-num">$[X]<span class="sm-unit"> /mo</span></div>
+          <div class="kpi-label">Monthly management fee</div>
+        </div>
+        <div class="kpi green-accent">
+          <div class="kpi-num">[X]<span class="sm-unit">%</span></div>
+          <div class="kpi-label">Minimum savings guarantee</div>
+        </div>
+      </div>
+
+      <!-- ALSO AVAILABLE in graphics/ for the commercial summary:
+           · savings-hero.html   → Before / With API / Savings three-up (ONLY if a real
+             before/after $ baseline exists; otherwise use navy-stat-hero for the % alone)
+           · navy-stat-hero.html → spotlight the single savings % with supporting context
+           · chart-donut.html    → cost composition (where the program spend goes) -->
+    </div>
+    <div class="page-footer"><span>01 · Commercial summary</span><span>02 / 11</span></div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 5 · §02 DIVIDER
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page section-divider" data-screen-label="02 Divider">
+    <div class="sd-eyebrow">Section · Two of Four</div>
+    <div class="sd-number">02</div>
+    <h1>Pricing detail</h1>
+    <p class="sd-intro">Line-item fees by component and basis, and what each part of the program includes.</p>
+    <div class="sd-spacer"></div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 6 · 2.1 FEE SCHEDULE  (../../graphics/pricing-table.html)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page" data-screen-label="02 Fee schedule">
+    <div class="page-inner">
+      <div class="page-header">
+        <span class="eyebrow">02 · Pricing detail</span>
+        <img class="logo" src="../../assets/api-logo-navy.svg" alt="API" />
+      </div>
+      <div class="section-eyebrow">
+        <span class="num-chip">2.1</span>
+        <span class="label">Fee schedule</span>
+      </div>
+      <h1>What you pay for</h1>
+      <p class="lead">Fees by component and billing basis. Managed-sourcing revenue is commission-based and offset by negotiated savings.</p>
+
+      <!-- graphics/pricing-table.html — OMIT the .pt-total row when line items have
+           incompatible bases (e.g. a one-time fee + a recurring monthly fee with no
+           combined annual figure). Do NOT invent a total. -->
+      <div class="pricing-table" style="margin-top:var(--space-5);">
+        <div class="pt-head"><div>Service component</div><div>Basis</div><div>Fee</div></div>
+        <div class="pt-row"><div class="pt-name">Technology setup<small>ACES Engage · portal · configuration · training</small></div><div class="pt-basis">One-time</div><div class="pt-amount">$[X]</div></div>
+        <div class="pt-row"><div class="pt-name">Platform &amp; managed services<small>ACES · sourcing · invoicing &amp; auditing · feedback</small></div><div class="pt-basis">Monthly</div><div class="pt-amount">$[X] /mo</div></div>
+        <div class="pt-row"><div class="pt-name">Sourcing &amp; contracting<small>rate negotiation, contract management</small></div><div class="pt-basis">Commission</div><div class="pt-amount">[confidential]</div></div>
+      </div>
+      <p class="pt-disclaimer">Commission rates are confidential and set in the final agreement. Figures are indicative and subject to CCO approval; final GTA language is subject to Legal review. Pricing valid for [N] days from the date of issue.</p>
+
+      <!-- ALSO AVAILABLE in graphics/ for pricing detail:
+           · volume-tier-table.html → per-unit / per-room-night pricing with volume bands
+           · payment-schedule.html   → invoice milestones (date × milestone × amount)
+           · module-card-row.html    → 2-4 fee tiers with bullet inclusions -->
+    </div>
+    <div class="page-footer"><span>02 · Pricing detail</span><span>03 / 11</span></div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 7 · 2.2 INCLUSIONS  (../../graphics/module-card-row.html style via hl-cards)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page" data-screen-label="02 Inclusions">
+    <div class="page-inner">
+      <div class="page-header">
+        <span class="eyebrow">02 · Pricing detail</span>
+        <img class="logo" src="../../assets/api-logo-navy.svg" alt="API" />
+      </div>
+      <div class="section-eyebrow">
+        <span class="num-chip">2.2</span>
+        <span class="label">What each fee includes</span>
+      </div>
+      <h1>Inclusions by component</h1>
+      <p class="lead">Every fee above maps to a defined set of deliverables.</p>
+
+      <div class="highlight-grid" style="margin-top:var(--space-6);">
+        <div class="hl-card">
+          <div class="hl-num">1</div>
+          <div>
+            <div class="hl-head">Technology setup (one-time)</div>
+            <ul>
+              <li>ACES Engage technology and portal setup.</li>
+              <li>Client configuration and invoicing GL codes.</li>
+              <li>On-site user training for crew schedulers.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="hl-card">
+          <div class="hl-num">2</div>
+          <div>
+            <div class="hl-head">Platform &amp; managed services (monthly)</div>
+            <ul>
+              <li>ACES platform, billing &amp; reconciliation, spend reporting.</li>
+              <li>Sourcing &amp; contracting with a dedicated account manager.</li>
+              <li>Invoicing &amp; auditing, tax-exemption automation, supplier payment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer"><span>02 · Pricing detail</span><span>04 / 11</span></div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 8 · §03 DIVIDER
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page section-divider" data-screen-label="03 Divider">
+    <div class="sd-eyebrow">Section · Three of Four</div>
+    <div class="sd-number">03</div>
+    <h1>Savings guarantee</h1>
+    <p class="sd-intro">The guaranteed savings position for [Client Name] and the remedy if the target is not met.</p>
+    <div class="sd-spacer"></div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 9 · 3.1 GUARANTEE + 3.2 REMEDY  (../../graphics/navy-stat-hero.html)
+       Savings as OUR commitment → navy hero, NOT a green client-requirement callout.
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page" data-screen-label="03 Savings guarantee">
+    <div class="page-inner">
+      <div class="page-header">
+        <span class="eyebrow">03 · Savings guarantee</span>
+        <img class="logo" src="../../assets/api-logo-navy.svg" alt="API" />
+      </div>
+      <div class="section-eyebrow">
+        <span class="num-chip">3.1</span>
+        <span class="label">The guarantee</span>
+      </div>
+      <h1>A guaranteed savings floor</h1>
+
+      <!-- navy-stat-hero: OUR commitment lives in a navy block, never a green callout -->
+      <div class="kpi-grid cols-1" style="margin-top:var(--space-5);">
+        <div class="kpi navy green-accent">
+          <div class="kpi-num">[X]<span class="sm-unit">%</span></div>
+          <div class="kpi-label">Minimum guaranteed savings on total contracted annual hotel spend, on the hotel agreements API negotiates, each contract year.</div>
+        </div>
+      </div>
+
+      <div class="section-eyebrow" style="margin-top:var(--space-8);">
+        <span class="num-chip">3.2</span>
+        <span class="label">The remedy</span>
+      </div>
+      <h1 style="font-size:var(--fs-2xl);">If we miss the target</h1>
+      <div class="two-col-grid" style="margin-top:var(--space-5);">
+        <div class="card" style="background:var(--navy-50);border-color:var(--navy-200);">
+          <span style="font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--navy-700);letter-spacing:.08em;text-transform:uppercase;">Remedy</span>
+          <p style="margin:8px 0 0;font-family:var(--font-docs);font-size:var(--fs-sm);line-height:1.55;color:var(--ink-900);">If the guaranteed savings are not achieved, API discounts the monthly management fees by [X]% at the end of the contract year.</p>
+        </div>
+        <div class="card" style="background:var(--navy-50);border-color:var(--navy-200);">
+          <span style="font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--navy-700);letter-spacing:.08em;text-transform:uppercase;">Scope</span>
+          <p style="margin:8px 0 0;font-family:var(--font-docs);font-size:var(--fs-sm);line-height:1.55;color:var(--ink-900);">Savings are guaranteed only on hotel agreements negotiated by API. The guarantee assumes API sources all destinations or incumbents within year one of GTA signature.</p>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer"><span>03 · Savings guarantee</span><span>05 / 11</span></div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 10 · §04 DIVIDER
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page section-divider" data-screen-label="04 Divider">
+    <div class="sd-eyebrow">Section · Four of Four</div>
+    <div class="sd-number">04</div>
+    <h1>Assumptions &amp; terms</h1>
+    <p class="sd-intro">The pricing assumptions this proposal rests on, the commercial model, and acceptance.</p>
+    <div class="sd-spacer"></div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE 11 · 4.1 ASSUMPTIONS + 4.2 MODEL + 4.3 ACCEPTANCE
+       (terms-list · numbered · verbatim from source). NO contact-CTA footer.
+       ════════════════════════════════════════════════════════════ -->
+  <section class="page" data-screen-label="04 Assumptions & terms">
+    <div class="page-inner">
+      <div class="page-header">
+        <span class="eyebrow">04 · Assumptions &amp; terms</span>
+        <img class="logo" src="../../assets/api-logo-navy.svg" alt="API" />
+      </div>
+      <div class="section-eyebrow">
+        <span class="num-chip">4.1</span>
+        <span class="label">Pricing assumptions</span>
+      </div>
+      <h1>What this pricing rests on</h1>
+      <div class="terms-list">
+        <div class="item"><span class="num">1.</span>[Verbatim pricing assumption — e.g. validity period, sourcing scope, minimum term.]</div>
+        <div class="item"><span class="num">2.</span>[Verbatim pricing assumption — e.g. minimum annual volume and shortfall service fee.]</div>
+        <div class="item"><span class="num">3.</span>[Verbatim pricing assumption — e.g. commission scope and exceptions.]</div>
+        <div class="item"><span class="num">4.</span>[Verbatim pricing assumption — e.g. savings-guarantee sourcing condition.]</div>
+      </div>
+
+      <div class="section-eyebrow" style="margin-top:var(--space-8);">
+        <span class="num-chip">4.2</span>
+        <span class="label">Commercial model</span>
+      </div>
+      <p class="lead" style="margin-top:var(--space-3);">[Verbatim commercial-model paragraph — e.g. commission-based program, technology-fee interaction, and any volume-based pricing-review commitment.]</p>
+
+      <div class="section-eyebrow" style="margin-top:var(--space-8);">
+        <span class="num-chip">4.3</span>
+        <span class="label">Acceptance</span>
+      </div>
+      <div class="two-col-grid" style="margin-top:var(--space-5);">
+        <div class="card" style="background:var(--navy-50);border-color:var(--navy-200);">
+          <span style="font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--navy-700);letter-spacing:.08em;text-transform:uppercase;">For [Client Name]</span>
+          <p style="margin:16px 0 0;font-family:var(--font-docs);font-size:var(--fs-sm);color:var(--ink-500);">Name / title</p>
+          <p style="margin:24px 0 0;border-top:1px solid var(--navy-200);padding-top:6px;font-family:var(--font-docs);font-size:var(--fs-sm);color:var(--ink-500);">Signature · Date</p>
+        </div>
+        <div class="card" style="background:var(--navy-50);border-color:var(--navy-200);">
+          <span style="font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--navy-700);letter-spacing:.08em;text-transform:uppercase;">For Accommodations Plus International</span>
+          <p style="margin:16px 0 0;font-family:var(--font-docs);font-size:var(--fs-sm);color:var(--ink-500);">Name / title</p>
+          <p style="margin:24px 0 0;border-top:1px solid var(--navy-200);padding-top:6px;font-family:var(--font-docs);font-size:var(--fs-sm);color:var(--ink-500);">Signature · Date</p>
+        </div>
+      </div>
+      <p class="pt-disclaimer">Subject to CCO approval; final GTA language subject to Legal review.</p>
+    </div>
+    <div class="page-footer"><span>04 · Assumptions &amp; terms</span><span>06 / 11</span></div>
+  </section>
+
+</div>
+</x-dc>
+</body>
+</html>

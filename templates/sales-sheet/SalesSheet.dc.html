@@ -7,18 +7,16 @@
 </head>
 <body>
 <x-dc>
-<!-- @template name="Sales Sheet" description="Print-ready A4 one-pager / leave-behind — header, value props, stats, feature list, contact footer" -->
+<!-- @template name="Sales Sheet" description="Print-ready US Letter one-pager / leave-behind — header, value props, stats, feature list, contact footer" -->
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
   body { margin: 0; background: #E7EAF0; font-family: 'Mulish', sans-serif; }
   * { box-sizing: border-box; }
   @media print {
     body { background: #FFFFFF; }
     .sheet-wrap { padding: 0 !important; }
-    .sheet { box-shadow: none !important; }
-    @page { size: A4; margin: 0; }
+    .sheet { box-shadow: none !important; break-inside: avoid; }
+    @page { size: letter; margin: 0; }
   }
 
   /* ── graphics/customer-logo-wall.html (canonical asset-slot pattern) ── */
@@ -30,13 +28,13 @@
 </helmet>
 
 <div class="sheet-wrap" style="display:flex;justify-content:center;padding:40px 20px;min-height:100vh;">
-  <div class="sheet" style="width:794px;min-height:1123px;background:#FFFFFF;box-shadow:0 12px 40px rgba(11,20,40,.18);display:flex;flex-direction:column;color:#18264B;">
+  <div class="sheet" style="width:816px;min-height:1056px;background:#FFFFFF;box-shadow:0 12px 40px rgba(11,20,40,.18);display:flex;flex-direction:column;color:#18264B;">
 
     <!-- ───────── HEADER ───────── -->
-    <div style="position:relative;overflow:hidden;background:#0B1428;color:#FFFFFF;padding:48px 56px 44px;">
+    <div style="position:relative;overflow:hidden;background:#0B1428;color:#FFFFFF;padding:30px 56px 28px;">
       <div style="position:absolute;top:-90px;right:-50px;font-size:380px;line-height:1;font-weight:300;color:#78BC43;opacity:.12;user-select:none;">+</div>
       <img src="../../assets/api-logo-white.svg" alt="API" style="height:32px;position:relative;" />
-      <div style="margin-top:36px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#78BC43;position:relative;">Crew accommodation platform</div>
+      <div style="margin-top:22px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#78BC43;position:relative;">Crew accommodation platform</div>
       <h1 style="margin:10px 0 0;font-size:40px;line-height:1.08;letter-spacing:-.02em;font-weight:800;max-width:560px;position:relative;">Every crew, housed. Every disruption, handled.</h1>
       <p style="margin:16px 0 0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.72);max-width:520px;position:relative;">One operating system for hotel sourcing, crew lodging, ground transport, and IROPS response — trusted by the world's leading carriers.</p>
     </div>
@@ -58,11 +56,11 @@
     </div>
 
     <!-- ───────── BODY ───────── -->
-    <div style="padding:44px 56px;flex:1;">
+    <div style="padding:28px 56px;flex:1;">
       <div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#4A8524;">One platform, four workflows</div>
-      <h2 style="margin:10px 0 28px;font-size:26px;font-weight:800;letter-spacing:-.015em;color:#18264B;">From schedule to check-in to invoice</h2>
+      <h2 style="margin:8px 0 18px;font-size:26px;font-weight:800;letter-spacing:-.015em;color:#18264B;">From schedule to check-in to invoice</h2>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
         <div style="display:flex;gap:14px;">
           <div style="width:40px;height:40px;flex-shrink:0;border-radius:10px;background:#EEF1F8;display:flex;align-items:center;justify-content:center;">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#273B6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13M3 21h18M9 21v-7h6v7"/></svg>
@@ -102,7 +100,7 @@
       </div>
 
       <!-- divider with + motif -->
-      <div style="display:flex;align-items:center;gap:16px;margin:36px 0 28px;">
+      <div style="display:flex;align-items:center;gap:16px;margin:22px 0 18px;">
         <div style="flex:1;height:1px;background:#EEF0F5;"></div>
         <span style="color:#78BC43;font-size:22px;font-weight:300;line-height:1;">+</span>
         <div style="flex:1;height:1px;background:#EEF0F5;"></div>
@@ -111,7 +109,7 @@
       <!-- trusted by — composes graphics/customer-logo-wall.html canonical pattern.
            Replace each .logo-slot with <img src="../../assets/customers/[carrier]-logo.svg"> -->
       <div style="text-align:center;">
-        <div style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8C95A6;margin-bottom:14px;">Trusted by leading carriers</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8C95A6;margin-bottom:10px;">Trusted by leading carriers</div>
         <div class="clw-row">
           <div class="logo-slot">Carrier 1</div>
           <div class="logo-slot">Carrier 2</div>
@@ -131,7 +129,7 @@
     </div>
 
     <!-- ───────── FOOTER / CONTACT ───────── -->
-    <div style="background:#273B6E;color:#FFFFFF;padding:26px 56px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="background:#273B6E;color:#FFFFFF;padding:20px 56px;display:flex;align-items:center;justify-content:space-between;">
       <div style="font-size:18px;font-weight:800;letter-spacing:-.01em;">Book a demo with your own routes</div>
       <div style="display:flex;gap:28px;font-size:13px;">
         <span><span style="color:#78BC43;font-weight:700;">Email&nbsp;&nbsp;</span>sales@apiglobalsolutions.com</span>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 75.72">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #1a315d;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10, .cls-11, .cls-12, .cls-13, .cls-14, .cls-15, .cls-16, .cls-17, .cls-18, .cls-19, .cls-20, .cls-21, .cls-22, .cls-23, .cls-24, .cls-25, .cls-26, .cls-27, .cls-28, .cls-29 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #e5b724;
+      }
+
+      .cls-3 {
+        fill: #a5bfdf;
+      }
+
+      .cls-4 {
+        fill: #1fbae6;
+      }
+
+      .cls-5 {
+        fill: #229ba7;
+      }
+
+      .cls-6, .cls-10 {
+        fill: #5263aa;
+      }
+
+      .cls-6, .cls-23 {
+        fill-rule: evenodd;
+      }
+
+      .cls-7 {
+        fill: #b9cf35;
+      }
+
+      .cls-8 {
+        fill: #e65126;
+      }
+
+      .cls-9 {
+        fill: #40b5af;
+      }
+
+      .cls-11 {
+        fill: #8d358b;
+      }
+
+      .cls-12 {
+        fill: #92c144;
+      }
+
+      .cls-13 {
+        fill: #44ad4a;
+      }
+
+      .cls-14 {
+        fill: #7bc19b;
+      }
+
+      .cls-15 {
+        fill: #df5497;
+      }
+
+      .cls-16 {
+        fill: #e5df23;
+      }
+
+      .cls-17 {
+        fill: #6a95cd;
+      }
+
+      .cls-18 {
+        fill: #f8d806;
+      }
+
+      .cls-19 {
+        fill: #75c7dc;
+      }
+
+      .cls-20 {
+        fill: #d52b2a;
+      }
+
+      .cls-21 {
+        fill: #3671b6;
+      }
+
+      .cls-22 {
+        fill: #35bcd0;
+      }
+
+      .cls-23 {
+        fill: #ffffff;
+      }
+
+      .cls-24 {
+        fill: #b02559;
+      }
+
+      .cls-25 {
+        fill: #5e81c1;
+      }
+
+      .cls-26 {
+        fill: #604797;
+      }
+
+      .cls-27 {
+        fill: #6ca8db;
+      }
+
+      .cls-28 {
+        fill: #179bd7;
+      }
+
+      .cls-29 {
+        fill: #f6a226;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path class="cls-1" d="M0,0c9.44,20.67,18.87,41.33,28.31,62h51.69C48.45,28.17,25.23,3.43,23.99,2.39c-.89-.75-1.8-1.18-1.8-1.18-.16-.08-.85-.42-1.96-.67-.86-.19-1.64-.25-2.24-.27C11.99.18,6,.09,0,0Z"/>
+        <g>
+          <path class="cls-10" d="M40.18,29.02h1.98v1.55h-1.98v-1.55Z"/>
+          <path class="cls-11" d="M33,45.61h5.93v6.42h-5.93v-6.42Z"/>
+          <path class="cls-25" d="M36.95,53.36h3.88v2.36h-3.88v-2.36Z"/>
+          <path class="cls-8" d="M34.61,54.46h4.68v4.72h-4.68v-4.72Z"/>
+          <path class="cls-20" d="M40.47,50.19h4.02v1.77h-4.02v-1.77Z"/>
+          <path class="cls-29" d="M39,46.94h4.1v1.11h-4.1v-1.11Z"/>
+          <path class="cls-17" d="M44.49,50.19h2.85v.81h-2.85v-.81Z"/>
+          <path class="cls-21" d="M39,41.85h3.95v5.09h-3.95v-5.09Z"/>
+          <path class="cls-19" d="M31.25,37.94h7.68v7.6h-7.68v-7.6Z"/>
+          <path class="cls-12" d="M26.78,37.94h5.12v4.2h-5.12v-4.2Z"/>
+          <path class="cls-10" d="M33.44,30.86h8.71v7.15h-8.71v-7.15Z"/>
+          <path class="cls-28" d="M42.88,38.9h6.37v7.82h-6.37v-7.82Z"/>
+          <path class="cls-29" d="M41.93,43.33h5.41v6.93h-5.41v-6.93Z"/>
+          <path class="cls-20" d="M39,48.05h4.02v3.98h-4.02v-3.98Z"/>
+          <path class="cls-5" d="M36.59,50.48h5.19v2.88h-5.19v-2.88Z"/>
+          <path class="cls-3" d="M47.34,46.06h1.1v3.47h-1.1v-3.47Z"/>
+          <path class="cls-9" d="M49.25,38.68h2.93v1.84h-2.93v-1.84Z"/>
+          <path class="cls-24" d="M49.03,40.45h2.12v1.18h-2.12v-1.18Z"/>
+          <path class="cls-14" d="M39,34.92h3.95v7.01h-3.95v-7.01Z"/>
+          <path class="cls-16" d="M42.88,32.12h5.34v6.79h-5.34v-6.79Z"/>
+          <path class="cls-22" d="M42.22,30.86h3.88v6.34h-3.88v-6.34Z"/>
+          <path class="cls-27" d="M47.42,37.06h5.27v1.84h-5.27v-1.84Z"/>
+          <path class="cls-15" d="M48.22,32.93h2.49v4.13h-2.49v-4.13Z"/>
+          <path class="cls-26" d="M49.98,34.26h2.34v1.7h-2.34v-1.7Z"/>
+          <path class="cls-18" d="M49.39,35.95h3.29v1.7h-3.29v-1.7Z"/>
+          <path class="cls-6" d="M42.15,28.95h-1.98v1.62h1.98v-1.62ZM37.03,29.02h-3.59v3.98h3.59v-3.98Z"/>
+          <path class="cls-4" d="M22.39,29.02h11.12v9h-11.12v-9Z"/>
+          <path class="cls-13" d="M28.1,25.92h3.88v5.09h-3.88v-5.09Z"/>
+          <path class="cls-2" d="M20.05,37.28h7.17v2.8h-7.17v-2.8Z"/>
+          <path class="cls-7" d="M37.03,26.37h2.78v4.5h-2.78v-4.5Z"/>
+          <path class="cls-12" d="M40.76,43.33h1.1v1.11h-1.1v-1.11Z"/>
+        </g>
+      </g>
+      <path class="cls-23" d="M40.78,75.53h2.24l.53-1.48h2.91l.51,1.48h2.28l-3.14-8.29h-2.22l-3.12,8.29ZM61.94,75.53h1.99v-8.29h-1.99v8.29ZM61.47,69.52h-1.99v3.23c0,1.08-.66,1.34-1.09,1.34-.64,0-.99-.28-.99-1.08v-3.49h-1.99v3.62c0,1.58.51,2.58,2.26,2.58.7,0,1.48-.39,1.85-1h.02v.81h1.93v-6.01ZM55.19,75.53h-5.79l-.02-1.54,3.04-2.99h-2.79v-1.5h5.34v1.5l-3.04,3.03h3.26v1.5ZM45.03,69.54h-.02l-.96,2.91h1.91l-.92-2.91Z"/>
+    </g>
+  </g>
+</svg>

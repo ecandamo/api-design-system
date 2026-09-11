@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 75.85">
+  <defs>
+    <style>
+      .cls-1 {
+        font-size: 7.99px;
+        letter-spacing: -.09em;
+      }
+
+      .cls-1, .cls-2 {
+        font-family: Sailec-Light, Sailec;
+        font-weight: 300;
+      }
+
+      .cls-3 {
+        font-size: 9.89px;
+      }
+
+      .cls-3, .cls-4 {
+        font-family: Arial-Black, 'Arial Black';
+        font-weight: 800;
+      }
+
+      .cls-5 {
+        fill: #fff;
+      }
+
+      .cls-6 {
+        fill: #ffffff;
+        font-size: 5.99px;
+      }
+
+      .cls-7 {
+        fill: #ffffff;
+        stroke-width: 0px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <text class="cls-6" transform="translate(31.19 74.01)"><tspan class="cls-4" x="0" y="0">MESA</tspan><tspan class="cls-2" x="18.96" y="0">AIRLINES</tspan></text>
+      <g>
+        <path class="cls-7" d="M0,0c9.44,20.67,18.87,41.33,28.31,62h51.69C48.45,28.17,25.23,3.43,23.99,2.39c-.89-.75-1.8-1.18-1.8-1.18-.16-.08-.85-.42-1.96-.67-.86-.19-1.64-.25-2.24-.27C11.99.18,6,.09,0,0Z"/>
+        <text class="cls-5" transform="translate(24.35 43.39)"><tspan class="cls-3"><tspan x="0" y="0">MESA</tspan></tspan><tspan class="cls-1"><tspan x=".24" y="6.57">AIRLINES</tspan></tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>
